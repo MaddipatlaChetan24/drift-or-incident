@@ -1,0 +1,58 @@
+\begin{table}
+\caption{M7: share of drift and incident episodes (truth at decision) whose KSWIN flag is missing (KSWIN had not yet run on enough windows), per method that saves a signature, frozen variants, every unit (C8 counts-only included).}
+\label{tab:kswin_missing}
+\begin{tabular}{lllllrrrr}
+\toprule
+dataset & detector & drift & variant & method & episodes\_drift & kswin\_missing\_drift & episodes\_incident & kswin\_missing\_incident \\
+\midrule
+exathlon & conv\_ae & mixed & frozen & adig & 65 & 0.538 & 37 & 0.703 \\
+exathlon & conv\_ae & mixed & frozen-noalign & adig & 65 & 0.538 & 37 & 0.703 \\
+exathlon & conv\_ae & mixed & frozen-noalign & rawsig & 65 & 0.6 & 37 & 0.811 \\
+exathlon & conv\_ae & none & frozen & adig & 0 & -- & 61 & 0.754 \\
+exathlon & conv\_ae & none & frozen-noalign & adig & 0 & -- & 61 & 0.754 \\
+exathlon & conv\_ae & none & frozen-noalign & rawsig & 0 & -- & 61 & 0.77 \\
+exathlon & iforest & mixed & frozen & adig & 106 & 0.594 & 52 & 0.692 \\
+exathlon & iforest & mixed & frozen-noalign & adig & 106 & 0.594 & 52 & 0.692 \\
+exathlon & iforest & mixed & frozen-noalign & rawsig & 106 & 0.689 & 52 & 0.788 \\
+exathlon & iforest & none & frozen & adig & 0 & -- & 69 & 0.565 \\
+exathlon & iforest & none & frozen-noalign & adig & 0 & -- & 69 & 0.565 \\
+exathlon & iforest & none & frozen-noalign & rawsig & 0 & -- & 69 & 0.623 \\
+ibmconsole & conv\_ae & mixed & frozen & adig & 98 & 0.816 & 38 & 0.737 \\
+ibmconsole & conv\_ae & mixed & frozen-noalign & adig & 98 & 0.816 & 38 & 0.737 \\
+ibmconsole & conv\_ae & mixed & frozen-noalign & rawsig & 98 & 0.724 & 38 & 0.921 \\
+ibmconsole & conv\_ae & none & frozen & adig & 0 & -- & 41 & 0.756 \\
+ibmconsole & conv\_ae & none & frozen-noalign & adig & 0 & -- & 41 & 0.756 \\
+ibmconsole & conv\_ae & none & frozen-noalign & rawsig & 0 & -- & 41 & 0.805 \\
+ibmconsole & iforest & mixed & frozen & adig & 179 & 0.626 & 82 & 0.732 \\
+ibmconsole & iforest & mixed & frozen-noalign & adig & 179 & 0.626 & 82 & 0.732 \\
+ibmconsole & iforest & mixed & frozen-noalign & rawsig & 179 & 0.793 & 82 & 0.78 \\
+ibmconsole & iforest & none & frozen & adig & 0 & -- & 73 & 0.671 \\
+ibmconsole & iforest & none & frozen-noalign & adig & 0 & -- & 73 & 0.671 \\
+ibmconsole & iforest & none & frozen-noalign & rawsig & 0 & -- & 73 & 0.767 \\
+mscloud & conv\_ae & mixed & frozen & adig & 182 & 0.687 & 112 & 0.571 \\
+mscloud & conv\_ae & mixed & frozen-noalign & adig & 182 & 0.687 & 112 & 0.571 \\
+mscloud & conv\_ae & mixed & frozen-noalign & rawsig & 182 & 0.813 & 112 & 0.723 \\
+mscloud & conv\_ae & none & frozen & adig & 0 & -- & 131 & 0.595 \\
+mscloud & conv\_ae & none & frozen-noalign & adig & 0 & -- & 131 & 0.595 \\
+mscloud & conv\_ae & none & frozen-noalign & rawsig & 0 & -- & 131 & 0.626 \\
+mscloud & iforest & mixed & frozen & adig & 179 & 0.754 & 49 & 0.694 \\
+mscloud & iforest & mixed & frozen-noalign & adig & 179 & 0.754 & 49 & 0.694 \\
+mscloud & iforest & mixed & frozen-noalign & rawsig & 179 & 0.771 & 49 & 0.469 \\
+mscloud & iforest & none & frozen & adig & 0 & -- & 84 & 0.583 \\
+mscloud & iforest & none & frozen-noalign & adig & 0 & -- & 84 & 0.583 \\
+mscloud & iforest & none & frozen-noalign & rawsig & 0 & -- & 84 & 0.429 \\
+nab & conv\_ae & mixed & frozen & adig & 99 & 0.616 & 70 & 0.5 \\
+nab & conv\_ae & mixed & frozen-noalign & adig & 99 & 0.616 & 70 & 0.5 \\
+nab & conv\_ae & mixed & frozen-noalign & rawsig & 99 & 0.677 & 70 & 0.571 \\
+nab & conv\_ae & none & frozen & adig & 0 & -- & 110 & 0.491 \\
+nab & conv\_ae & none & frozen-noalign & adig & 0 & -- & 110 & 0.491 \\
+nab & conv\_ae & none & frozen-noalign & rawsig & 0 & -- & 110 & 0.636 \\
+nab & iforest & mixed & frozen & adig & 115 & 0.591 & 68 & 0.529 \\
+nab & iforest & mixed & frozen-noalign & adig & 115 & 0.591 & 68 & 0.529 \\
+nab & iforest & mixed & frozen-noalign & rawsig & 115 & 0.617 & 68 & 0.559 \\
+nab & iforest & none & frozen & adig & 0 & -- & 116 & 0.603 \\
+nab & iforest & none & frozen-noalign & adig & 0 & -- & 116 & 0.603 \\
+nab & iforest & none & frozen-noalign & rawsig & 0 & -- & 116 & 0.569 \\
+\bottomrule
+\end{tabular}
+\end{table}

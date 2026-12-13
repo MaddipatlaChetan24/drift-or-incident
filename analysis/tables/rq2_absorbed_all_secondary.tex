@@ -1,0 +1,24 @@
+\begin{table}[!ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Secondary basis: absorbed incidents, secondary datasets, including incidents under an ongoing page. Cell: absorbed / caught by no\_retrain (lost), mean counts per seed. Intervals: 95\% entity bootstrap where shown; none for IBM Console (one bootstrap unit) or where undefined. Full table and definitions: analysis/tables/rq2\_absorbed.csv.}
+\label{tab:rq2_absorbed_all_secondary}
+\begin{tabular}{lllll}
+\hline
+Method & mscloud conv\_ae & mscloud iforest & nab conv\_ae & nab iforest \\
+\hline
+adig & 0.0 / 30.2 (0.4) & 0.0 / 19.0 (0.2) & 0.0 / 10.8 (0.8) & 0.4 / 9.6 (0.6) \\
+adwin\_raw & 2.0 / 30.2 (2.0) & 3.8 / 19.0 (3.8) & 1.2 / 10.8 (1.2) & 1.8 / 9.6 (1.8) \\
+every\_alarm & 21.2 / 30.2 (21.2) & 14.0 / 19.0 (14.0) & 6.8 / 10.8 (6.8) & 6.4 / 9.6 (6.4) \\
+k\_alarms & 8.8 / 30.2 (8.8) & 5.2 / 19.0 (5.2) & 1.4 / 10.8 (1.4) & 1.0 / 9.6 (1.0) \\
+k\_window\_page & 0.0 / 30.2 (16.8) & 0.0 / 19.0 (5.4) & 0.0 / 10.8 (6.0) & 0.0 / 9.6 (3.2) \\
+kswin\_masked & 4.0 / 30.2 (4.0) & 5.2 / 19.0 (5.2) & 0.6 / 10.8 (0.6) & 1.0 / 9.6 (1.0) \\
+kswin\_raw & 5.4 / 30.2 (5.4) & 4.2 / 19.0 (4.2) & 0.6 / 10.8 (0.6) & 1.0 / 9.6 (1.0) \\
+periodic & 13.2 / 30.2 (13.2) & 8.8 / 19.0 (8.8) & 3.6 / 10.8 (3.6) & 4.0 / 9.6 (4.0) \\
+periodic\_masked & 4.2 / 30.2 (4.2) & 7.4 / 19.0 (7.4) & 0.8 / 10.8 (0.8) & 1.6 / 9.6 (1.6) \\
+recalibrate\_only & 13.2 / 30.2 (13.2) & 8.0 / 19.0 (8.0) & 4.0 / 10.8 (4.0) & 5.0 / 9.6 (5.0) \\
+shap\_drift & 0.0 / 30.2 (0.0) & 0.0 / 19.0 (0.0) & 0.0 / 10.8 (0.0) & 0.0 / 9.6 (0.0) \\
+\hline
+\end{tabular}
+\end{table}

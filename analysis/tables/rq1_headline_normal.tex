@@ -1,0 +1,22 @@
+\begin{table}[!ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{C17 secondary: C1 headline on normal units. Intervals: 95\% entity bootstrap where shown; none for IBM Console (one bootstrap unit) or where undefined. Full table and definitions: analysis/tables/rq1\_headline\_normal.csv.}
+\label{tab:rq1_headline_normal}
+\begin{tabular}{lllllllllllll}
+\hline
+Detector & Dataset & Drift & Truth & AUC(ADIG) - AUC(RawSig) & AUC ADIG & AUC RawSig & Entities & Scored entity-seeds & Drift / incident eps. per seed & Seeds with AUC & Sign-flip p & Undecided ADIG / RawSig \\
+\hline
+conv\_ae & ibmconsole & mixed & at decision (primary) & 0.17 & 0.45 & 0.27 & 6 & 11 & 12.0 / 5.0 & 3 of 3 & -- & 0.00 / 0.00 \\
+ & lead datasets pooled & mixed & at decision (primary) & 0.17 & 0.45 & 0.27 & 6 & 11 & 12.0 / 5.0 & 3 of 3 & -- & 0.00 / 0.00 \\
+ & mscloud & mixed & at decision (primary) & 0.15 [-0.08, 0.89] & 0.41 [0.33, 0.90] & 0.26 [0.00, 0.65] & 8 & 12 & 3.0 / 5.4 & 2 of 5 & 1.00 & 0.62 / 0.77 \\
+ & nab & mixed & at decision (primary) & 0.04 & 0.69 & 0.66 & 3 & 8 & 3.6 / 3.2 & 4 of 5 & 0.50 & 0.42 / 0.54 \\
+iforest & exathlon & mixed & at decision (primary) & -0.20 & 0.20 & 0.40 & 1 & 1 & 2.0 / 5.0 & 1 of 1 & 1.00 & 0.00 / 0.00 \\
+ & ibmconsole & mixed & at decision (primary) & 0.10 & 0.56 & 0.46 & 7 & 16 & 22.0 / 12.7 & 3 of 3 & -- & 0.00 / 0.00 \\
+ & lead datasets pooled & mixed & at decision (primary) & 0.12 & 0.56 & 0.44 & 8 & 17 & 22.7 / 14.3 & 3 of 3 & -- & 0.00 / 0.00 \\
+ & mscloud & mixed & at decision (primary) & -0.52 & 0.21 & 0.73 [0.00, 1.00] & 8 & 21 & 4.5 / 0.5 & 2 of 4 & 1.00 & 0.79 / 0.80 \\
+ & nab & mixed & at decision (primary) & 0.12 & 0.79 & 0.67 & 3 & 8 & 5.0 / 3.6 & 5 of 5 & 0.50 & 0.45 / 0.53 \\
+\hline
+\end{tabular}
+\end{table}

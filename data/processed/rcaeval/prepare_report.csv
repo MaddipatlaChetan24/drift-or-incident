@@ -1,0 +1,376 @@
+entity,system,service,fault,rep,fault_start,raw_rows,no_time_rows,rows,dropped_metrics,root_error_dropped,pre_rows,post_rows,metrics,services,root_metrics,kept
+OB_adservice_cpu_1,OB,adservice,cpu,1,2023-05-27 15:51:28,4201,0,4201,,False,2100,2101,49,14,4,True
+OB_adservice_cpu_2,OB,adservice,cpu,2,2023-05-27 17:02:47,4201,0,4201,,False,2100,2101,49,14,4,True
+OB_adservice_cpu_3,OB,adservice,cpu,3,2023-05-27 18:14:05,4201,0,4201,,False,2100,2101,49,14,4,True
+OB_adservice_cpu_4,OB,adservice,cpu,4,2023-05-27 23:21:44,4201,0,4201,,False,2100,2101,49,14,4,True
+OB_adservice_cpu_5,OB,adservice,cpu,5,2023-05-27 20:42:14,4201,8,4193,,False,2100,2093,49,14,4,True
+OB_adservice_delay_1,OB,adservice,delay,1,2023-08-21 02:12:12,721,0,721,,False,360,361,57,13,5,True
+OB_adservice_delay_2,OB,adservice,delay,2,2023-08-21 02:25:00,721,0,721,,False,360,361,57,13,5,True
+OB_adservice_delay_3,OB,adservice,delay,3,2023-08-21 02:37:48,721,0,721,,False,360,361,57,13,5,True
+OB_adservice_delay_4,OB,adservice,delay,4,2023-08-21 02:50:36,721,0,721,,False,360,361,57,13,5,True
+OB_adservice_delay_5,OB,adservice,delay,5,2023-08-21 10:03:09,721,0,721,,False,360,361,58,13,5,True
+OB_adservice_disk_1,OB,adservice,disk,1,2023-12-12 04:20:17,721,0,721,,False,360,361,56,13,6,True
+OB_adservice_disk_2,OB,adservice,disk,2,2023-12-12 05:30:42,721,0,721,,False,360,361,57,13,6,True
+OB_adservice_disk_3,OB,adservice,disk,3,2023-12-12 05:43:37,721,0,721,,False,360,361,57,13,6,True
+OB_adservice_disk_4,OB,adservice,disk,4,2023-12-12 05:56:29,721,0,721,,False,360,361,57,13,6,True
+OB_adservice_disk_5,OB,adservice,disk,5,2023-12-12 06:09:20,721,0,721,,False,360,361,57,13,6,True
+OB_adservice_loss_1,OB,adservice,loss,1,2023-08-29 15:14:13,721,0,721,,False,360,361,59,13,5,True
+OB_adservice_loss_2,OB,adservice,loss,2,2023-08-29 13:42:17,721,0,721,,False,360,361,59,13,5,True
+OB_adservice_loss_3,OB,adservice,loss,3,2023-08-29 13:55:08,721,0,721,,False,360,361,59,13,5,True
+OB_adservice_loss_4,OB,adservice,loss,4,2023-08-21 23:25:54,721,0,721,,False,360,361,59,13,5,True
+OB_adservice_loss_5,OB,adservice,loss,5,2023-08-29 14:08:01,721,0,721,,False,360,361,59,13,5,True
+OB_adservice_mem_1,OB,adservice,mem,1,2023-05-27 21:59:02,4201,0,4201,,False,2100,2101,49,14,4,True
+OB_adservice_mem_2,OB,adservice,mem,2,2023-05-28 00:34:06,4201,0,4201,,False,2100,2101,49,14,4,True
+OB_adservice_mem_3,OB,adservice,mem,3,2023-05-28 01:46:31,4201,0,4201,,False,2100,2101,49,14,4,True
+OB_adservice_mem_4,OB,adservice,mem,4,2023-05-28 02:58:58,4201,0,4201,,False,2100,2101,49,14,4,True
+OB_adservice_mem_5,OB,adservice,mem,5,2023-05-28 04:11:24,4201,0,4201,,False,2100,2101,49,14,4,True
+OB_cartservice_cpu_1,OB,cartservice,cpu,1,2023-05-28 05:23:50,4201,0,4201,,False,2100,2101,49,14,4,True
+OB_cartservice_cpu_2,OB,cartservice,cpu,2,2023-05-28 06:36:10,4201,0,4201,,False,2100,2101,49,14,4,True
+OB_cartservice_cpu_3,OB,cartservice,cpu,3,2023-05-28 07:48:30,4201,0,4201,,False,2100,2101,49,14,4,True
+OB_cartservice_cpu_4,OB,cartservice,cpu,4,2023-05-28 09:00:50,4201,0,4201,,False,2100,2101,49,14,4,True
+OB_cartservice_cpu_5,OB,cartservice,cpu,5,2023-05-28 10:13:11,4201,0,4201,,False,2100,2101,49,14,4,True
+OB_cartservice_delay_1,OB,cartservice,delay,1,2023-08-21 14:28:32,721,0,721,,False,360,361,58,13,5,True
+OB_cartservice_delay_2,OB,cartservice,delay,2,2023-08-21 14:41:21,721,0,721,,False,360,361,58,13,5,True
+OB_cartservice_delay_3,OB,cartservice,delay,3,2023-08-21 08:59:08,721,0,721,,False,360,361,58,13,5,True
+OB_cartservice_delay_4,OB,cartservice,delay,4,2023-08-21 12:41:44,721,0,721,,False,360,361,58,13,5,True
+OB_cartservice_delay_5,OB,cartservice,delay,5,2023-08-21 14:54:07,721,0,721,,False,360,361,58,13,5,True
+OB_cartservice_disk_1,OB,cartservice,disk,1,2023-12-12 04:33:12,721,0,721,,False,360,361,56,13,5,True
+OB_cartservice_disk_2,OB,cartservice,disk,2,2023-12-12 06:22:11,721,0,721,,False,360,361,57,13,5,True
+OB_cartservice_disk_3,OB,cartservice,disk,3,2023-12-12 06:35:25,721,0,721,,False,360,361,58,14,5,True
+OB_cartservice_disk_4,OB,cartservice,disk,4,2023-12-12 06:48:18,721,0,721,,False,360,361,57,13,5,True
+OB_cartservice_disk_5,OB,cartservice,disk,5,2023-12-12 07:01:09,721,0,721,frontend_error,False,360,361,57,13,5,True
+OB_cartservice_loss_1,OB,cartservice,loss,1,2023-08-29 12:50:52,721,0,721,,False,360,361,59,13,6,True
+OB_cartservice_loss_2,OB,cartservice,loss,2,2023-08-21 18:03:36,721,0,721,,False,360,361,59,13,5,True
+OB_cartservice_loss_3,OB,cartservice,loss,3,2023-08-21 18:16:27,721,0,721,,False,360,361,59,13,5,True
+OB_cartservice_loss_4,OB,cartservice,loss,4,2023-08-21 18:29:19,721,0,721,,False,360,361,59,13,5,True
+OB_cartservice_loss_5,OB,cartservice,loss,5,2023-08-21 18:42:10,721,0,721,,False,360,361,59,13,5,True
+OB_cartservice_mem_1,OB,cartservice,mem,1,2023-05-28 11:25:33,4201,0,4201,,False,2100,2101,49,14,4,True
+OB_cartservice_mem_2,OB,cartservice,mem,2,2023-05-28 12:37:58,4201,0,4201,,False,2100,2101,49,14,4,True
+OB_cartservice_mem_3,OB,cartservice,mem,3,2023-05-28 13:50:21,4201,0,4201,,False,2100,2101,49,14,4,True
+OB_cartservice_mem_4,OB,cartservice,mem,4,2023-05-28 15:02:43,4201,0,4201,,False,2100,2101,49,14,4,True
+OB_cartservice_mem_5,OB,cartservice,mem,5,2023-05-28 16:15:08,4201,0,4201,,False,2100,2101,49,14,4,True
+OB_checkoutservice_cpu_1,OB,checkoutservice,cpu,1,2023-05-28 17:27:31,4201,0,4201,,False,2100,2101,49,14,4,True
+OB_checkoutservice_cpu_2,OB,checkoutservice,cpu,2,2023-05-31 16:52:02,4201,0,4201,,False,2100,2101,49,14,4,True
+OB_checkoutservice_cpu_3,OB,checkoutservice,cpu,3,2023-05-28 19:52:12,4201,0,4201,,False,2100,2101,49,14,4,True
+OB_checkoutservice_cpu_4,OB,checkoutservice,cpu,4,2023-05-31 18:06:16,2827,262,2565,,False,2100,465,49,14,4,True
+OB_checkoutservice_cpu_5,OB,checkoutservice,cpu,5,2023-05-31 21:46:03,4201,0,4201,,False,2100,2101,49,14,4,True
+OB_checkoutservice_delay_1,OB,checkoutservice,delay,1,2023-08-21 07:29:32,721,0,721,,False,360,361,57,13,5,True
+OB_checkoutservice_delay_2,OB,checkoutservice,delay,2,2023-08-21 07:42:20,721,0,721,,False,360,361,57,13,5,True
+OB_checkoutservice_delay_3,OB,checkoutservice,delay,3,2023-08-21 07:55:07,721,0,721,,False,360,361,57,13,5,True
+OB_checkoutservice_delay_4,OB,checkoutservice,delay,4,2023-08-21 08:07:55,721,0,721,frontend_error,False,360,361,57,13,5,True
+OB_checkoutservice_delay_5,OB,checkoutservice,delay,5,2023-08-21 08:20:42,721,0,721,,False,360,361,58,13,5,True
+OB_checkoutservice_disk_1,OB,checkoutservice,disk,1,2023-12-12 04:46:04,721,0,721,,False,360,361,56,13,5,True
+OB_checkoutservice_disk_2,OB,checkoutservice,disk,2,2023-12-12 07:14:06,721,0,721,,False,360,361,58,13,5,True
+OB_checkoutservice_disk_3,OB,checkoutservice,disk,3,2023-12-12 07:27:02,721,0,721,,False,360,361,58,13,5,True
+OB_checkoutservice_disk_4,OB,checkoutservice,disk,4,2023-12-12 07:39:54,721,0,721,,False,360,361,58,13,5,True
+OB_checkoutservice_disk_5,OB,checkoutservice,disk,5,2023-12-12 07:52:45,721,0,721,,False,360,361,58,13,5,True
+OB_checkoutservice_loss_1,OB,checkoutservice,loss,1,2023-08-21 16:12:43,721,0,721,,False,360,361,59,13,5,True
+OB_checkoutservice_loss_2,OB,checkoutservice,loss,2,2023-08-21 16:25:35,721,0,721,,False,360,361,59,13,5,True
+OB_checkoutservice_loss_3,OB,checkoutservice,loss,3,2023-08-21 16:38:25,721,0,721,,False,360,361,59,13,5,True
+OB_checkoutservice_loss_4,OB,checkoutservice,loss,4,2023-08-21 16:51:15,721,0,721,,False,360,361,59,13,5,True
+OB_checkoutservice_loss_5,OB,checkoutservice,loss,5,2023-08-21 17:04:04,721,0,721,,False,360,361,59,13,5,True
+OB_checkoutservice_mem_1,OB,checkoutservice,mem,1,2023-05-31 02:45:12,4201,0,4201,,False,2100,2101,49,14,4,True
+OB_checkoutservice_mem_2,OB,checkoutservice,mem,2,2023-05-31 03:57:33,4201,0,4201,,False,2100,2101,49,14,4,True
+OB_checkoutservice_mem_3,OB,checkoutservice,mem,3,2023-05-29 00:57:59,4201,0,4201,,False,2100,2101,49,14,4,True
+OB_checkoutservice_mem_4,OB,checkoutservice,mem,4,2023-05-29 02:10:20,4201,0,4201,,False,2100,2101,49,14,4,True
+OB_checkoutservice_mem_5,OB,checkoutservice,mem,5,2023-05-31 05:09:53,4201,0,4201,,False,2100,2101,49,14,4,True
+OB_currencyservice_cpu_1,OB,currencyservice,cpu,1,2023-05-31 06:22:14,4201,0,4201,,False,2100,2101,49,14,4,True
+OB_currencyservice_cpu_2,OB,currencyservice,cpu,2,2023-05-31 07:36:06,4201,0,4201,,False,2100,2101,49,14,4,True
+OB_currencyservice_cpu_3,OB,currencyservice,cpu,3,2023-05-31 08:50:09,4201,0,4201,,False,2100,2101,49,14,4,True
+OB_currencyservice_cpu_4,OB,currencyservice,cpu,4,2023-05-31 10:02:29,4201,0,4201,,False,2100,2101,49,14,4,True
+OB_currencyservice_cpu_5,OB,currencyservice,cpu,5,2023-05-31 11:16:16,4201,0,4201,,False,2100,2101,49,14,4,True
+OB_currencyservice_delay_1,OB,currencyservice,delay,1,2023-08-21 00:04:10,721,0,721,,False,360,361,57,13,5,True
+OB_currencyservice_delay_2,OB,currencyservice,delay,2,2023-08-21 00:17:00,721,0,721,,False,360,361,57,13,5,True
+OB_currencyservice_delay_3,OB,currencyservice,delay,3,2023-08-21 09:37:32,721,0,721,,False,360,361,58,13,5,True
+OB_currencyservice_delay_4,OB,currencyservice,delay,4,2023-08-21 09:50:20,721,0,721,,False,360,361,58,13,5,True
+OB_currencyservice_delay_5,OB,currencyservice,delay,5,2023-08-21 00:55:23,721,0,721,,False,360,361,57,13,5,True
+OB_currencyservice_disk_1,OB,currencyservice,disk,1,2023-12-12 04:58:54,721,0,721,,False,360,361,56,13,5,True
+OB_currencyservice_disk_2,OB,currencyservice,disk,2,2023-12-12 08:05:41,721,0,721,,False,360,361,58,13,5,True
+OB_currencyservice_disk_3,OB,currencyservice,disk,3,2023-12-12 11:19:34,721,0,721,,False,360,361,58,13,5,True
+OB_currencyservice_disk_4,OB,currencyservice,disk,4,2023-12-12 09:25:52,721,0,721,,False,360,361,56,13,5,True
+OB_currencyservice_disk_5,OB,currencyservice,disk,5,2023-12-12 09:38:44,721,0,721,,False,360,361,56,13,5,True
+OB_currencyservice_loss_1,OB,currencyservice,loss,1,2023-08-29 13:03:43,721,0,721,,False,360,361,59,13,5,True
+OB_currencyservice_loss_2,OB,currencyservice,loss,2,2023-08-21 19:41:51,721,0,721,,False,360,361,59,13,5,True
+OB_currencyservice_loss_3,OB,currencyservice,loss,3,2023-08-21 19:54:45,721,0,721,,False,360,361,59,13,5,True
+OB_currencyservice_loss_4,OB,currencyservice,loss,4,2023-08-21 20:07:39,721,0,721,,False,360,361,59,13,5,True
+OB_currencyservice_loss_5,OB,currencyservice,loss,5,2023-08-21 20:20:34,721,0,721,,False,360,361,59,13,5,True
+OB_currencyservice_mem_1,OB,currencyservice,mem,1,2023-05-29 07:58:02,4201,0,4201,,False,2100,2101,49,14,4,True
+OB_currencyservice_mem_2,OB,currencyservice,mem,2,2023-05-29 09:10:23,4201,0,4201,,False,2100,2101,49,14,4,True
+OB_currencyservice_mem_3,OB,currencyservice,mem,3,2023-05-29 10:22:43,4201,0,4201,,False,2100,2101,49,14,4,True
+OB_currencyservice_mem_4,OB,currencyservice,mem,4,2023-05-31 12:30:21,4201,0,4201,,False,2100,2101,49,14,4,True
+OB_currencyservice_mem_5,OB,currencyservice,mem,5,2023-05-31 13:43:32,4201,0,4201,,False,2100,2101,49,14,4,True
+OB_productcatalogservice_cpu_1,OB,productcatalogservice,cpu,1,2023-05-29 12:49:37,4201,0,4201,,False,2100,2101,49,14,4,True
+OB_productcatalogservice_cpu_2,OB,productcatalogservice,cpu,2,2023-05-29 14:01:56,4201,0,4201,,False,2100,2101,49,14,4,True
+OB_productcatalogservice_cpu_3,OB,productcatalogservice,cpu,3,2023-05-29 15:14:15,4201,0,4201,InboundPassthroughClusterIpv4_error InboundPassthroughClusterIpv4_load PassthroughCluster_error PassthroughCluster_load adservice_load carts_error carts_load cartservice_load catalogue_error catalogue_load checkoutservice_load currencyservice_load emailservice_load front-end_load frontend-external_error frontend-external_load frontend_error frontend_load orders_error orders_load paymentservice_load productcatalogservice_load recommendationservice_load shippingservice_load,False,2100,2101,34,12,3,True
+OB_productcatalogservice_cpu_4,OB,productcatalogservice,cpu,4,2023-05-31 14:56:20,4201,14,4187,,False,2100,2087,49,14,4,True
+OB_productcatalogservice_cpu_5,OB,productcatalogservice,cpu,5,2023-05-31 20:05:32,4201,0,4201,,False,2100,2101,49,14,4,True
+OB_productcatalogservice_delay_1,OB,productcatalogservice,delay,1,2023-08-21 03:41:46,721,0,721,,False,360,361,57,13,5,True
+OB_productcatalogservice_delay_2,OB,productcatalogservice,delay,2,2023-08-21 13:20:19,721,0,721,,False,360,361,58,13,5,True
+OB_productcatalogservice_delay_3,OB,productcatalogservice,delay,3,2023-08-21 10:41:34,721,0,721,,False,360,361,58,13,5,True
+OB_productcatalogservice_delay_4,OB,productcatalogservice,delay,4,2023-08-22 12:13:48,721,0,721,,False,360,361,56,13,5,True
+OB_productcatalogservice_delay_5,OB,productcatalogservice,delay,5,2023-08-21 11:07:22,721,0,721,,False,360,361,58,13,5,True
+OB_productcatalogservice_disk_1,OB,productcatalogservice,disk,1,2023-12-12 05:11:48,721,0,721,,False,360,361,57,13,5,True
+OB_productcatalogservice_disk_2,OB,productcatalogservice,disk,2,2023-12-12 09:51:37,721,0,721,,False,360,361,57,13,5,True
+OB_productcatalogservice_disk_3,OB,productcatalogservice,disk,3,2023-12-12 10:04:30,721,0,721,,False,360,361,57,13,5,True
+OB_productcatalogservice_disk_4,OB,productcatalogservice,disk,4,2023-12-12 10:17:18,721,0,721,,False,360,361,58,13,5,True
+OB_productcatalogservice_disk_5,OB,productcatalogservice,disk,5,2023-12-12 10:30:05,721,0,721,,False,360,361,58,13,5,True
+OB_productcatalogservice_loss_1,OB,productcatalogservice,loss,1,2023-08-22 00:52:15,721,0,721,,False,360,361,59,13,6,True
+OB_productcatalogservice_loss_2,OB,productcatalogservice,loss,2,2023-08-22 01:05:11,721,0,721,,False,360,361,59,13,6,True
+OB_productcatalogservice_loss_3,OB,productcatalogservice,loss,3,2023-08-22 01:18:07,721,0,721,,False,360,361,59,13,6,True
+OB_productcatalogservice_loss_4,OB,productcatalogservice,loss,4,2023-08-22 01:31:05,721,0,721,,False,360,361,59,13,6,True
+OB_productcatalogservice_loss_5,OB,productcatalogservice,loss,5,2023-08-22 01:44:02,721,0,721,,False,360,361,59,13,6,True
+OB_productcatalogservice_mem_1,OB,productcatalogservice,mem,1,2023-05-29 17:58:54,4201,0,4201,,False,2100,2101,49,14,4,True
+OB_productcatalogservice_mem_2,OB,productcatalogservice,mem,2,2023-05-29 19:11:14,4201,0,4201,,False,2100,2101,49,14,4,True
+OB_productcatalogservice_mem_3,OB,productcatalogservice,mem,3,2023-05-29 20:23:33,4201,0,4201,,False,2100,2101,49,14,4,True
+OB_productcatalogservice_mem_4,OB,productcatalogservice,mem,4,2023-05-29 21:35:54,4201,0,4201,,False,2100,2101,49,14,4,True
+OB_productcatalogservice_mem_5,OB,productcatalogservice,mem,5,2023-05-29 22:48:15,4201,0,4201,,False,2100,2101,49,14,4,True
+SS_carts_cpu_1,SS,carts,cpu,1,2023-08-26 16:51:09,721,0,721,,False,360,361,59,15,6,True
+SS_carts_cpu_2,SS,carts,cpu,2,2023-08-26 23:04:52,721,0,721,,False,360,361,59,15,6,True
+SS_carts_cpu_3,SS,carts,cpu,3,2023-08-26 23:17:41,721,0,721,,False,360,361,59,15,6,True
+SS_carts_cpu_4,SS,carts,cpu,4,2023-08-26 23:36:33,721,0,721,,False,360,361,59,15,6,True
+SS_carts_cpu_5,SS,carts,cpu,5,2023-08-26 23:49:21,721,0,721,,False,360,361,59,15,6,True
+SS_carts_delay_1,SS,carts,delay,1,2023-08-26 17:04:06,721,0,721,,False,360,361,59,15,6,True
+SS_carts_delay_2,SS,carts,delay,2,2023-08-27 00:08:05,721,0,721,,False,360,361,59,15,6,True
+SS_carts_delay_3,SS,carts,delay,3,2023-08-27 00:20:58,721,0,721,,False,360,361,59,15,6,True
+SS_carts_delay_4,SS,carts,delay,4,2023-08-27 00:39:45,721,0,721,,False,360,361,58,15,6,True
+SS_carts_delay_5,SS,carts,delay,5,2023-08-27 00:52:36,721,0,721,,False,360,361,58,15,6,True
+SS_carts_disk_1,SS,carts,disk,1,2023-12-12 06:04:52,721,0,721,,False,360,361,57,15,5,True
+SS_carts_disk_2,SS,carts,disk,2,2023-12-12 07:08:31,721,0,721,,False,360,361,57,15,5,True
+SS_carts_disk_3,SS,carts,disk,3,2023-12-12 07:21:28,721,0,721,,False,360,361,57,15,5,True
+SS_carts_disk_4,SS,carts,disk,4,2023-12-12 07:34:23,721,0,721,,False,360,361,57,15,5,True
+SS_carts_disk_5,SS,carts,disk,5,2023-12-12 07:47:18,721,0,721,,False,360,361,57,15,5,True
+SS_carts_loss_1,SS,carts,loss,1,2023-08-26 17:36:01,721,0,721,,False,360,361,59,15,6,True
+SS_carts_loss_2,SS,carts,loss,2,2023-08-27 02:14:37,721,0,721,,False,360,361,59,15,6,True
+SS_carts_loss_3,SS,carts,loss,3,2023-08-27 02:27:30,721,0,721,,False,360,361,59,15,6,True
+SS_carts_loss_4,SS,carts,loss,4,2023-08-27 02:46:18,721,0,721,,False,360,361,60,15,6,True
+SS_carts_loss_5,SS,carts,loss,5,2023-08-27 02:59:10,721,0,721,,False,360,361,60,15,6,True
+SS_carts_mem_1,SS,carts,mem,1,2023-08-26 17:23:01,721,0,721,,False,360,361,59,15,6,True
+SS_carts_mem_2,SS,carts,mem,2,2023-08-27 01:11:21,721,0,721,,False,360,361,58,15,6,True
+SS_carts_mem_3,SS,carts,mem,3,2023-08-27 01:24:11,721,0,721,,False,360,361,58,15,6,True
+SS_carts_mem_4,SS,carts,mem,4,2023-08-27 01:42:57,721,0,721,,False,360,361,59,15,6,True
+SS_carts_mem_5,SS,carts,mem,5,2023-08-27 01:55:48,721,0,721,,False,360,361,59,15,6,True
+SS_catalogue_cpu_1,SS,catalogue,cpu,1,2023-08-26 17:55:09,721,0,721,,False,360,361,58,15,5,True
+SS_catalogue_cpu_2,SS,catalogue,cpu,2,2023-08-27 03:17:57,721,0,721,,False,360,361,58,15,5,True
+SS_catalogue_cpu_3,SS,catalogue,cpu,3,2023-08-28 14:37:23,721,0,721,,False,360,361,59,15,5,True
+SS_catalogue_cpu_4,SS,catalogue,cpu,4,2023-08-28 18:03:03,721,0,721,,False,360,361,59,15,5,True
+SS_catalogue_cpu_5,SS,catalogue,cpu,5,2023-08-27 04:02:22,721,0,721,,False,360,361,58,15,5,True
+SS_catalogue_delay_1,SS,catalogue,delay,1,2023-08-28 01:25:56,721,0,721,,False,360,361,59,15,5,True
+SS_catalogue_delay_2,SS,catalogue,delay,2,2023-08-28 01:38:49,721,0,721,,False,360,361,59,15,5,True
+SS_catalogue_delay_3,SS,catalogue,delay,3,2023-08-28 01:57:44,721,0,721,,False,360,361,59,15,5,True
+SS_catalogue_delay_4,SS,catalogue,delay,4,2023-08-28 02:10:35,721,0,721,,False,360,361,59,15,5,True
+SS_catalogue_delay_5,SS,catalogue,delay,5,2023-08-28 02:29:22,721,0,721,,False,360,361,58,15,5,True
+SS_catalogue_disk_1,SS,catalogue,disk,1,2023-12-12 06:17:46,721,0,721,,False,360,361,57,15,5,True
+SS_catalogue_disk_2,SS,catalogue,disk,2,2023-12-12 08:00:15,721,0,721,,False,360,361,57,15,5,True
+SS_catalogue_disk_3,SS,catalogue,disk,3,2023-12-12 08:13:13,721,74,647,,False,360,287,57,15,5,True
+SS_catalogue_disk_4,SS,catalogue,disk,4,2023-12-12 09:27:20,721,0,721,,False,360,361,63,16,6,True
+SS_catalogue_disk_5,SS,catalogue,disk,5,2023-12-12 09:40:25,721,0,721,,False,360,361,60,15,5,True
+SS_catalogue_loss_1,SS,catalogue,loss,1,2023-08-26 18:39:54,721,0,721,,False,360,361,60,15,6,True
+SS_catalogue_loss_2,SS,catalogue,loss,2,2023-08-27 06:28:01,721,0,721,catalogue_error,True,360,361,59,15,5,True
+SS_catalogue_loss_3,SS,catalogue,loss,3,2023-08-27 06:40:52,721,0,721,,False,360,361,60,15,6,True
+SS_catalogue_loss_4,SS,catalogue,loss,4,2023-08-27 06:59:50,721,0,721,,False,360,361,59,15,5,True
+SS_catalogue_loss_5,SS,catalogue,loss,5,2023-08-27 07:12:42,721,0,721,,False,360,361,60,15,6,True
+SS_catalogue_mem_1,SS,catalogue,mem,1,2023-08-26 18:26:58,721,0,721,catalogue_error,True,360,361,59,15,5,True
+SS_catalogue_mem_2,SS,catalogue,mem,2,2023-08-27 05:24:40,721,0,721,catalogue_error,True,360,361,59,15,5,True
+SS_catalogue_mem_3,SS,catalogue,mem,3,2023-08-27 05:37:30,721,0,721,,False,360,361,60,15,6,True
+SS_catalogue_mem_4,SS,catalogue,mem,4,2023-08-27 05:56:14,721,0,721,catalogue_error,True,360,361,58,15,5,True
+SS_catalogue_mem_5,SS,catalogue,mem,5,2023-08-27 06:09:04,721,0,721,,False,360,361,59,15,6,True
+SS_orders_cpu_1,SS,orders,cpu,1,2023-08-26 18:58:47,721,0,721,,False,360,361,59,15,6,True
+SS_orders_cpu_2,SS,orders,cpu,2,2023-08-27 07:31:31,721,0,721,,False,360,361,58,15,6,True
+SS_orders_cpu_3,SS,orders,cpu,3,2023-08-27 07:44:20,721,0,721,,False,360,361,58,15,6,True
+SS_orders_cpu_4,SS,orders,cpu,4,2023-08-27 08:03:03,721,0,721,,False,360,361,60,15,6,True
+SS_orders_cpu_5,SS,orders,cpu,5,2023-08-27 08:15:53,721,0,721,,False,360,361,60,15,6,True
+SS_orders_delay_1,SS,orders,delay,1,2023-08-26 19:11:39,721,0,721,,False,360,361,59,15,6,True
+SS_orders_delay_2,SS,orders,delay,2,2023-08-27 08:34:39,721,0,721,,False,360,361,59,15,6,True
+SS_orders_delay_3,SS,orders,delay,3,2023-08-27 08:47:30,721,0,721,,False,360,361,59,15,6,True
+SS_orders_delay_4,SS,orders,delay,4,2023-08-27 09:06:17,721,0,721,,False,360,361,59,15,6,True
+SS_orders_delay_5,SS,orders,delay,5,2023-08-27 09:19:08,721,0,721,,False,360,361,59,15,6,True
+SS_orders_disk_1,SS,orders,disk,1,2023-12-12 06:30:41,721,0,721,,False,360,361,57,15,6,True
+SS_orders_disk_2,SS,orders,disk,2,2023-12-12 09:53:40,721,0,721,,False,360,361,60,15,6,True
+SS_orders_disk_3,SS,orders,disk,3,2023-12-12 10:06:40,721,0,721,,False,360,361,60,15,6,True
+SS_orders_disk_4,SS,orders,disk,4,2023-12-12 10:19:41,721,0,721,,False,360,361,60,15,6,True
+SS_orders_disk_5,SS,orders,disk,5,2023-12-12 10:32:42,721,0,721,,False,360,361,60,15,6,True
+SS_orders_loss_1,SS,orders,loss,1,2023-08-28 15:02:57,721,0,721,front-end_error,False,360,361,59,15,6,True
+SS_orders_loss_2,SS,orders,loss,2,2023-08-28 15:15:45,721,0,721,,False,360,361,60,15,6,True
+SS_orders_loss_3,SS,orders,loss,3,2023-08-28 15:34:32,721,0,721,,False,360,361,59,15,6,True
+SS_orders_loss_4,SS,orders,loss,4,2023-08-28 04:04:23,721,0,721,,False,360,361,59,15,6,True
+SS_orders_loss_5,SS,orders,loss,5,2023-08-28 04:17:14,721,0,721,,False,360,361,59,15,6,True
+SS_orders_mem_1,SS,orders,mem,1,2023-08-26 19:30:43,721,0,721,,False,360,361,59,15,6,True
+SS_orders_mem_2,SS,orders,mem,2,2023-08-27 09:37:51,721,0,721,,False,360,361,59,15,6,True
+SS_orders_mem_3,SS,orders,mem,3,2023-08-28 02:42:14,721,0,721,,False,360,361,58,15,6,True
+SS_orders_mem_4,SS,orders,mem,4,2023-08-27 10:09:24,721,0,721,,False,360,361,59,15,6,True
+SS_orders_mem_5,SS,orders,mem,5,2023-08-28 03:01:02,721,0,721,,False,360,361,59,15,6,True
+SS_payment_cpu_1,SS,payment,cpu,1,2023-08-26 20:02:44,721,0,721,,False,360,361,59,15,5,True
+SS_payment_cpu_2,SS,payment,cpu,2,2023-08-27 11:44:25,721,0,721,,False,360,361,58,15,5,True
+SS_payment_cpu_3,SS,payment,cpu,3,2023-08-27 11:57:15,721,0,721,,False,360,361,58,15,5,True
+SS_payment_cpu_4,SS,payment,cpu,4,2023-08-27 12:16:00,721,0,721,,False,360,361,58,15,5,True
+SS_payment_cpu_5,SS,payment,cpu,5,2023-08-27 12:28:48,721,0,721,,False,360,361,58,15,5,True
+SS_payment_delay_1,SS,payment,delay,1,2023-08-28 04:36:00,721,0,721,,False,360,361,59,15,5,True
+SS_payment_delay_2,SS,payment,delay,2,2023-08-27 12:47:44,721,0,721,,False,360,361,58,15,5,True
+SS_payment_delay_3,SS,payment,delay,3,2023-08-27 13:00:35,721,0,721,,False,360,361,58,15,5,True
+SS_payment_delay_4,SS,payment,delay,4,2023-08-27 13:19:22,721,0,721,,False,360,361,59,15,5,True
+SS_payment_delay_5,SS,payment,delay,5,2023-08-27 13:32:14,721,0,721,,False,360,361,59,15,5,True
+SS_payment_disk_1,SS,payment,disk,1,2023-12-12 06:43:35,721,0,721,,False,360,361,57,15,5,True
+SS_payment_disk_2,SS,payment,disk,2,2023-12-12 10:45:43,721,0,721,,False,360,361,60,15,5,True
+SS_payment_disk_3,SS,payment,disk,3,2023-12-12 10:58:42,721,0,721,,False,360,361,60,15,5,True
+SS_payment_disk_4,SS,payment,disk,4,2023-12-12 11:11:42,721,0,721,,False,360,361,60,15,5,True
+SS_payment_disk_5,SS,payment,disk,5,2023-12-12 11:24:42,721,0,721,,False,360,361,60,15,5,True
+SS_payment_loss_1,SS,payment,loss,1,2023-08-28 10:29:51,721,0,721,,False,360,361,58,15,5,True
+SS_payment_loss_2,SS,payment,loss,2,2023-08-28 10:42:44,721,0,721,,False,360,361,58,15,5,True
+SS_payment_loss_3,SS,payment,loss,3,2023-08-28 13:46:59,721,0,721,,False,360,361,58,15,5,True
+SS_payment_loss_4,SS,payment,loss,4,2023-08-28 10:03:17,721,0,721,,False,360,361,58,15,5,True
+SS_payment_loss_5,SS,payment,loss,5,2023-08-28 10:16:11,721,0,721,,False,360,361,58,15,5,True
+SS_payment_mem_1,SS,payment,mem,1,2023-08-28 15:47:21,721,0,721,payment_error,True,360,361,59,15,5,True
+SS_payment_mem_2,SS,payment,mem,2,2023-08-27 13:51:13,721,0,721,payment_error,True,360,361,58,15,5,True
+SS_payment_mem_3,SS,payment,mem,3,2023-08-27 14:04:02,721,0,721,front-end_error,False,360,361,59,15,6,True
+SS_payment_mem_4,SS,payment,mem,4,2023-08-27 14:22:46,721,0,721,payment_error,True,360,361,58,15,5,True
+SS_payment_mem_5,SS,payment,mem,5,2023-08-27 14:35:38,721,0,721,,False,360,361,59,15,6,True
+SS_user_cpu_1,SS,user,cpu,1,2023-08-28 06:11:32,721,0,721,,False,360,361,59,15,6,True
+SS_user_cpu_2,SS,user,cpu,2,2023-08-27 15:57:57,721,0,721,,False,360,361,59,15,5,True
+SS_user_cpu_3,SS,user,cpu,3,2023-08-27 16:10:48,721,0,721,,False,360,361,59,15,5,True
+SS_user_cpu_4,SS,user,cpu,4,2023-08-28 06:24:25,721,0,721,,False,360,361,59,15,6,True
+SS_user_cpu_5,SS,user,cpu,5,2023-08-28 06:43:08,721,0,721,,False,360,361,60,15,6,True
+SS_user_delay_1,SS,user,delay,1,2023-08-26 21:15:52,721,0,721,,False,360,361,59,15,5,True
+SS_user_delay_2,SS,user,delay,2,2023-08-27 17:01:16,721,0,721,,False,360,361,58,15,5,True
+SS_user_delay_3,SS,user,delay,3,2023-08-27 17:14:06,721,0,721,,False,360,361,58,15,5,True
+SS_user_delay_4,SS,user,delay,4,2023-08-27 17:33:02,721,0,721,,False,360,361,59,15,5,True
+SS_user_delay_5,SS,user,delay,5,2023-08-27 17:45:53,721,0,721,,False,360,361,59,15,5,True
+SS_user_disk_1,SS,user,disk,1,2023-12-12 11:37:53,721,0,721,,False,360,361,60,15,6,True
+SS_user_disk_2,SS,user,disk,2,2023-12-12 11:51:08,721,0,721,,False,360,361,60,15,6,True
+SS_user_disk_3,SS,user,disk,3,2023-12-12 12:04:17,721,0,721,,False,360,361,60,15,6,True
+SS_user_disk_4,SS,user,disk,4,2023-12-12 12:17:21,721,0,721,,False,360,361,60,15,6,True
+SS_user_disk_5,SS,user,disk,5,2023-12-12 12:30:24,721,0,721,,False,360,361,60,15,6,True
+SS_user_loss_1,SS,user,loss,1,2023-08-28 11:09:51,721,0,721,,False,360,361,60,15,5,True
+SS_user_loss_2,SS,user,loss,2,2023-08-27 18:54:58,721,0,721,,False,360,361,58,15,5,True
+SS_user_loss_3,SS,user,loss,3,2023-08-28 20:27:48,721,0,721,,False,360,361,59,15,6,True
+SS_user_loss_4,SS,user,loss,4,2023-08-27 19:26:52,721,0,721,user_error,True,360,361,59,15,5,True
+SS_user_loss_5,SS,user,loss,5,2023-08-28 11:22:44,721,0,721,,False,360,361,60,15,5,True
+SS_user_mem_1,SS,user,mem,1,2023-08-26 21:34:47,721,114,607,user_error,True,360,247,59,15,5,True
+SS_user_mem_2,SS,user,mem,2,2023-08-28 06:55:58,721,0,721,,False,360,361,60,15,6,True
+SS_user_mem_3,SS,user,mem,3,2023-08-28 20:02:06,721,0,721,,False,360,361,59,15,6,True
+SS_user_mem_4,SS,user,mem,4,2023-08-28 20:14:57,721,0,721,,False,360,361,59,15,6,True
+SS_user_mem_5,SS,user,mem,5,2023-08-27 18:35:58,721,0,721,,False,360,361,60,15,6,True
+TT_ts-auth-service_cpu_1,TT,ts-auth-service,cpu,1,2023-08-28 01:50:18,961,0,961,,False,480,481,220,64,5,True
+TT_ts-auth-service_cpu_2,TT,ts-auth-service,cpu,2,2023-08-28 12:09:06,961,0,961,,False,480,481,218,64,5,True
+TT_ts-auth-service_cpu_3,TT,ts-auth-service,cpu,3,2023-08-28 19:06:09,961,0,961,,False,480,481,217,64,5,True
+TT_ts-auth-service_cpu_4,TT,ts-auth-service,cpu,4,2023-08-29 02:35:59,961,0,961,ts-payment-service_latency-50 ts-payment-service_latency-90,False,480,481,198,64,5,True
+TT_ts-auth-service_cpu_5,TT,ts-auth-service,cpu,5,2023-08-29 09:30:41,961,0,961,ts-payment-service_latency-50 ts-payment-service_latency-90,False,480,481,197,64,5,True
+TT_ts-auth-service_delay_1,TT,ts-auth-service,delay,1,2023-08-28 02:10:00,961,0,961,,False,480,481,220,64,5,True
+TT_ts-auth-service_delay_2,TT,ts-auth-service,delay,2,2023-08-28 21:36:49,961,0,961,,False,480,481,218,64,5,True
+TT_ts-auth-service_delay_3,TT,ts-auth-service,delay,3,2023-08-28 19:26:26,961,0,961,,False,480,481,217,64,5,True
+TT_ts-auth-service_delay_4,TT,ts-auth-service,delay,4,2023-08-29 02:56:04,961,0,961,ts-auth-service_error ts-payment-service_latency-50 ts-payment-service_latency-90,True,480,481,198,64,5,True
+TT_ts-auth-service_delay_5,TT,ts-auth-service,delay,5,2023-08-29 09:50:38,961,0,961,ts-payment-service_latency-50 ts-payment-service_latency-90,False,480,481,197,64,5,True
+TT_ts-auth-service_disk_1,TT,ts-auth-service,disk,1,2023-12-12 12:45:43,721,0,721,,False,360,361,228,64,5,True
+TT_ts-auth-service_disk_2,TT,ts-auth-service,disk,2,2023-12-12 13:01:47,721,0,721,,False,360,361,228,64,5,True
+TT_ts-auth-service_disk_3,TT,ts-auth-service,disk,3,2023-12-12 13:18:07,721,0,721,,False,360,361,228,64,5,True
+TT_ts-auth-service_disk_4,TT,ts-auth-service,disk,4,2023-12-12 13:34:15,721,0,721,,False,360,361,228,64,5,True
+TT_ts-auth-service_disk_5,TT,ts-auth-service,disk,5,2023-12-12 13:50:49,721,0,721,ts-admin-basic-info-service_error,False,360,361,230,64,5,True
+TT_ts-auth-service_loss_1,TT,ts-auth-service,loss,1,2023-08-28 02:49:46,961,0,961,ts-contacts-service_error ts-preserve-other-service_error,False,480,481,223,64,5,True
+TT_ts-auth-service_loss_2,TT,ts-auth-service,loss,2,2023-08-28 13:21:05,961,0,961,,False,480,481,216,64,5,True
+TT_ts-auth-service_loss_3,TT,ts-auth-service,loss,3,2023-08-28 20:14:02,961,0,961,,False,480,481,215,64,5,True
+TT_ts-auth-service_loss_4,TT,ts-auth-service,loss,4,2023-08-29 03:37:06,961,0,961,ts-payment-service_latency-50 ts-payment-service_latency-90,False,480,481,199,64,6,True
+TT_ts-auth-service_loss_5,TT,ts-auth-service,loss,5,2023-08-29 10:31:13,961,0,961,ts-payment-service_latency-50 ts-payment-service_latency-90,False,480,481,198,64,6,True
+TT_ts-auth-service_mem_1,TT,ts-auth-service,mem,1,2023-08-28 02:29:54,961,0,961,ts-seat-service_error ts-travel-service_error,False,480,481,220,64,5,True
+TT_ts-auth-service_mem_2,TT,ts-auth-service,mem,2,2023-08-29 19:02:36,961,0,961,ts-payment-service_latency-50 ts-payment-service_latency-90,False,480,481,197,64,5,True
+TT_ts-auth-service_mem_3,TT,ts-auth-service,mem,3,2023-08-28 19:46:36,961,0,961,ts-price-service_error,False,480,481,217,64,5,True
+TT_ts-auth-service_mem_4,TT,ts-auth-service,mem,4,2023-08-29 22:02:04,961,0,961,ts-payment-service_latency-50 ts-payment-service_latency-90,False,480,481,197,64,5,True
+TT_ts-auth-service_mem_5,TT,ts-auth-service,mem,5,2023-08-29 23:08:35,961,0,961,ts-payment-service_latency-50 ts-payment-service_latency-90,False,480,481,196,64,5,True
+TT_ts-order-service_cpu_1,TT,ts-order-service,cpu,1,2023-08-28 07:22:45,961,0,961,,False,480,481,219,64,5,True
+TT_ts-order-service_cpu_2,TT,ts-order-service,cpu,2,2023-08-28 17:46:47,961,0,961,,False,480,481,215,64,5,True
+TT_ts-order-service_cpu_3,TT,ts-order-service,cpu,3,2023-08-29 01:11:27,961,0,961,ts-payment-service_latency-50 ts-payment-service_latency-90,False,480,481,199,64,6,True
+TT_ts-order-service_cpu_4,TT,ts-order-service,cpu,4,2023-08-29 08:03:35,961,0,961,ts-payment-service_latency-50 ts-payment-service_latency-90,False,480,481,198,64,6,True
+TT_ts-order-service_cpu_5,TT,ts-order-service,cpu,5,2023-08-29 14:55:05,961,0,961,ts-payment-service_latency-50 ts-payment-service_latency-90,False,480,481,199,64,6,True
+TT_ts-order-service_delay_1,TT,ts-order-service,delay,1,2023-08-28 07:43:24,961,0,961,,False,480,481,219,64,5,True
+TT_ts-order-service_delay_2,TT,ts-order-service,delay,2,2023-08-28 18:07:01,961,0,961,,False,480,481,215,64,5,True
+TT_ts-order-service_delay_3,TT,ts-order-service,delay,3,2023-08-29 01:31:38,961,0,961,ts-payment-service_latency-50 ts-payment-service_latency-90,False,480,481,199,64,6,True
+TT_ts-order-service_delay_4,TT,ts-order-service,delay,4,2023-08-29 08:23:36,961,0,961,ts-payment-service_latency-50 ts-payment-service_latency-90,False,480,481,198,64,6,True
+TT_ts-order-service_delay_5,TT,ts-order-service,delay,5,2023-08-29 15:15:06,961,0,961,ts-payment-service_latency-50 ts-payment-service_latency-90,False,480,481,199,64,6,True
+TT_ts-order-service_disk_1,TT,ts-order-service,disk,1,2023-12-12 14:06:59,721,0,721,,False,360,361,232,64,5,True
+TT_ts-order-service_disk_2,TT,ts-order-service,disk,2,2023-12-12 14:23:50,721,0,721,,False,360,361,233,64,5,True
+TT_ts-order-service_disk_3,TT,ts-order-service,disk,3,2023-12-12 14:39:52,721,0,721,,False,360,361,236,64,5,True
+TT_ts-order-service_disk_4,TT,ts-order-service,disk,4,2023-12-12 14:56:47,721,0,721,,False,360,361,236,64,5,True
+TT_ts-order-service_disk_5,TT,ts-order-service,disk,5,2023-12-12 15:13:01,721,0,721,,False,360,361,236,64,5,True
+TT_ts-order-service_loss_1,TT,ts-order-service,loss,1,2023-08-28 08:16:07,961,0,961,,False,480,481,223,64,6,True
+TT_ts-order-service_loss_2,TT,ts-order-service,loss,2,2023-08-28 18:45:52,961,0,961,ts-travel-service_error,False,480,481,216,64,6,True
+TT_ts-order-service_loss_3,TT,ts-order-service,loss,3,2023-08-29 02:15:56,961,0,961,ts-payment-service_latency-50 ts-payment-service_latency-90,False,480,481,198,64,6,True
+TT_ts-order-service_loss_4,TT,ts-order-service,loss,4,2023-08-29 09:10:41,961,0,961,ts-order-service_error ts-payment-service_latency-50 ts-payment-service_latency-90,True,480,481,196,64,5,True
+TT_ts-order-service_loss_5,TT,ts-order-service,loss,5,2023-08-29 16:02:08,961,0,961,ts-order-service_error ts-payment-service_latency-50 ts-payment-service_latency-90,True,480,481,197,64,5,True
+TT_ts-order-service_mem_1,TT,ts-order-service,mem,1,2023-08-29 18:42:39,961,0,961,ts-payment-service_latency-50 ts-payment-service_latency-90,False,480,481,197,64,5,True
+TT_ts-order-service_mem_2,TT,ts-order-service,mem,2,2023-08-29 21:02:55,961,0,961,ts-payment-service_latency-50 ts-payment-service_latency-90,False,480,481,197,64,5,True
+TT_ts-order-service_mem_3,TT,ts-order-service,mem,3,2023-08-29 01:58:57,961,113,848,ts-payment-service_latency-50 ts-payment-service_latency-90,False,480,368,198,64,6,True
+TT_ts-order-service_mem_4,TT,ts-order-service,mem,4,2023-08-29 08:50:35,961,0,961,ts-payment-service_latency-50 ts-payment-service_latency-90,False,480,481,196,64,5,True
+TT_ts-order-service_mem_5,TT,ts-order-service,mem,5,2023-08-29 15:42:05,961,0,961,ts-payment-service_latency-50 ts-payment-service_latency-90,False,480,481,197,64,5,True
+TT_ts-route-service_cpu_1,TT,ts-route-service,cpu,1,2023-08-28 03:16:38,961,0,961,,False,480,481,220,64,5,True
+TT_ts-route-service_cpu_2,TT,ts-route-service,cpu,2,2023-08-28 13:40:51,961,0,961,,False,480,481,216,64,5,True
+TT_ts-route-service_cpu_3,TT,ts-route-service,cpu,3,2023-08-28 20:34:24,961,0,961,,False,480,481,215,64,5,True
+TT_ts-route-service_cpu_4,TT,ts-route-service,cpu,4,2023-08-29 03:57:05,961,0,961,ts-payment-service_latency-50 ts-payment-service_latency-90,False,480,481,199,64,5,True
+TT_ts-route-service_cpu_5,TT,ts-route-service,cpu,5,2023-08-29 10:51:15,961,0,961,ts-payment-service_latency-50 ts-payment-service_latency-90,False,480,481,198,64,5,True
+TT_ts-route-service_delay_1,TT,ts-route-service,delay,1,2023-08-28 03:37:45,961,0,961,,False,480,481,220,64,5,True
+TT_ts-route-service_delay_2,TT,ts-route-service,delay,2,2023-08-28 14:00:36,961,0,961,,False,480,481,216,64,5,True
+TT_ts-route-service_delay_3,TT,ts-route-service,delay,3,2023-08-28 20:54:47,961,0,961,,False,480,481,215,64,5,True
+TT_ts-route-service_delay_4,TT,ts-route-service,delay,4,2023-08-29 04:17:24,961,0,961,ts-payment-service_latency-50 ts-payment-service_latency-90 ts-route-service_error,True,480,481,201,64,5,True
+TT_ts-route-service_delay_5,TT,ts-route-service,delay,5,2023-08-29 11:11:11,961,0,961,ts-payment-service_latency-50 ts-payment-service_latency-90 ts-route-service_error ts-travel-service_error,True,480,481,198,64,5,True
+TT_ts-route-service_disk_1,TT,ts-route-service,disk,1,2023-12-12 11:57:06,721,0,721,,False,360,361,221,64,5,True
+TT_ts-route-service_disk_2,TT,ts-route-service,disk,2,2023-12-12 15:30:03,721,0,721,,False,360,361,238,64,6,True
+TT_ts-route-service_disk_3,TT,ts-route-service,disk,3,2023-12-12 15:46:33,721,0,721,,False,360,361,238,64,6,True
+TT_ts-route-service_disk_4,TT,ts-route-service,disk,4,2023-12-12 16:03:34,721,0,721,,False,360,361,238,64,6,True
+TT_ts-route-service_disk_5,TT,ts-route-service,disk,5,2023-12-12 16:19:51,721,0,721,ts-preserve-other-service_latency-50 ts-preserve-other-service_latency-90,False,360,361,236,64,6,True
+TT_ts-route-service_loss_1,TT,ts-route-service,loss,1,2023-08-29 17:35:46,961,0,961,ts-payment-service_latency-50 ts-payment-service_latency-90,False,480,481,198,64,5,True
+TT_ts-route-service_loss_2,TT,ts-route-service,loss,2,2023-08-28 14:40:14,961,0,961,,False,480,481,221,64,5,True
+TT_ts-route-service_loss_3,TT,ts-route-service,loss,3,2023-08-28 21:57:11,961,0,961,,False,480,481,218,64,5,True
+TT_ts-route-service_loss_4,TT,ts-route-service,loss,4,2023-08-29 04:56:33,961,0,961,ts-payment-service_latency-50 ts-payment-service_latency-90,False,480,481,200,64,6,True
+TT_ts-route-service_loss_5,TT,ts-route-service,loss,5,2023-08-29 11:49:51,961,0,961,ts-payment-service_latency-50 ts-payment-service_latency-90,False,480,481,201,64,6,True
+TT_ts-route-service_mem_1,TT,ts-route-service,mem,1,2023-08-29 17:15:52,961,0,961,ts-payment-service_latency-50 ts-payment-service_latency-90,False,480,481,198,64,5,True
+TT_ts-route-service_mem_2,TT,ts-route-service,mem,2,2023-08-29 19:37:00,961,0,961,ts-payment-service_latency-50 ts-payment-service_latency-90,False,480,481,196,64,5,True
+TT_ts-route-service_mem_3,TT,ts-route-service,mem,3,2023-08-29 21:22:38,961,0,961,ts-payment-service_latency-50 ts-payment-service_latency-90,False,480,481,197,64,5,True
+TT_ts-route-service_mem_4,TT,ts-route-service,mem,4,2023-08-29 22:29:07,961,0,961,ts-payment-service_latency-50 ts-payment-service_latency-90,False,480,481,196,64,5,True
+TT_ts-route-service_mem_5,TT,ts-route-service,mem,5,2023-08-29 23:28:20,961,0,961,ts-config-service_error ts-payment-service_latency-50 ts-payment-service_latency-90,False,480,481,196,64,5,True
+TT_ts-train-service_cpu_1,TT,ts-train-service,cpu,1,2023-08-28 04:40:47,961,0,961,,False,480,481,222,64,5,True
+TT_ts-train-service_cpu_2,TT,ts-train-service,cpu,2,2023-08-28 15:00:02,961,0,961,,False,480,481,221,64,5,True
+TT_ts-train-service_cpu_3,TT,ts-train-service,cpu,3,2023-08-28 22:17:51,961,0,961,,False,480,481,218,64,5,True
+TT_ts-train-service_cpu_4,TT,ts-train-service,cpu,4,2023-08-29 05:16:43,961,0,961,ts-payment-service_latency-50 ts-payment-service_latency-90,False,480,481,200,64,5,True
+TT_ts-train-service_cpu_5,TT,ts-train-service,cpu,5,2023-08-29 12:09:56,961,0,961,ts-payment-service_latency-50 ts-payment-service_latency-90,False,480,481,201,64,5,True
+TT_ts-train-service_delay_1,TT,ts-train-service,delay,1,2023-08-28 05:01:34,961,0,961,,False,480,481,222,64,5,True
+TT_ts-train-service_delay_2,TT,ts-train-service,delay,2,2023-08-28 15:19:49,961,0,961,,False,480,481,221,64,5,True
+TT_ts-train-service_delay_3,TT,ts-train-service,delay,3,2023-08-28 22:38:46,961,0,961,ts-train-service_error ts-travel-service_error,True,480,481,218,64,5,True
+TT_ts-train-service_delay_4,TT,ts-train-service,delay,4,2023-08-29 05:37:04,961,0,961,ts-payment-service_latency-50 ts-payment-service_latency-90 ts-train-service_error,True,480,481,201,64,5,True
+TT_ts-train-service_delay_5,TT,ts-train-service,delay,5,2023-08-29 12:30:03,961,0,961,ts-payment-service_latency-50 ts-payment-service_latency-90 ts-train-service_error,True,480,481,201,64,5,True
+TT_ts-train-service_disk_1,TT,ts-train-service,disk,1,2023-12-12 12:12:58,721,0,721,ts-price-service_error,False,360,361,223,64,5,True
+TT_ts-train-service_disk_2,TT,ts-train-service,disk,2,2023-12-12 16:36:43,721,0,721,ts-preserve-other-service_latency-50 ts-preserve-other-service_latency-90,False,360,361,236,64,6,True
+TT_ts-train-service_disk_3,TT,ts-train-service,disk,3,2023-12-12 16:53:01,721,0,721,ts-preserve-other-service_latency-50 ts-preserve-other-service_latency-90,False,360,361,236,64,6,True
+TT_ts-train-service_disk_4,TT,ts-train-service,disk,4,2023-12-12 17:09:45,721,0,721,ts-preserve-other-service_latency-50 ts-preserve-other-service_latency-90,False,360,361,236,64,6,True
+TT_ts-train-service_disk_5,TT,ts-train-service,disk,5,2023-12-12 17:25:57,721,0,721,ts-preserve-other-service_latency-50 ts-preserve-other-service_latency-90,False,360,361,236,64,6,True
+TT_ts-train-service_loss_1,TT,ts-train-service,loss,1,2023-08-29 17:55:41,961,0,961,ts-payment-service_latency-50 ts-payment-service_latency-90 ts-train-service_error ts-travel-service_error,True,480,481,198,64,5,True
+TT_ts-train-service_loss_2,TT,ts-train-service,loss,2,2023-08-28 16:08:16,961,0,961,ts-preserve-other-service_latency-50 ts-preserve-other-service_latency-90,False,480,481,219,64,5,True
+TT_ts-train-service_loss_3,TT,ts-train-service,loss,3,2023-08-28 23:28:47,961,0,961,,False,480,481,218,64,5,True
+TT_ts-train-service_loss_4,TT,ts-train-service,loss,4,2023-08-29 06:24:43,961,0,961,ts-payment-service_latency-50 ts-payment-service_latency-90,False,480,481,196,64,5,True
+TT_ts-train-service_loss_5,TT,ts-train-service,loss,5,2023-08-29 13:17:01,961,0,961,ts-payment-service_latency-50 ts-payment-service_latency-90,False,480,481,196,64,5,True
+TT_ts-train-service_mem_1,TT,ts-train-service,mem,1,2023-08-28 10:36:07,961,0,961,,False,480,481,220,64,5,True
+TT_ts-train-service_mem_2,TT,ts-train-service,mem,2,2023-08-28 15:40:24,961,0,961,ts-config-service_error ts-price-service_error ts-seat-service_error ts-travel2-service_error,False,480,481,222,64,5,True
+TT_ts-train-service_mem_3,TT,ts-train-service,mem,3,2023-08-28 23:06:55,961,0,961,,False,480,481,218,64,5,True
+TT_ts-train-service_mem_4,TT,ts-train-service,mem,4,2023-08-29 06:04:26,961,0,961,ts-payment-service_latency-50 ts-payment-service_latency-90,False,480,481,196,64,5,True
+TT_ts-train-service_mem_5,TT,ts-train-service,mem,5,2023-08-29 12:57:06,961,0,961,ts-payment-service_latency-50 ts-payment-service_latency-90,False,480,481,196,64,5,True
+TT_ts-travel-service_cpu_1,TT,ts-travel-service,cpu,1,2023-08-28 11:22:29,961,0,961,,False,480,481,221,64,5,True
+TT_ts-travel-service_cpu_2,TT,ts-travel-service,cpu,2,2023-08-28 16:27:59,961,0,961,ts-preserve-other-service_latency-50 ts-preserve-other-service_latency-90,False,480,481,219,64,5,True
+TT_ts-travel-service_cpu_3,TT,ts-travel-service,cpu,3,2023-08-28 23:49:55,961,0,961,,False,480,481,218,64,5,True
+TT_ts-travel-service_cpu_4,TT,ts-travel-service,cpu,4,2023-08-29 06:44:42,961,0,961,ts-payment-service_latency-50 ts-payment-service_latency-90,False,480,481,196,64,6,True
+TT_ts-travel-service_cpu_5,TT,ts-travel-service,cpu,5,2023-08-29 13:36:51,961,0,961,ts-payment-service_latency-50 ts-payment-service_latency-90,False,480,481,196,64,5,True
+TT_ts-travel-service_delay_1,TT,ts-travel-service,delay,1,2023-08-28 06:21:56,961,0,961,,False,480,481,220,64,5,True
+TT_ts-travel-service_delay_2,TT,ts-travel-service,delay,2,2023-08-29 19:56:42,961,0,961,ts-payment-service_latency-50 ts-payment-service_latency-90,False,480,481,196,64,5,True
+TT_ts-travel-service_delay_3,TT,ts-travel-service,delay,3,2023-08-29 00:11:12,961,0,961,ts-contacts-service_latency-50 ts-contacts-service_latency-90 ts-notification-service_latency-50 ts-notification-service_latency-90 ts-preserve-service_latency-50 ts-preserve-service_latency-90 ts-route-service_error ts-seat-service_latency-50 ts-seat-service_latency-90 ts-security-service_latency-50 ts-security-service_latency-90 ts-travel-service_error ts-user-service_latency-50 ts-user-service_latency-90,True,480,481,206,64,5,True
+TT_ts-travel-service_delay_4,TT,ts-travel-service,delay,4,2023-08-29 07:04:43,961,0,961,ts-payment-service_latency-50 ts-payment-service_latency-90,False,480,481,198,64,6,True
+TT_ts-travel-service_delay_5,TT,ts-travel-service,delay,5,2023-08-29 13:56:40,961,0,961,ts-consign-service_error ts-payment-service_latency-50 ts-payment-service_latency-90 ts-travel-service_error,True,480,481,196,64,5,True
+TT_ts-travel-service_disk_1,TT,ts-travel-service,disk,1,2023-12-12 12:28:49,721,0,721,,False,360,361,226,64,6,True
+TT_ts-travel-service_disk_2,TT,ts-travel-service,disk,2,2023-12-12 17:42:45,721,0,721,ts-preserve-other-service_latency-50 ts-preserve-other-service_latency-90,False,360,361,236,64,6,True
+TT_ts-travel-service_disk_3,TT,ts-travel-service,disk,3,2023-12-12 17:59:00,721,0,721,ts-preserve-other-service_latency-50 ts-preserve-other-service_latency-90,False,360,361,236,64,6,True
+TT_ts-travel-service_disk_4,TT,ts-travel-service,disk,4,2023-12-12 18:15:46,721,0,721,ts-preserve-other-service_latency-50 ts-preserve-other-service_latency-90,False,360,361,236,64,6,True
+TT_ts-travel-service_disk_5,TT,ts-travel-service,disk,5,2023-12-12 18:32:10,721,0,721,ts-preserve-other-service_latency-50 ts-preserve-other-service_latency-90,False,360,361,236,64,6,True
+TT_ts-travel-service_loss_1,TT,ts-travel-service,loss,1,2023-08-28 06:54:45,961,0,961,ts-preserve-other-service_error ts-preserve-service_error ts-route-service_error ts-seat-service_error ts-security-service_error,False,480,481,222,64,6,True
+TT_ts-travel-service_loss_2,TT,ts-travel-service,loss,2,2023-08-29 20:36:07,961,0,961,ts-payment-service_latency-50 ts-payment-service_latency-90,False,480,481,196,64,5,True
+TT_ts-travel-service_loss_3,TT,ts-travel-service,loss,3,2023-08-29 00:51:16,961,0,961,ts-payment-service_latency-50 ts-payment-service_latency-90,False,480,481,199,64,6,True
+TT_ts-travel-service_loss_4,TT,ts-travel-service,loss,4,2023-08-29 07:43:40,961,0,961,ts-payment-service_latency-50 ts-payment-service_latency-90,False,480,481,198,64,6,True
+TT_ts-travel-service_loss_5,TT,ts-travel-service,loss,5,2023-08-29 14:35:08,961,0,961,ts-payment-service_latency-50 ts-payment-service_latency-90,False,480,481,199,64,6,True
+TT_ts-travel-service_mem_1,TT,ts-travel-service,mem,1,2023-08-30 02:18:58,961,0,961,,False,480,481,223,64,6,True
+TT_ts-travel-service_mem_2,TT,ts-travel-service,mem,2,2023-08-29 20:16:26,961,0,961,ts-payment-service_latency-50 ts-payment-service_latency-90,False,480,481,196,64,5,True
+TT_ts-travel-service_mem_3,TT,ts-travel-service,mem,3,2023-08-29 21:42:22,961,0,961,ts-payment-service_latency-50 ts-payment-service_latency-90,False,480,481,197,64,5,True
+TT_ts-travel-service_mem_4,TT,ts-travel-service,mem,4,2023-08-29 22:48:52,961,0,961,ts-payment-service_latency-50 ts-payment-service_latency-90,False,480,481,196,64,5,True
+TT_ts-travel-service_mem_5,TT,ts-travel-service,mem,5,2023-08-30 02:39:47,961,0,961,,False,480,481,223,64,6,True

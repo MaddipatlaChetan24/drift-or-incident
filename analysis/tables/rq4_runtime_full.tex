@@ -1,0 +1,34 @@
+\begin{table}
+\caption{Per stream window, mean over entities (95% entity bootstrap): seconds_per_window = score + attribution + policy; refits apart (seconds_refit_per_window = refit time / stream windows; seconds_fit = initial fit); peak_mb_window = largest tracemalloc peak while one window is processed (Python/numpy heap, every mem_every-th window, untimed; torch native memory not traced); peak_rss_mb_process = whole process. Idle-CPU timing runs (C7, C18): one run at a time, 1 thread, detector on CPU, variant(s) cputime.}
+\label{tab:rq4_runtime}
+\begin{tabular}{llllllrrrrrrrrrrrrrrrrrrrrl}
+\toprule
+dataset & detector & drift & variant & method & device & seconds\_per\_window & seconds\_per\_window\_lo & seconds\_per\_window\_hi & seconds\_refit\_per\_window & seconds\_refit\_per\_window\_lo & seconds\_refit\_per\_window\_hi & n\_refits & n\_refits\_lo & n\_refits\_hi & seconds\_fit & seconds\_fit\_lo & seconds\_fit\_hi & peak\_mb\_window & peak\_mb\_window\_lo & peak\_mb\_window\_hi & peak\_rss\_mb\_process & peak\_rss\_mb\_process\_lo & peak\_rss\_mb\_process\_hi & n\_entities & n\_seeds & interval \\
+\midrule
+exathlon & conv\_ae & mixed & cputime & adig & cpu & 0.000155 & 0.000152 & 0.000159 & 3.62e-05 & 0 & 0.000109 & 0.1 & 0 & 0.3 & 1.53 & 1.46 & 1.61 & 0.0385 & 0.0349 & 0.0441 & 779 & 760 & 790 & 10 & 1 & entity bootstrap 95\% \\
+exathlon & conv\_ae & mixed & cputime & adwin\_raw & cpu & 0.000152 & 0.00015 & 0.000154 & 0.000667 & 0.000533 & 0.000778 & 2 & 1.6 & 2.4 & 1.52 & 1.46 & 1.61 & 0.058 & 0.0559 & 0.0605 & 780 & 761 & 791 & 10 & 1 & entity bootstrap 95\% \\
+exathlon & conv\_ae & mixed & cputime & every\_alarm & cpu & 0.000121 & 0.000119 & 0.000123 & 0.0262 & 0.0141 & 0.0389 & 16.7 & 9.1 & 24.4 & 1.55 & 1.47 & 1.65 & 0.0356 & 0.0349 & 0.0363 & 781 & 762 & 792 & 10 & 1 & entity bootstrap 95\% \\
+exathlon & conv\_ae & mixed & cputime & k\_alarms & cpu & 0.000122 & 0.00012 & 0.000124 & 0.00109 & 0.0006 & 0.00155 & 3.2 & 1.8 & 4.5 & 1.51 & 1.45 & 1.6 & 0.0354 & 0.0345 & 0.0363 & 779 & 760 & 789 & 10 & 1 & entity bootstrap 95\% \\
+exathlon & conv\_ae & mixed & cputime & k\_window\_page & cpu & 0.000121 & 0.000118 & 0.000123 & 0 & 0 & 0 & 0 & 0 & 0 & 1.51 & 1.45 & 1.61 & 0.0354 & 0.0345 & 0.0363 & 779 & 760 & 789 & 10 & 1 & entity bootstrap 95\% \\
+exathlon & conv\_ae & mixed & cputime & kswin\_masked & cpu & 0.000271 & 0.000251 & 0.000291 & 0.00162 & 0.00145 & 0.00177 & 4.8 & 4.2 & 5.4 & 1.5 & 1.43 & 1.58 & 0.196 & 0.182 & 0.213 & 783 & 763 & 794 & 10 & 1 & entity bootstrap 95\% \\
+exathlon & conv\_ae & mixed & cputime & kswin\_raw & cpu & 0.000253 & 0.000235 & 0.000276 & 0.0017 & 0.00157 & 0.00179 & 5.2 & 4.6 & 5.7 & 1.5 & 1.43 & 1.59 & 0.191 & 0.176 & 0.21 & 783 & 763 & 794 & 10 & 1 & entity bootstrap 95\% \\
+exathlon & conv\_ae & mixed & cputime & no\_retrain & cpu & 0.000122 & 0.00012 & 0.000124 & 0 & 0 & 0 & 0 & 0 & 0 & 1.51 & 1.43 & 1.62 & 0.0354 & 0.0344 & 0.0363 & 779 & 760 & 789 & 10 & 1 & entity bootstrap 95\% \\
+exathlon & conv\_ae & mixed & cputime & periodic & cpu & 0.000121 & 0.00012 & 0.000123 & 0.00975 & 0.00945 & 0.0101 & 6 & 6 & 6 & 1.62 & 1.55 & 1.71 & 0.0355 & 0.0345 & 0.0364 & 783 & 764 & 794 & 10 & 1 & entity bootstrap 95\% \\
+exathlon & conv\_ae & mixed & cputime & periodic\_masked & cpu & 0.000128 & 0.000126 & 0.00013 & 0.00889 & 0.00851 & 0.00931 & 6 & 6 & 6 & 1.55 & 1.48 & 1.64 & 0.0355 & 0.0346 & 0.0365 & 783 & 764 & 794 & 10 & 1 & entity bootstrap 95\% \\
+exathlon & conv\_ae & mixed & cputime & recalibrate\_only & cpu & 0.000121 & 0.000119 & 0.000123 & 0 & 0 & 0 & 0 & 0 & 0 & 1.54 & 1.47 & 1.63 & 0.0355 & 0.0346 & 0.0365 & 780 & 761 & 790 & 10 & 1 & entity bootstrap 95\% \\
+exathlon & conv\_ae & mixed & cputime & shap\_drift & cpu & 0.000215 & 0.00021 & 0.000222 & 0.000754 & 0.000539 & 0.000976 & 2.2 & 1.6 & 2.8 & 1.5 & 1.43 & 1.6 & 0.179 & 0.177 & 0.18 & 784 & 765 & 795 & 10 & 1 & entity bootstrap 95\% \\
+exathlon & iforest & mixed & cputime & adig & cpu & 0.00221 & 0.00219 & 0.00223 & 0 & 0 & 0 & 0 & 0 & 0 & 0.171 & 0.165 & 0.177 & 0.043 & 0.0422 & 0.0437 & 719 & 699 & 730 & 10 & 1 & entity bootstrap 95\% \\
+exathlon & iforest & mixed & cputime & adwin\_raw & cpu & 0.00207 & 0.00204 & 0.00211 & 0.000269 & 0.000216 & 0.000318 & 2 & 1.6 & 2.4 & 0.171 & 0.165 & 0.178 & 0.0658 & 0.0636 & 0.0681 & 728 & 706 & 741 & 10 & 1 & entity bootstrap 95\% \\
+exathlon & iforest & mixed & cputime & every\_alarm & cpu & 0.00218 & 0.00215 & 0.00221 & 0.00282 & 0.00177 & 0.00399 & 11 & 6.8 & 15.7 & 0.173 & 0.167 & 0.179 & 0.0429 & 0.0422 & 0.0437 & 733 & 710 & 748 & 10 & 1 & entity bootstrap 95\% \\
+exathlon & iforest & mixed & cputime & k\_alarms & cpu & 0.00208 & 0.00203 & 0.00212 & 0.000334 & 0.000189 & 0.000471 & 2.4 & 1.4 & 3.4 & 0.171 & 0.166 & 0.177 & 0.0432 & 0.0424 & 0.0441 & 724 & 703 & 737 & 10 & 1 & entity bootstrap 95\% \\
+exathlon & iforest & mixed & cputime & k\_window\_page & cpu & 0.0022 & 0.00218 & 0.00222 & 0 & 0 & 0 & 0 & 0 & 0 & 0.172 & 0.166 & 0.178 & 0.0429 & 0.0419 & 0.0438 & 716 & 697 & 727 & 10 & 1 & entity bootstrap 95\% \\
+exathlon & iforest & mixed & cputime & kswin\_masked & cpu & 0.00221 & 0.00218 & 0.00224 & 0.000618 & 0.000562 & 0.000667 & 4.5 & 4.1 & 4.9 & 0.173 & 0.167 & 0.179 & 0.205 & 0.193 & 0.221 & 729 & 707 & 743 & 10 & 1 & entity bootstrap 95\% \\
+exathlon & iforest & mixed & cputime & kswin\_raw & cpu & 0.0021 & 0.00208 & 0.00212 & 0.000691 & 0.000624 & 0.000739 & 5.2 & 4.6 & 5.7 & 0.171 & 0.165 & 0.177 & 0.199 & 0.183 & 0.217 & 728 & 706 & 742 & 10 & 1 & entity bootstrap 95\% \\
+exathlon & iforest & mixed & cputime & no\_retrain & cpu & 0.00215 & 0.00213 & 0.00217 & 0 & 0 & 0 & 0 & 0 & 0 & 0.17 & 0.164 & 0.176 & 0.043 & 0.042 & 0.0438 & 716 & 697 & 727 & 10 & 1 & entity bootstrap 95\% \\
+exathlon & iforest & mixed & cputime & periodic & cpu & 0.00215 & 0.00214 & 0.00216 & 0.00152 & 0.00148 & 0.00155 & 6 & 6 & 6 & 0.169 & 0.164 & 0.175 & 0.0428 & 0.0419 & 0.0436 & 736 & 711 & 752 & 10 & 1 & entity bootstrap 95\% \\
+exathlon & iforest & mixed & cputime & periodic\_masked & cpu & 0.00217 & 0.00216 & 0.00218 & 0.00152 & 0.00147 & 0.00156 & 6 & 6 & 6 & 0.175 & 0.169 & 0.181 & 0.0442 & 0.0422 & 0.0469 & 737 & 712 & 753 & 10 & 1 & entity bootstrap 95\% \\
+exathlon & iforest & mixed & cputime & recalibrate\_only & cpu & 0.00223 & 0.0022 & 0.00226 & 0 & 0 & 0 & 0 & 0 & 0 & 0.174 & 0.168 & 0.181 & 0.043 & 0.0421 & 0.0439 & 716 & 697 & 727 & 10 & 1 & entity bootstrap 95\% \\
+exathlon & iforest & mixed & cputime & shap\_drift & cpu & 0.00215 & 0.00208 & 0.00223 & 0.000318 & 0.0002 & 0.000406 & 2.3 & 1.5 & 2.9 & 0.17 & 0.165 & 0.176 & 0.187 & 0.186 & 0.189 & 726 & 704 & 739 & 10 & 1 & entity bootstrap 95\% \\
+\bottomrule
+\end{tabular}
+\end{table}

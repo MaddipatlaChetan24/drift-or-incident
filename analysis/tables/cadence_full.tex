@@ -1,0 +1,14 @@
+\begin{table}
+\caption{M3, time scale per dataset. step: median sampling interval of the prepared series. A window spans `window` rows and a new one starts every `stride` rows. verdict_wait: time from the end of an episode's first alarmed window to the window at which every method's verdict is read ((decision_delay - 1) x stride). post_change_horizon: change_horizon windows x stride, the period counted as 'after a change'. Injected ramp and hold ranges: main drift scenario (mixed), streaming part, rows x step. step_minutes is the median over entities of each entity's median sampling interval (step_min/max_minutes: range over entities); minutes columns use it. incident_*: the dataset's labelled incidents (data/processed/{dataset}/labels.parquet), each distinct (start, end) once (IBM labels repeat in every data centre), duration end - start, share shorter than one window.}
+\label{tab:cadence}
+\begin{tabular}{llrrrrrrrrrrlllrrrrrrr}
+\toprule
+dataset & role & step\_minutes & window\_rows & window\_minutes & stride\_rows & stride\_minutes & decision\_delay\_windows & verdict\_wait\_minutes & change\_horizon\_windows & post\_change\_horizon\_minutes & post\_change\_horizon\_hours & injected\_ramp\_minutes & injected\_hold\_minutes & new\_load\_ramp\_minutes & step\_min\_minutes & step\_max\_minutes & n\_entities & incidents\_distinct & incident\_median\_minutes & incident\_p75\_minutes & incident\_share\_shorter\_than\_window \\
+\midrule
+exathlon & lead & 0.0833 & 32 & 2.67 & 8 & 0.667 & 6 & 3.33 & 50 & 33.3 & 0.556 & 0-3.33 & 4-10 & excluded & 0.0833 & 0.0833 & 10 & 44 & 16.1 & 16.3 & 0.0682 \\
+ibmconsole & lead & 5 & 32 & 160 & 8 & 40 & 6 & 200 & 50 & 2e+03 & 33.3 & 0-200 & 240-600 & 300-800 & 5 & 5 & 7 & 23 & 45 & 197 & 0.609 \\
+mscloud & secondary & 1 & 32 & 32 & 8 & 8 & 6 & 40 & 50 & 400 & 6.67 & 0-40 & 48-120 & excluded & 1 & 60 & 10 & 55 & 11 & 240 & 0.509 \\
+nab & secondary & 5 & 32 & 160 & 8 & 40 & 6 & 200 & 50 & 2e+03 & 33.3 & 0-200 & 240-600 & excluded & 5 & 60 & 6 & 17 & 2.83e+03 & 6.18e+03 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}

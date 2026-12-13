@@ -1,0 +1,46 @@
+# Benign drift scenarios. A run picks one by name (`drift:` in configs/runs/*.yaml). Rows, not minutes.
+# breadth: share of metrics moved, or one_metric / one_service. sign: up, down, same (one random direction), mixed.
+# Every value is a design choice, not a measurement. Any change here changes the run's config hash.
+
+base: &base
+  guard_before: 32     # rows kept free around incidents, documented changes and other events (one window)
+  guard_after: 400     # rows kept free after a permanent change (the harness's change_horizon)
+  common: &common
+    types: [level_shift, scaling, new_load]
+    shift_sd: [0.75, 4.0]          # in training standard deviations
+    scale: [0.15, 0.8]             # factor 1 +- this
+    metric_weight: [0.4, 1.0]      # each metric gets its own share of the size
+    ramp_rows: [0, 40]
+    new_load_ramp_rows: [60, 160]
+    hold_rows: [48, 120]
+    breadth: [one_metric, one_service, 0.1, 0.4, 0.9]
+    sign: [up, down, mixed, same]
+  calibration: &cal
+    events: 4
+    persistence: [temporary]
+    ramp_rows: [0, 16]
+    new_load_ramp_rows: [16, 40]
+    hold_rows: [24, 64]
+  streaming: &stream
+    events: 6
+    persistence: [permanent, temporary]
+
+scenarios:
+  mixed:               # main setting
+    <<: *base
+  broad:               # the easy case: many metrics, one direction, lasting
+    <<: *base
+    streaming: {events: 6, persistence: [permanent], breadth: [0.7, 0.9], sign: [same]}
+  narrow:              # one metric or one service
+    <<: *base
+    streaming: {events: 6, persistence: [permanent, temporary], breadth: [one_metric, one_service, 0.05]}
+  mixed_sign:
+    <<: *base
+    streaming: {events: 6, persistence: [permanent, temporary], types: [level_shift, scaling], sign: [mixed]}
+  temporary:
+    <<: *base
+    streaming: {events: 6, persistence: [temporary]}
+  heldout:             # calibration sees broad level shifts only; the stream holds kinds it never saw
+    <<: *base
+    calibration: {<<: *cal, types: [level_shift], breadth: [0.4, 0.9], sign: [same]}
+    streaming: {<<: *stream, types: [scaling, new_load], breadth: [one_metric, one_service, 0.1], sign: [mixed, down, up]}

@@ -1,0 +1,26 @@
+# Base detectors and the episode rule. Shared by every method; not tuned per dataset.
+
+# Alarm episode: consecutive alarmed windows, merged across at most episode_gap - 1 non-alarm windows.
+# Verdict: once per episode, decision_delay windows after onset (or when it closes, if earlier), from what
+# was seen by then; persistence is the number of alarmed windows SO FAR.
+# Truth (evaluation and calibration only): an episode overlapping a labelled incident is "incident",
+# overlapping a change is "drift", "both" or "neither". A permanent or instantaneous change counts for
+# change_horizon windows after its start, a shorter one until its end.
+episodes:
+  episode_gap: 3
+  decision_delay: 6
+  change_horizon: 50
+
+# Constructor arguments
+iforest:
+  n_estimators: 100
+  max_samples: 256
+conv_ae:
+  hidden: 32
+  latent: 8
+  kernel: 5
+  epochs: 50
+  batch: 64
+  lr: 0.001
+  clip: 20.0      # standardised inputs are clipped to +-clip for numerical stability
+  device: mps     # grid on MPS (C7); RQ4 timing: --set detector_args.device=cpu with its own variant

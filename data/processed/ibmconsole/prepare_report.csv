@@ -1,0 +1,8 @@
+entity,rows,days,metrics,services,platform_gap_rows,incidents_train,incidents_calibration,incidents_stream,changes_train,changes_calibration,changes_stream
+datacenter1,39380,136.7,143,36,15,6,6,11,4,1,8
+datacenter2,39380,136.7,122,31,15,6,6,11,4,1,8
+datacenter3,39380,136.7,134,33,15,6,6,11,3,2,8
+datacenter4,39380,136.7,135,34,15,6,6,11,3,1,8
+datacenter5,39380,136.7,29,9,15,6,6,11,3,2,8
+datacenter6,39380,136.7,130,33,15,6,6,11,5,2,8
+datacenter7,39380,136.7,39,12,15,6,6,11,5,1,8

@@ -1,0 +1,18 @@
+\begin{table}
+\caption{PILOT: 1 seed, Exathlon only, ADIG gate under repair (vote fallback) - not results. C1 headline: paired AUC difference.}
+\label{tab:rq1_headline}
+\begin{tabular}{lllllrrrrrl}
+\toprule
+dataset & detector & drift & variant & comparison & auc\_diff & auc\_diff\_lo & auc\_diff\_hi & n\_entities & undefined\_replicates & ci\_includes\_zero \\
+\midrule
+exathlon & conv\_ae & mixed & frozen-noalign & AUC(adig) - AUC(rawsig) & -0.0694 & -- & -- & 7 & 88 & -- \\
+lead datasets pooled & conv\_ae & mixed & frozen-noalign & AUC(adig) - AUC(rawsig) & -0.0694 & -- & -- & 7 & 88 & -- \\
+exathlon & conv\_ae & none & frozen-noalign & AUC(adig) - AUC(rawsig) & -- & -- & -- & 7 & 1000 & -- \\
+lead datasets pooled & conv\_ae & none & frozen-noalign & AUC(adig) - AUC(rawsig) & -- & -- & -- & 7 & 1000 & -- \\
+exathlon & iforest & mixed & frozen-noalign & AUC(adig) - AUC(rawsig) & 0 & 0 & 0 & 7 & 25 & True \\
+lead datasets pooled & iforest & mixed & frozen-noalign & AUC(adig) - AUC(rawsig) & 0 & 0 & 0 & 7 & 25 & True \\
+exathlon & iforest & none & frozen-noalign & AUC(adig) - AUC(rawsig) & -- & -- & -- & 7 & 1000 & -- \\
+lead datasets pooled & iforest & none & frozen-noalign & AUC(adig) - AUC(rawsig) & -- & -- & -- & 7 & 1000 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}

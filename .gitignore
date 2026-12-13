@@ -1,0 +1,13 @@
+.venv/
+data/raw/
+data/processed/**/*.parquet
+scratch/
+logs/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+*.zip
+results/*
+!results/datasets.csv
+*.blg

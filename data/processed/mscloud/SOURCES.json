@@ -1,0 +1,17 @@
+{
+ "dataset": "Microsoft Cloud Monitoring",
+ "version": "6a07a53c2fac495fb6831811df4c980d6c04bd10",
+ "data_licence": "MIT (no separate data licence stated)",
+ "retrieved": "2026-12-11",
+ "files": [
+  {
+   "file": "ms.tar.gz",
+   "url": "https://codeload.github.com/microsoft/cloud-monitoring-dataset/tar.gz/refs/heads/master",
+   "sha256": "a31104d3d524ae2b6d13070d3492378b93a50be6a1cddf804dd1a6044eee3902",
+   "bytes": 1506404,
+   "pinned_url": "https://codeload.github.com/microsoft/cloud-monitoring-dataset/tar.gz/6a07a53c2fac495fb6831811df4c980d6c04bd10",
+   "pinned_sha256": "ad1af518c82eec65fda49cf17ffbf2e80b83541cad960a40ff09390dd75758d6",
+   "pinned_checked": "2026-12-12: extracted files identical to the branch-head tarball"
+  }
+ ]
+}

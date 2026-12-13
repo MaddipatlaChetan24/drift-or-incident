@@ -1,0 +1,5 @@
+dataset,status,interval
+exathlon,n/a: no root-cause labels,entity bootstrap 95%
+ibmconsole,n/a: no root-cause labels,none: one bootstrap unit
+mscloud,n/a: no root-cause labels,entity bootstrap 95%
+nab,n/a: no root-cause labels,entity bootstrap 95%

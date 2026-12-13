@@ -1,0 +1,8 @@
+entity,cloud_data,raw_rows,rows,duplicate_rows_removed,duplicate_timestamps_with_differing_values,long_enough,train_varies,kept,incidents_train,incidents_calibration,incidents_stream,incidents_running_into_calibration
+cpu_utilization_asg_misconfiguration,True,18050,18050,0,0,True,True,True,0.0,0.0,1.0,0.0
+ec2_request_latency_system_failure,True,4032,4021,11,1,True,True,True,0.0,0.0,3.0,0.0
+ambient_temperature_system_failure,False,7267,7267,0,0,True,True,True,0.0,0.0,2.0,0.0
+machine_temperature_system_failure,False,22695,22683,12,12,True,True,True,2.0,0.0,2.0,0.0
+nyc_taxi,False,10320,10320,0,0,True,True,True,0.0,0.0,5.0,0.0
+rogue_agent_key_hold,False,1882,1882,0,0,False,True,False,,,,
+rogue_agent_key_updown,False,5315,5315,0,0,True,True,True,0.0,0.0,2.0,0.0

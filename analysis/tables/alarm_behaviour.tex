@@ -1,0 +1,29 @@
+\begin{table}[!ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{C10: base-detector alarm behaviour (no\_retrain, 0.99 quantile). Intervals: 95\% entity bootstrap where shown; none for IBM Console (one bootstrap unit) or where undefined. Full table and definitions: analysis/tables/alarm\_behaviour.csv.}
+\label{tab:alarm_behaviour}
+\begin{tabular}{llllllll}
+\hline
+Dataset & Detector & Drift & Entities & Never alarm & Never alarm (some seed) & Flooding & Median alarm share \\
+\hline
+exathlon & conv\_ae & mixed & 10 & 0 & 1 & 7 & 0.84 \\
+ &  & none & 10 & 0 & 1 & 5 & 0.51 \\
+ & iforest & mixed & 10 & 0 & 1 & 7 & 0.80 \\
+ &  & none & 10 & 1 & 2 & 5 & 0.58 \\
+ibmconsole & conv\_ae & mixed & 7 & 0 & 1 & 2 & 0.35 \\
+ &  & none & 7 & 1 & 1 & 1 & 0.09 \\
+ & iforest & mixed & 7 & 0 & 0 & 1 & 0.30 \\
+ &  & none & 7 & 0 & 0 & 0 & 0.05 \\
+mscloud & conv\_ae & mixed & 10 & 0 & 1 & 1 & 0.08 \\
+ &  & none & 10 & 0 & 2 & 0 & 0.04 \\
+ & iforest & mixed & 10 & 0 & 1 & 4 & 0.36 \\
+ &  & none & 10 & 1 & 1 & 1 & 0.02 \\
+nab & conv\_ae & mixed & 6 & 0 & 1 & 2 & 0.30 \\
+ &  & none & 6 & 0 & 0 & 0 & 0.04 \\
+ & iforest & mixed & 6 & 0 & 2 & 2 & 0.37 \\
+ &  & none & 6 & 0 & 0 & 0 & 0.11 \\
+\hline
+\end{tabular}
+\end{table}

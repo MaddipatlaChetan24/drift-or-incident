@@ -1,0 +1,49 @@
+# Roles and per-dataset rules. Licences and counts: results/datasets.csv.
+# RCAEval (RQ3 only, no entry on purpose: an entry would let the loader inject drift into it): RE1-OB/SS/TT,
+# Zenodo record 14590730 (https://doi.org/10.5281/zenodo.14590730), MD5 in scripts/prepare_rcaeval.py.
+exathlon:
+  role: detection and drift (multivariate)
+  source: https://github.com/exathlonbenchmark/exathlon
+  commit: 4101f6087f902fa150e392b65c957976faa84e40   # head of master when downloaded
+  data_licence: CC-BY-NC-SA-4.0                      # the repository's Apache-2.0 covers code only
+  drift_exclude_types: [new_load]                    # raised load is a labelled anomaly in this dataset
+  drift_frozen_metrics: [driver.received_records, driver.processed_records]   # the load itself; never moved by any drift type
+  resample_seconds: 5
+  # Long disturbed traces without load bursts (types T3 stalled input, T4 CPU contention, T5/T6 process failure)
+  traces: ["1_4_1000000_80", "2_5_1000000_87", "5_5_1000000_91", "6_3_200000_76", "8_3_200000_73",
+           "8_4_1000000_77", "9_3_500000_74", "9_4_1000000_78", "10_3_1000000_75", "10_4_1000000_79"]
+
+ibmconsole:
+  role: detection and drift (multivariate); the only dataset with documented changes
+  source: https://doi.org/10.5281/zenodo.14062900
+  version: Zenodo 14062900 v1.0
+  data_licence: CC-BY-4.0
+  file: pivoted_data_all.parquet                     # md5 from the Zenodo record
+  md5: d2b515002dadd0a339f682f4b53c6ba1
+  # Incident labels are platform-wide: the 7 data centres share them, so they are ONE bootstrap unit, not 7.
+  bootstrap_unit: dataset
+  min_days: 70                                       # entity span; the calibration 10% then covers a full week
+  min_train_traffic: 0.5                             # keep a component side if it served requests in >= 50% of training rows
+  # location_downtime.csv mixes planned and unplanned downtimes, so the type must not claim they are benign
+  documented_change_type: downtime_planned_or_unplanned
+
+nab:
+  role: secondary (univariate; RQ2/RQ4 only, design decision C2)
+  drift_exclude_types: [new_load]                    # C11: no injected load drift on the univariate sets
+  source: https://github.com/numenta/NAB
+  commit: ea702d75cc2258d9d7dd35ca8e5e2539d71f3140
+  download: https://codeload.github.com/numenta/NAB/tar.gz/ea702d75cc2258d9d7dd35ca8e5e2539d71f3140   # SHA-256 in data/processed/nab/SOURCES.json
+  data_licence: MIT
+  subset: realKnownCause
+  # Rows after removing repeated timestamps. The stream (60%) must hold the 6 streaming drift events of
+  # configs/drift.yaml, each followed by guard_after = 400 rows: 6 x 400 / 0.6 = 4000.
+  min_rows: 4000
+
+mscloud:
+  role: secondary (univariate; RQ2/RQ4 only, design decision C2)
+  drift_exclude_types: [new_load]                    # C11: no injected load drift on the univariate sets
+  source: https://github.com/microsoft/cloud-monitoring-dataset
+  commit: 6a07a53c2fac495fb6831811df4c980d6c04bd10
+  download: https://codeload.github.com/microsoft/cloud-monitoring-dataset/tar.gz/6a07a53c2fac495fb6831811df4c980d6c04bd10   # SHA-256 in data/processed/mscloud/SOURCES.json
+  data_licence: MIT
+  min_rows: 4000   # same rule as nab

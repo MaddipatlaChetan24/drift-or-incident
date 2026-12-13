@@ -1,0 +1,115 @@
+# The experiment grid: read by scripts/run_all.py (what to run) and analysis/make_all.py (what must exist).
+# A job = dataset x detector x drift x seed x method of a study. `set` overrides run settings
+# (configs/runs/*.yaml keys) and must come with its own variant name.
+base: configs/runs/example.yaml
+datasets:            # role lead = multivariate (design decision C2); secondary ones only serve RQ2/RQ4
+  exathlon: lead
+  ibmconsole: lead
+  mscloud: secondary
+  nab: secondary
+detectors: [iforest, conv_ae]
+drift: [none, mixed]
+seeds: [0, 1, 2, 3, 4]
+
+studies:             # make_all requires the ones named in `required`
+  main:
+    variant: main
+    methods: [no_retrain, periodic, adwin_raw, kswin_raw, shap_drift, every_alarm, recalibrate_only, k_alarms,
+              k_window_page, kswin_masked, periodic_masked, adig]
+  frozen:            # RQ1: no adaptation, so all methods judge the same episodes
+    variant: frozen
+    methods: [no_retrain, kswin_raw, shap_drift, adwin_raw, adig]
+    set: {stream.frozen: true}
+  headline:          # RQ1 headline (C1): gate without change alignment, attributions against raw shifts
+    variant: frozen-noalign
+    methods: [adig, rawsig]
+    set: {stream.frozen: true, policy.features: [spread, coherence, persistence, kswin]}
+  ablation_mask:
+    variant: nomask
+    methods: [adig]
+    set: {policy.mask: false}
+    reference: main
+  # Optional (not in `required`): make_all compares each with its `reference` variant, paired over entities.
+  # Signature-feature drops on the frozen detector (RQ1); dropping change_alignment is the headline study.
+  drop_spread:
+    variant: frozen-nospread
+    methods: [adig]
+    set: {stream.frozen: true, policy.features: [coherence, persistence, change_alignment, kswin]}
+    reference: frozen
+  drop_coherence:
+    variant: frozen-nocoherence
+    methods: [adig]
+    set: {stream.frozen: true, policy.features: [spread, persistence, change_alignment, kswin]}
+    reference: frozen
+  drop_persistence:
+    variant: frozen-nopersistence
+    methods: [adig]
+    set: {stream.frozen: true, policy.features: [spread, coherence, change_alignment, kswin]}
+    reference: frozen
+  drop_kswin:
+    variant: frozen-nokswin
+    methods: [adig]
+    set: {stream.frozen: true, policy.features: [spread, coherence, persistence, change_alignment]}
+    reference: frozen
+  # Threshold sensitivity (RQ4): sensitivity only, never a main result; main stays at 0.99 (C10)
+  sens_q95:
+    variant: q95
+    methods: [no_retrain, adig]
+    set: {stream.threshold_quantile: 0.95}
+    reference: main
+  sens_q995:
+    variant: q995
+    methods: [no_retrain, adig]
+    set: {stream.threshold_quantile: 0.995}
+    reference: main
+  sens_delay3:
+    variant: delay3
+    methods: [adig]
+    set: {policy.decision_delay: 3}
+    reference: main
+  sens_delay12:
+    variant: delay12
+    methods: [adig]
+    set: {policy.decision_delay: 12}
+    reference: main
+  # RQ4 timing (C7, C18): idle CPU, one run at a time (--workers 1 --mps-slots 0), every main method x detector,
+  # Exathlon seed 0, drift mixed. rq4_runtime reports these runs only.
+  rq4_cputime:        # conv_ae moved to CPU; Isolation Forest runs on CPU anyway (it takes no device argument)
+    variant: cputime
+    methods: &rq4_methods [no_retrain, periodic, adwin_raw, kswin_raw, shap_drift, every_alarm, recalibrate_only,
+                           k_alarms, k_window_page, kswin_masked, periodic_masked, adig]
+    set: {detector_args.device: cpu, threads: 1}
+    detectors: [conv_ae]
+    datasets: [exathlon]
+    drift: [mixed]
+    seeds: [0]
+    timing: true       # make_all: RQ4 only, left out of every other table
+  rq4_cputime_iforest:
+    variant: cputime
+    methods: *rq4_methods
+    set: {threads: 1}
+    detectors: [iforest]
+    datasets: [exathlon]
+    drift: [mixed]
+    seeds: [0]
+    timing: true
+  # POST HOC (internal review round 1 M4, decided after the grid-v1 results were seen): the logistic gate calls drift at
+  # p_drift > 0.5 instead of max(0.5, highest in-sample incident score). policy.gate_threshold is not known to the
+  # hashed code: run_all sends such configs to scripts/run_variant.py, which records the patch in manifest.json.
+  thr50:
+    variant: thr50
+    methods: [adig]
+    set: {policy.gate_threshold: 0.5}
+    datasets: [exathlon, ibmconsole]
+    drift: [mixed]
+    reference: main
+  thr50_nomask:
+    variant: thr50-nomask
+    methods: [adig]
+    set: {policy.gate_threshold: 0.5, policy.mask: false}
+    datasets: [exathlon, ibmconsole]
+    drift: [mixed]
+    reference: thr50
+required: [main, frozen, headline]
+
+headline: {variant: frozen-noalign, a: adig, b: rawsig}

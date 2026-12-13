@@ -1,0 +1,17 @@
+\begin{table}[!ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{M3: time scale per dataset (minutes). Intervals: 95\% entity bootstrap where shown; none for IBM Console (one bootstrap unit) or where undefined. Full table and definitions: analysis/tables/cadence.csv.}
+\label{tab:cadence}
+\begin{tabular}{llllllllllll}
+\hline
+Dataset & Step (min) & Window (min) & Stride (min) & Verdict wait (min) & After change (min) & Ramp (min) & Hold (min) & New-load ramp (min) & Incidents & Incident median / p75 (min) & Shorter than a window \\
+\hline
+exathlon & 0.0833 & 2.67 & 0.667 & 3.33 & 33.33 & 0-3.33 & 4-10 & excluded & 44 & 16.1 / 16.3 & 0.07 \\
+ibmconsole & 5 & 160 & 40 & 200 & 2000 & 0-200 & 240-600 & 300-800 & 23 & 45 / 197 & 0.61 \\
+mscloud & 1 (1-60) & 32 & 8 & 40 & 400 & 0-40 & 48-120 & excluded & 55 & 11 / 240 & 0.51 \\
+nab & 5 (5-60) & 160 & 40 & 200 & 2000 & 0-200 & 240-600 & excluded & 17 & 2.83e+03 / 6.18e+03 & 0.00 \\
+\hline
+\end{tabular}
+\end{table}

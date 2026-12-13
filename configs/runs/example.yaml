@@ -1,0 +1,29 @@
+# One run = one dataset x method x detector x seed (all listed entities).
+# Output: results/{dataset}/{method}/{detector}/{drift}-{variant}/seed{n}/
+dataset: nab
+method: adig_nochange # adig | adig_nochange (headline) | rawsig | duration_gate | gate_bench (all four gates on
+                      # the same episodes, frozen detector) | no_retrain | periodic | adwin_raw | kswin_raw | shap_drift | every_alarm
+detector: iforest     # iforest | conv_ae
+seed: 0
+drift: none           # or an entry of configs/drift.yaml
+variant: main         # name any change to the settings below (ablation / sensitivity)
+entities: all         # or a list of names
+threads: 1
+
+stream:
+  window: 32               # rows per window
+  stride: 8                # rows between windows
+  train_frac: 0.30
+  cal_frac: 0.10
+  threshold_quantile: 0.99
+  min_clean: 20            # fewer clean calibration windows than this: fall back, see stream.py
+  holdout_frac: 0.30       # tail of the retraining buffer used only to recalibrate the threshold
+  min_fit: 50              # a retrain request waits until the masked buffer has this many fit windows ...
+  min_holdout: 20          # ... and this many hold-out windows
+  max_buffer: 2000         # newest windows kept in a retraining buffer
+  frozen: false            # ignore retrain requests, so that all methods see the same episodes
+  mem_every: 50            # trace memory on every n-th window (0 = never); those are excluded from timing
+  save_attributions: true
+  faithfulness: {k: [1, 3, 5], n_random: 20, n_background: 10, replacement: background}   # null = off; see src/faithfulness.py
+
+policy: {}                 # overrides of src.adapt.DEFAULTS (or of a baseline's settings)

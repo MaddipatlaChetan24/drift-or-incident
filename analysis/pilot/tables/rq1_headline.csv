@@ -1,0 +1,9 @@
+dataset,detector,drift,variant,comparison,auc_diff,auc_diff_lo,auc_diff_hi,n_entities,undefined_replicates,ci_includes_zero,provisional
+exathlon,conv_ae,mixed,frozen-noalign,AUC(adig) - AUC(rawsig),-0.06944444444444448,,,7,88,,"PILOT: 1 seed, Exathlon only, ADIG gate under repair (vote fallback) - not results"
+lead datasets pooled,conv_ae,mixed,frozen-noalign,AUC(adig) - AUC(rawsig),-0.06944444444444448,,,7,88,,"PILOT: 1 seed, Exathlon only, ADIG gate under repair (vote fallback) - not results"
+exathlon,conv_ae,none,frozen-noalign,AUC(adig) - AUC(rawsig),,,,7,1000,,"PILOT: 1 seed, Exathlon only, ADIG gate under repair (vote fallback) - not results"
+lead datasets pooled,conv_ae,none,frozen-noalign,AUC(adig) - AUC(rawsig),,,,7,1000,,"PILOT: 1 seed, Exathlon only, ADIG gate under repair (vote fallback) - not results"
+exathlon,iforest,mixed,frozen-noalign,AUC(adig) - AUC(rawsig),0.0,0.0,0.0,7,25,True,"PILOT: 1 seed, Exathlon only, ADIG gate under repair (vote fallback) - not results"
+lead datasets pooled,iforest,mixed,frozen-noalign,AUC(adig) - AUC(rawsig),0.0,0.0,0.0,7,25,True,"PILOT: 1 seed, Exathlon only, ADIG gate under repair (vote fallback) - not results"
+exathlon,iforest,none,frozen-noalign,AUC(adig) - AUC(rawsig),,,,7,1000,,"PILOT: 1 seed, Exathlon only, ADIG gate under repair (vote fallback) - not results"
+lead datasets pooled,iforest,none,frozen-noalign,AUC(adig) - AUC(rawsig),,,,7,1000,,"PILOT: 1 seed, Exathlon only, ADIG gate under repair (vote fallback) - not results"

@@ -1,0 +1,14 @@
+numpy
+pandas
+scikit-learn
+shap
+torch
+river
+scipy
+pyyaml
+tqdm
+matplotlib
+# not named in the project plan but required by it: parquet I/O, parallel runs, unit tests
+pyarrow
+joblib
+pytest

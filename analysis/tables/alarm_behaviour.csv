@@ -1,0 +1,17 @@
+dataset,detector,drift,n_entities,n_seeds,never_alarm,never_alarm_some_seed,flooding,flood_cut,median_alarm_share,never_alarm_entities,flooding_entities
+exathlon,conv_ae,mixed,10,5,0,1,7,0.5,0.8429457364341085,,trace_10_3_1000000_75;trace_10_4_1000000_79;trace_1_4_1000000_80;trace_2_5_1000000_87;trace_5_5_1000000_91;trace_8_4_1000000_77;trace_9_4_1000000_78
+exathlon,conv_ae,none,10,5,0,1,5,0.5,0.5133333333333333,,trace_10_4_1000000_79;trace_2_5_1000000_87;trace_5_5_1000000_91;trace_8_4_1000000_77;trace_9_4_1000000_78
+exathlon,iforest,mixed,10,5,0,1,7,0.5,0.8003933568531452,,trace_10_4_1000000_79;trace_1_4_1000000_80;trace_2_5_1000000_87;trace_5_5_1000000_91;trace_8_4_1000000_77;trace_9_3_500000_74;trace_9_4_1000000_78
+exathlon,iforest,none,10,5,1,2,5,0.5,0.580252237982096,trace_8_3_200000_73,trace_10_4_1000000_79;trace_2_5_1000000_87;trace_5_5_1000000_91;trace_8_4_1000000_77;trace_9_4_1000000_78
+ibmconsole,conv_ae,mixed,7,5,0,1,2,0.5,0.3528135593220339,,datacenter2;datacenter5
+ibmconsole,conv_ae,none,7,5,1,1,1,0.5,0.09179661016949153,datacenter6,datacenter2
+ibmconsole,iforest,mixed,7,5,0,0,1,0.5,0.2985084745762712,,datacenter2
+ibmconsole,iforest,none,7,5,0,0,0,0.5,0.05118644067796611,,
+mscloud,conv_ae,mixed,10,5,0,1,1,0.5,0.07814345991561182,,api-01
+mscloud,conv_ae,none,10,5,0,2,0,0.5,0.038227848101265824,,
+mscloud,iforest,mixed,10,5,0,1,4,0.5,0.3562869198312236,,api-01;ingress-01;ingress-05;mongo-03
+mscloud,iforest,none,10,5,1,1,1,0.5,0.018902953586497892,mongo-04,mongo-03
+nab,conv_ae,mixed,6,5,0,1,2,0.5,0.30329245267530247,,ambient_temperature_system_failure;cpu_utilization_asg_misconfiguration
+nab,conv_ae,none,6,5,0,0,0,0.5,0.04375242356450411,,
+nab,iforest,mixed,6,5,0,2,2,0.5,0.36926332725869737,,ambient_temperature_system_failure;cpu_utilization_asg_misconfiguration
+nab,iforest,none,6,5,0,0,0,0.5,0.11359781257767834,,

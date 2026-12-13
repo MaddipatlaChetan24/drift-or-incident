@@ -1,0 +1,75 @@
+{
+ "dataset": "Exathlon",
+ "version": "4101f6087f902fa150e392b65c957976faa84e40",
+ "version_meaning": "git commit",
+ "data_licence": "CC-BY-NC-SA-4.0",
+ "retrieved": "2026-12-11",
+ "files": [
+  {
+   "file": "1_4_1000000_80.zip",
+   "url": "https://raw.githubusercontent.com/exathlonbenchmark/exathlon/4101f6087f902fa150e392b65c957976faa84e40/data/raw/app1/1_4_1000000_80.zip",
+   "sha256": "caedf179c5a031099daa803bfc2cc84596c7de2c6bd4937d15c4154436cecae0",
+   "bytes": 76025551
+  },
+  {
+   "file": "2_5_1000000_87.zip",
+   "url": "https://raw.githubusercontent.com/exathlonbenchmark/exathlon/4101f6087f902fa150e392b65c957976faa84e40/data/raw/app2/2_5_1000000_87.zip",
+   "sha256": "a0237d30ae8094127799447e0d8ae41b5948dd9637c992ed2cc391b4470b28be",
+   "bytes": 88052868
+  },
+  {
+   "file": "5_5_1000000_91.zip",
+   "url": "https://raw.githubusercontent.com/exathlonbenchmark/exathlon/4101f6087f902fa150e392b65c957976faa84e40/data/raw/app5/5_5_1000000_91.zip",
+   "sha256": "f6851c04caafc72555ac2c083219db9e20caca16bdbd9f21abae93d7cdb87253",
+   "bytes": 86955617
+  },
+  {
+   "file": "6_3_200000_76.zip",
+   "url": "https://raw.githubusercontent.com/exathlonbenchmark/exathlon/4101f6087f902fa150e392b65c957976faa84e40/data/raw/app6/6_3_200000_76.zip",
+   "sha256": "e9eca9560c35e5dfbf91431f3f2334bfd9de1e71987bdad00f2d22f6ab7b06e0",
+   "bytes": 62833250
+  },
+  {
+   "file": "8_3_200000_73.zip",
+   "url": "https://raw.githubusercontent.com/exathlonbenchmark/exathlon/4101f6087f902fa150e392b65c957976faa84e40/data/raw/app8/8_3_200000_73.zip",
+   "sha256": "409413ff8a4f24c43b03963e2ed60b3e0504e17b2af7121e05c049a12057b9f7",
+   "bytes": 60060247
+  },
+  {
+   "file": "8_4_1000000_77.zip",
+   "url": "https://raw.githubusercontent.com/exathlonbenchmark/exathlon/4101f6087f902fa150e392b65c957976faa84e40/data/raw/app8/8_4_1000000_77.zip",
+   "sha256": "72cdee8c028f36ca3b0bbf5b131956fb612d0b7508f4ec89905683898645e7d8",
+   "bytes": 81666949
+  },
+  {
+   "file": "9_3_500000_74.zip",
+   "url": "https://raw.githubusercontent.com/exathlonbenchmark/exathlon/4101f6087f902fa150e392b65c957976faa84e40/data/raw/app9/9_3_500000_74.zip",
+   "sha256": "beeb1f20d52f6cd149bdcbf2332f0f1e5df94d416261fb08d61da5f9470e77b5",
+   "bytes": 69226089
+  },
+  {
+   "file": "9_4_1000000_78.zip",
+   "url": "https://raw.githubusercontent.com/exathlonbenchmark/exathlon/4101f6087f902fa150e392b65c957976faa84e40/data/raw/app9/9_4_1000000_78.zip",
+   "sha256": "ad74b59277fe98da8b663578eb6bfda8de9455eb0660970b10c0c834c5bf863f",
+   "bytes": 81431063
+  },
+  {
+   "file": "10_3_1000000_75.zip",
+   "url": "https://raw.githubusercontent.com/exathlonbenchmark/exathlon/4101f6087f902fa150e392b65c957976faa84e40/data/raw/app10/10_3_1000000_75.zip",
+   "sha256": "6f617b7475162157c93d448e88806861f77fd7e3554e00136d0d168d006946c6",
+   "bytes": 69253718
+  },
+  {
+   "file": "10_4_1000000_79.zip",
+   "url": "https://raw.githubusercontent.com/exathlonbenchmark/exathlon/4101f6087f902fa150e392b65c957976faa84e40/data/raw/app10/10_4_1000000_79.zip",
+   "sha256": "0f99cc76e0771a89b32d1d79ef1f6e5f87e6aae66622e62e5e4c4221d2db02d6",
+   "bytes": 72882315
+  },
+  {
+   "file": "ground_truth.zip",
+   "url": "https://raw.githubusercontent.com/exathlonbenchmark/exathlon/4101f6087f902fa150e392b65c957976faa84e40/data/raw/ground_truth.zip",
+   "sha256": "07c743182da7a0ade145f2e7345cb99404349d47648a0188226ae7291f0602ce",
+   "bytes": 1821
+  }
+ ]
+}

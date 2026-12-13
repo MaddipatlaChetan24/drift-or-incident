@@ -1,0 +1,274 @@
+\begin{table}
+\caption{C17 secondary analysis on 'normal' entities only (no_retrain neither silent nor alarming on more than 50% of stream windows); main results stay on all entities. Kept: exathlon: 63 of 200 entity x detector x seed x drift units normal, 5 of 10 entities in at least one; ibmconsole: 106 of 140 entity x detector x seed x drift units normal, 7 of 7 entities in at least one; mscloud: 153 of 200 entity x detector x seed x drift units normal, 10 of 10 entities in at least one; nab: 93 of 120 entity x detector x seed x drift units normal, 6 of 6 entities in at least one. Absorbed incidents vs no_retrain; non-inferiority margin 5% (C6), counts only below 72 incidents. caught_by_no_retrain: incidents paged by no_retrain in >= 1 seed; absorbed: their sum of absorbed shares over the seeds in which no_retrain paged them (numerator of rate). *_per_seed, lost and gained: mean count per seed, so absorbed_per_seed <= lost always. No interval where a dataset is one bootstrap unit (IBM: platform-wide incident labels, configs/datasets.yaml bootstrap_unit: dataset); point estimates and counts only.}
+\label{tab:rq2_absorbed_normal}
+\begin{tabular}{lllllrrrrrlrrrrrrrrrrrrrrrl}
+\toprule
+dataset & detector & drift & variant & method & absorbed & caught\_by\_no\_retrain & rate & lo & hi & verdict & fresh\_caught\_by\_no\_retrain\_per\_seed & absorbed\_fresh\_per\_seed & suppressed\_fresh\_per\_seed & lost\_fresh\_per\_seed & gained\_fresh\_per\_seed & absorbed\_fresh\_rate & suppressed\_per\_seed & already\_paging\_share & ref\_already\_paging\_share & margin & min\_incidents & absorbed\_per\_seed & caught\_by\_no\_retrain\_per\_seed & lost & gained & interval \\
+\midrule
+exathlon & conv\_ae & mixed & delay12 & adig & 0 & 5 & -- & -- & -- & counts only & 1.4 & 0 & 0 & 0 & 0 & 0 & 0 & 0.125 & 0.125 & 0.05 & 72 & 0 & 1.6 & 0 & 0 & entity bootstrap 95\% \\
+exathlon & conv\_ae & mixed & delay3 & adig & 0 & 5 & -- & -- & -- & counts only & 1.4 & 0 & 0 & 0 & 0 & 0 & 0 & 0.125 & 0.125 & 0.05 & 72 & 0 & 1.6 & 0 & 0 & entity bootstrap 95\% \\
+exathlon & conv\_ae & mixed & main & adig & 0 & 5 & -- & -- & -- & counts only & 1.4 & 0 & 0 & 0 & 0 & 0 & 0 & 0.125 & 0.125 & 0.05 & 72 & 0 & 1.6 & 0 & 0 & entity bootstrap 95\% \\
+exathlon & conv\_ae & mixed & main & adwin\_raw & 0 & 5 & -- & -- & -- & counts only & 1.4 & 0 & 0 & 0 & 2.6 & 0 & 0 & 0.16 & 0.125 & 0.05 & 72 & 0 & 1.6 & 0 & 3.4 & entity bootstrap 95\% \\
+exathlon & conv\_ae & mixed & main & every\_alarm & 2.67 & 5 & -- & -- & -- & counts only & 1.4 & 1 & 0 & 1 & 0.6 & 0.714 & 0 & 0 & 0.125 & 0.05 & 72 & 1 & 1.6 & 1 & 0.6 & entity bootstrap 95\% \\
+exathlon & conv\_ae & mixed & main & k\_alarms & 1.33 & 5 & -- & -- & -- & counts only & 1.4 & 0.4 & 0 & 0.4 & 1.2 & 0.286 & 0 & 0.0769 & 0.125 & 0.05 & 72 & 0.4 & 1.6 & 0.4 & 1.4 & entity bootstrap 95\% \\
+exathlon & conv\_ae & mixed & main & k\_window\_page & 0 & 5 & -- & -- & -- & counts only & 1.4 & 0 & 0 & 0.4 & 0 & 0 & 0 & 0.167 & 0.125 & 0.05 & 72 & 0 & 1.6 & 0.4 & 0 & entity bootstrap 95\% \\
+exathlon & conv\_ae & mixed & main & kswin\_masked & 0 & 5 & -- & -- & -- & counts only & 1.4 & 0 & 0 & 0 & 2 & 0 & 0 & 0.25 & 0.125 & 0.05 & 72 & 0 & 1.6 & 0 & 3.2 & entity bootstrap 95\% \\
+exathlon & conv\_ae & mixed & main & kswin\_raw & 0.5 & 5 & -- & -- & -- & counts only & 1.4 & 0.2 & 0 & 0.2 & 1.4 & 0.143 & 0 & 0.364 & 0.125 & 0.05 & 72 & 0.2 & 1.6 & 0.2 & 3 & entity bootstrap 95\% \\
+exathlon & conv\_ae & mixed & main & periodic & 1 & 5 & -- & -- & -- & counts only & 1.4 & 0.4 & 0 & 0.4 & 1.2 & 0.286 & 0 & 0.154 & 0.125 & 0.05 & 72 & 0.4 & 1.6 & 0.4 & 1.4 & entity bootstrap 95\% \\
+exathlon & conv\_ae & mixed & main & periodic\_masked & 1.33 & 5 & -- & -- & -- & counts only & 1.4 & 0.6 & 0 & 0.6 & 1.4 & 0.429 & 0 & 0.154 & 0.125 & 0.05 & 72 & 0.6 & 1.6 & 0.6 & 1.6 & entity bootstrap 95\% \\
+exathlon & conv\_ae & mixed & main & recalibrate\_only & 1.33 & 5 & -- & -- & -- & counts only & 1.4 & 0.6 & 0 & 0.6 & 1.6 & 0.429 & 0 & 0.0769 & 0.125 & 0.05 & 72 & 0.6 & 1.6 & 0.6 & 1.6 & entity bootstrap 95\% \\
+exathlon & conv\_ae & mixed & main & shap\_drift & 0.5 & 5 & -- & -- & -- & counts only & 1.4 & 0.2 & 0 & 0.2 & 1.6 & 0.143 & 0 & 0.409 & 0.125 & 0.05 & 72 & 0.2 & 1.6 & 0.2 & 3 & entity bootstrap 95\% \\
+exathlon & conv\_ae & mixed & nomask & adig & 0 & 5 & -- & -- & -- & counts only & 1.4 & 0 & 0 & 0 & 0 & 0 & 0 & 0.125 & 0.125 & 0.05 & 72 & 0 & 1.6 & 0 & 0 & entity bootstrap 95\% \\
+exathlon & conv\_ae & mixed & q95 & adig & 0 & 5 & -- & -- & -- & counts only & 1.4 & 0 & 0 & 0 & 0.2 & 0 & 0 & 0.111 & 0.125 & 0.05 & 72 & 0 & 1.6 & 0 & 0.2 & entity bootstrap 95\% \\
+exathlon & conv\_ae & mixed & q995 & adig & 0 & 5 & -- & -- & -- & counts only & 1.4 & 0 & 0 & 0 & 0 & 0 & 0 & 0.125 & 0.125 & 0.05 & 72 & 0 & 1.6 & 0 & 0 & entity bootstrap 95\% \\
+exathlon & conv\_ae & mixed & thr50 & adig & 0 & 5 & -- & -- & -- & counts only & 1.4 & 0 & 0 & 0 & 0 & 0 & 0 & 0.125 & 0.125 & 0.05 & 72 & 0 & 1.6 & 0 & 0 & entity bootstrap 95\% \\
+exathlon & conv\_ae & mixed & thr50-nomask & adig & 0 & 5 & -- & -- & -- & counts only & 1.4 & 0 & 0 & 0 & 0 & 0 & 0 & 0.125 & 0.125 & 0.05 & 72 & 0 & 1.6 & 0 & 0 & entity bootstrap 95\% \\
+exathlon & conv\_ae & none & delay12 & adig & 0 & 8 & -- & -- & -- & counts only & 4.8 & 0 & 0 & 0 & 0 & 0 & 0 & 0.1 & 0.2 & 0.05 & 72 & 0 & 6 & 0 & 0 & entity bootstrap 95\% \\
+exathlon & conv\_ae & none & delay3 & adig & 0 & 8 & -- & -- & -- & counts only & 4.8 & 0 & 0 & 0 & 0 & 0 & 0 & 0.2 & 0.2 & 0.05 & 72 & 0 & 6 & 0 & 0 & entity bootstrap 95\% \\
+exathlon & conv\_ae & none & main & adig & 0 & 8 & -- & -- & -- & counts only & 4.8 & 0 & 0 & 0 & 0 & 0 & 0 & 0.2 & 0.2 & 0.05 & 72 & 0 & 6 & 0 & 0 & entity bootstrap 95\% \\
+exathlon & conv\_ae & none & main & adwin\_raw & 0 & 8 & -- & -- & -- & counts only & 4.8 & 0 & 0 & 0 & 3.8 & 0 & 0 & 0.122 & 0.2 & 0.05 & 72 & 0 & 6 & 0 & 3.8 & entity bootstrap 95\% \\
+exathlon & conv\_ae & none & main & every\_alarm & 5 & 8 & -- & -- & -- & counts only & 4.8 & 3.2 & 0 & 3.2 & 0 & 0.667 & 0 & 0 & 0.2 & 0.05 & 72 & 3.4 & 6 & 3.4 & 0 & entity bootstrap 95\% \\
+exathlon & conv\_ae & none & main & k\_alarms & 0.8 & 8 & -- & -- & -- & counts only & 4.8 & 0.8 & 0 & 0.8 & 0.8 & 0.167 & 0 & 0 & 0.2 & 0.05 & 72 & 0.8 & 6 & 0.8 & 0.8 & entity bootstrap 95\% \\
+exathlon & conv\_ae & none & main & k\_window\_page & 0 & 8 & -- & -- & -- & counts only & 4.8 & 0 & 0 & 0.4 & 0 & 0 & 0 & 0.179 & 0.2 & 0.05 & 72 & 0 & 6 & 0.4 & 0 & entity bootstrap 95\% \\
+exathlon & conv\_ae & none & main & kswin\_masked & 0 & 8 & -- & -- & -- & counts only & 4.8 & 0 & 0 & 0 & 1.6 & 0 & 0 & 0.154 & 0.2 & 0.05 & 72 & 0 & 6 & 0 & 1.8 & entity bootstrap 95\% \\
+exathlon & conv\_ae & none & main & kswin\_raw & 0 & 8 & -- & -- & -- & counts only & 4.8 & 0 & 0 & 0 & 1.6 & 0 & 0 & 0.25 & 0.2 & 0.05 & 72 & 0 & 6 & 0 & 2.8 & entity bootstrap 95\% \\
+exathlon & conv\_ae & none & main & periodic & 1 & 8 & -- & -- & -- & counts only & 4.8 & 0.2 & 0 & 0.2 & 1.6 & 0.0417 & 0 & 0 & 0.2 & 0.05 & 72 & 0.2 & 6 & 0.2 & 1.6 & entity bootstrap 95\% \\
+exathlon & conv\_ae & none & main & periodic\_masked & 0 & 8 & -- & -- & -- & counts only & 4.8 & 0 & 0 & 0 & 2.4 & 0 & 0 & 0 & 0.2 & 0.05 & 72 & 0 & 6 & 0 & 2.4 & entity bootstrap 95\% \\
+exathlon & conv\_ae & none & main & recalibrate\_only & 1 & 8 & -- & -- & -- & counts only & 4.8 & 0.2 & 0 & 0.2 & 1.6 & 0.0417 & 0 & 0 & 0.2 & 0.05 & 72 & 0.2 & 6 & 0.2 & 1.6 & entity bootstrap 95\% \\
+exathlon & conv\_ae & none & main & shap\_drift & 1 & 8 & -- & -- & -- & counts only & 4.8 & 0.2 & 0 & 0.2 & 0.2 & 0.0417 & 0 & 0.0333 & 0.2 & 0.05 & 72 & 0.2 & 6 & 0.2 & 0.2 & entity bootstrap 95\% \\
+exathlon & conv\_ae & none & nomask & adig & 0 & 8 & -- & -- & -- & counts only & 4.8 & 0 & 0 & 0 & 0 & 0 & 0 & 0.2 & 0.2 & 0.05 & 72 & 0 & 6 & 0 & 0 & entity bootstrap 95\% \\
+exathlon & conv\_ae & none & q95 & adig & 0 & 8 & -- & -- & -- & counts only & 4.8 & 0 & 0 & 0 & 1.6 & 0 & 0 & 0.211 & 0.2 & 0.05 & 72 & 0 & 6 & 0 & 1.6 & entity bootstrap 95\% \\
+exathlon & conv\_ae & none & q995 & adig & 0 & 8 & -- & -- & -- & counts only & 4.8 & 0 & 0 & 0 & 0 & 0 & 0 & 0.2 & 0.2 & 0.05 & 72 & 0 & 6 & 0 & 0 & entity bootstrap 95\% \\
+exathlon & iforest & mixed & delay12 & adig & 0 & 12 & -- & -- & -- & counts only & 4.2 & 0 & 0.2 & 0.8 & 0 & 0 & 0.2 & 0.0526 & 0.087 & 0.05 & 72 & 0 & 4.6 & 0.8 & 0 & entity bootstrap 95\% \\
+exathlon & iforest & mixed & delay3 & adig & 0 & 12 & -- & -- & -- & counts only & 4.2 & 0 & 0 & 0.6 & 0 & 0 & 0 & 0.05 & 0.087 & 0.05 & 72 & 0 & 4.6 & 0.6 & 0 & entity bootstrap 95\% \\
+exathlon & iforest & mixed & main & adig & 0 & 12 & -- & -- & -- & counts only & 4.2 & 0 & 0.2 & 0.8 & 0 & 0 & 0.2 & 0.0526 & 0.087 & 0.05 & 72 & 0 & 4.6 & 0.8 & 0 & entity bootstrap 95\% \\
+exathlon & iforest & mixed & main & adwin\_raw & 1.33 & 12 & -- & -- & -- & counts only & 4.2 & 0.2 & 0 & 0.2 & 1.4 & 0.0476 & 0 & 0.107 & 0.087 & 0.05 & 72 & 0.4 & 4.6 & 0.4 & 1.4 & entity bootstrap 95\% \\
+exathlon & iforest & mixed & main & every\_alarm & 5.33 & 12 & -- & -- & -- & counts only & 4.2 & 1.8 & 0 & 1.8 & 0 & 0.429 & 0 & 0 & 0.087 & 0.05 & 72 & 1.8 & 4.6 & 1.8 & 0 & entity bootstrap 95\% \\
+exathlon & iforest & mixed & main & k\_alarms & 1.33 & 12 & -- & -- & -- & counts only & 4.2 & 0.4 & 0 & 0.4 & 0 & 0.0952 & 0 & 0.0476 & 0.087 & 0.05 & 72 & 0.4 & 4.6 & 0.4 & 0 & entity bootstrap 95\% \\
+exathlon & iforest & mixed & main & k\_window\_page & 0 & 12 & -- & -- & -- & counts only & 4.2 & 0 & 0 & 0.6 & 0 & 0 & 0 & 0.05 & 0.087 & 0.05 & 72 & 0 & 4.6 & 0.6 & 0 & entity bootstrap 95\% \\
+exathlon & iforest & mixed & main & kswin\_masked & 1.5 & 12 & -- & -- & -- & counts only & 4.2 & 0.4 & 0 & 0.4 & 1.4 & 0.0952 & 0 & 0.138 & 0.087 & 0.05 & 72 & 0.4 & 4.6 & 0.4 & 1.6 & entity bootstrap 95\% \\
+exathlon & iforest & mixed & main & kswin\_raw & 0.5 & 12 & -- & -- & -- & counts only & 4.2 & 0.2 & 0 & 0.2 & 1.4 & 0.0476 & 0 & 0.226 & 0.087 & 0.05 & 72 & 0.2 & 4.6 & 0.2 & 1.8 & entity bootstrap 95\% \\
+exathlon & iforest & mixed & main & periodic & 1.83 & 12 & -- & -- & -- & counts only & 4.2 & 0.6 & 0 & 0.6 & 1.4 & 0.143 & 0 & 0.0741 & 0.087 & 0.05 & 72 & 0.6 & 4.6 & 0.6 & 1.4 & entity bootstrap 95\% \\
+exathlon & iforest & mixed & main & periodic\_masked & 1.83 & 12 & -- & -- & -- & counts only & 4.2 & 0.6 & 0 & 0.6 & 2 & 0.143 & 0 & 0.0667 & 0.087 & 0.05 & 72 & 0.6 & 4.6 & 0.6 & 2 & entity bootstrap 95\% \\
+exathlon & iforest & mixed & main & recalibrate\_only & 1.33 & 12 & -- & -- & -- & counts only & 4.2 & 0.4 & 0 & 0.4 & 1 & 0.0952 & 0 & 0.0385 & 0.087 & 0.05 & 72 & 0.4 & 4.6 & 0.4 & 1 & entity bootstrap 95\% \\
+exathlon & iforest & mixed & main & shap\_drift & 0.5 & 12 & -- & -- & -- & counts only & 4.2 & 0.2 & 0 & 0.2 & 0.4 & 0.0476 & 0 & 0.231 & 0.087 & 0.05 & 72 & 0.2 & 4.6 & 0.2 & 0.8 & entity bootstrap 95\% \\
+exathlon & iforest & mixed & nomask & adig & 0 & 12 & -- & -- & -- & counts only & 4.2 & 0 & 0.2 & 0.8 & 0 & 0 & 0.2 & 0.0526 & 0.087 & 0.05 & 72 & 0 & 4.6 & 0.8 & 0 & entity bootstrap 95\% \\
+exathlon & iforest & mixed & q95 & adig & 0 & 12 & -- & -- & -- & counts only & 4.2 & 0 & 0 & 0.6 & 0 & 0 & 0 & 0.2 & 0.087 & 0.05 & 72 & 0 & 4.6 & 0.6 & 0 & entity bootstrap 95\% \\
+exathlon & iforest & mixed & q995 & adig & 0 & 12 & -- & -- & -- & counts only & 4.2 & 0 & 0.2 & 0.8 & 0 & 0 & 0.2 & 0.0526 & 0.087 & 0.05 & 72 & 0 & 4.6 & 0.8 & 0 & entity bootstrap 95\% \\
+exathlon & iforest & mixed & thr50 & adig & 0 & 12 & -- & -- & -- & counts only & 4.2 & 0 & 0.2 & 0.8 & 0 & 0 & 0.2 & 0.0526 & 0.087 & 0.05 & 72 & 0 & 4.6 & 0.8 & 0 & entity bootstrap 95\% \\
+exathlon & iforest & mixed & thr50-nomask & adig & 0 & 12 & -- & -- & -- & counts only & 4.2 & 0 & 0.2 & 0.8 & 0 & 0 & 0.2 & 0.0526 & 0.087 & 0.05 & 72 & 0 & 4.6 & 0.8 & 0 & entity bootstrap 95\% \\
+exathlon & iforest & none & delay12 & adig & 0 & 10 & -- & -- & -- & counts only & 8.4 & 0 & 0 & 0.2 & 0 & 0 & 0 & 0 & 0 & 0.05 & 72 & 0 & 8.4 & 0.2 & 0 & entity bootstrap 95\% \\
+exathlon & iforest & none & delay3 & adig & 0 & 10 & -- & -- & -- & counts only & 8.4 & 0 & 0 & 0.2 & 0 & 0 & 0 & 0 & 0 & 0.05 & 72 & 0 & 8.4 & 0.2 & 0 & entity bootstrap 95\% \\
+exathlon & iforest & none & main & adig & 0 & 10 & -- & -- & -- & counts only & 8.4 & 0 & 0 & 0.2 & 0 & 0 & 0 & 0 & 0 & 0.05 & 72 & 0 & 8.4 & 0.2 & 0 & entity bootstrap 95\% \\
+exathlon & iforest & none & main & adwin\_raw & 0 & 10 & -- & -- & -- & counts only & 8.4 & 0 & 0 & 0 & 1.2 & 0 & 0 & 0 & 0 & 0.05 & 72 & 0 & 8.4 & 0 & 1.2 & entity bootstrap 95\% \\
+exathlon & iforest & none & main & every\_alarm & 2.4 & 10 & -- & -- & -- & counts only & 8.4 & 1.8 & 0 & 1.8 & 0 & 0.214 & 0 & 0 & 0 & 0.05 & 72 & 1.8 & 8.4 & 1.8 & 0 & entity bootstrap 95\% \\
+exathlon & iforest & none & main & k\_alarms & 0 & 10 & -- & -- & -- & counts only & 8.4 & 0 & 0 & 0 & 0.2 & 0 & 0 & 0.0233 & 0 & 0.05 & 72 & 0 & 8.4 & 0 & 0.2 & entity bootstrap 95\% \\
+exathlon & iforest & none & main & k\_window\_page & 0 & 10 & -- & -- & -- & counts only & 8.4 & 0 & 0 & 0.6 & 0 & 0 & 0 & 0 & 0 & 0.05 & 72 & 0 & 8.4 & 0.6 & 0 & entity bootstrap 95\% \\
+exathlon & iforest & none & main & kswin\_masked & 0 & 10 & -- & -- & -- & counts only & 8.4 & 0 & 0 & 0 & 2.2 & 0 & 0 & 0.037 & 0 & 0.05 & 72 & 0 & 8.4 & 0 & 2.4 & entity bootstrap 95\% \\
+exathlon & iforest & none & main & kswin\_raw & 0 & 10 & -- & -- & -- & counts only & 8.4 & 0 & 0 & 0 & 1.8 & 0 & 0 & 0.148 & 0 & 0.05 & 72 & 0 & 8.4 & 0 & 2.4 & entity bootstrap 95\% \\
+exathlon & iforest & none & main & periodic & 0.667 & 10 & -- & -- & -- & counts only & 8.4 & 0.4 & 0 & 0.4 & 1 & 0.0476 & 0 & 0 & 0 & 0.05 & 72 & 0.4 & 8.4 & 0.4 & 1 & entity bootstrap 95\% \\
+exathlon & iforest & none & main & periodic\_masked & 0 & 10 & -- & -- & -- & counts only & 8.4 & 0 & 0 & 0 & 1.8 & 0 & 0 & 0 & 0 & 0.05 & 72 & 0 & 8.4 & 0 & 1.8 & entity bootstrap 95\% \\
+exathlon & iforest & none & main & recalibrate\_only & 0.333 & 10 & -- & -- & -- & counts only & 8.4 & 0.2 & 0 & 0.2 & 1.2 & 0.0238 & 0 & 0 & 0 & 0.05 & 72 & 0.2 & 8.4 & 0.2 & 1.2 & entity bootstrap 95\% \\
+exathlon & iforest & none & main & shap\_drift & 0 & 10 & -- & -- & -- & counts only & 8.4 & 0 & 0 & 0 & 0.4 & 0 & 0 & 0.0851 & 0 & 0.05 & 72 & 0 & 8.4 & 0 & 1 & entity bootstrap 95\% \\
+exathlon & iforest & none & nomask & adig & 0 & 10 & -- & -- & -- & counts only & 8.4 & 0 & 0 & 0.2 & 0 & 0 & 0 & 0 & 0 & 0.05 & 72 & 0 & 8.4 & 0.2 & 0 & entity bootstrap 95\% \\
+exathlon & iforest & none & q95 & adig & 0 & 10 & -- & -- & -- & counts only & 8.4 & 0 & 0 & 0.2 & 0.2 & 0 & 0 & 0 & 0 & 0.05 & 72 & 0 & 8.4 & 0.2 & 0.2 & entity bootstrap 95\% \\
+exathlon & iforest & none & q995 & adig & 0 & 10 & -- & -- & -- & counts only & 8.4 & 0 & 0 & 0.2 & 0 & 0 & 0 & 0 & 0 & 0.05 & 72 & 0 & 8.4 & 0.2 & 0 & entity bootstrap 95\% \\
+ibmconsole & conv\_ae & mixed & delay12 & adig & 1.83 & 35 & -- & -- & -- & counts only & 2.8 & 0 & 0 & 0 & 3 & 0 & 0.6 & 0.586 & 0.811 & 0.05 & 72 & 1 & 14.8 & 1.4 & 6.4 & none: one bootstrap unit \\
+ibmconsole & conv\_ae & mixed & delay3 & adig & 1.33 & 35 & -- & -- & -- & counts only & 2.8 & 0 & 0 & 0 & 0.6 & 0 & 0 & 0.839 & 0.811 & 0.05 & 72 & 0.4 & 14.8 & 0.4 & 8 & none: one bootstrap unit \\
+ibmconsole & conv\_ae & mixed & main & adig & 1.5 & 35 & -- & -- & -- & counts only & 2.8 & 0.4 & 0 & 0.4 & 1 & 0.143 & 0 & 0.755 & 0.811 & 0.05 & 72 & 0.6 & 14.8 & 0.6 & 5.4 & none: one bootstrap unit \\
+ibmconsole & conv\_ae & mixed & main & adwin\_raw & 7.92 & 35 & -- & -- & -- & counts only & 2.8 & 0.2 & 0 & 0.2 & 2 & 0.0714 & 0 & 0.763 & 0.811 & 0.05 & 72 & 3 & 14.8 & 3 & 7.6 & none: one bootstrap unit \\
+ibmconsole & conv\_ae & mixed & main & every\_alarm & 32.4 & 35 & -- & -- & -- & counts only & 2.8 & 2.4 & 0 & 2.4 & 0 & 0.857 & 0 & 0.6 & 0.811 & 0.05 & 72 & 13.8 & 14.8 & 13.8 & 0 & none: one bootstrap unit \\
+ibmconsole & conv\_ae & mixed & main & k\_alarms & 21.3 & 35 & -- & -- & -- & counts only & 2.8 & 1 & 0 & 1 & 2.2 & 0.357 & 0 & 0.607 & 0.811 & 0.05 & 72 & 8.2 & 14.8 & 8.2 & 4.6 & none: one bootstrap unit \\
+ibmconsole & conv\_ae & mixed & main & k\_window\_page & 0 & 35 & -- & -- & -- & counts only & 2.8 & 0 & 0 & 1.6 & 0 & 0 & 0 & 0.729 & 0.811 & 0.05 & 72 & 0 & 14.8 & 3 & 0 & none: one bootstrap unit \\
+ibmconsole & conv\_ae & mixed & main & kswin\_masked & 2.67 & 35 & -- & -- & -- & counts only & 2.8 & 0.4 & 0 & 0.4 & 1.6 & 0.143 & 0 & 0.85 & 0.811 & 0.05 & 72 & 1.2 & 14.8 & 1.2 & 7.8 & none: one bootstrap unit \\
+ibmconsole & conv\_ae & mixed & main & kswin\_raw & 2 & 35 & -- & -- & -- & counts only & 2.8 & 0.6 & 0 & 0.6 & 1.4 & 0.214 & 0 & 0.866 & 0.811 & 0.05 & 72 & 1.4 & 14.8 & 1.4 & 9 & none: one bootstrap unit \\
+ibmconsole & conv\_ae & mixed & main & periodic & 29.2 & 35 & -- & -- & -- & counts only & 2.8 & 2.6 & 0 & 2.6 & 0 & 0.929 & 0 & 0.9 & 0.811 & 0.05 & 72 & 11.4 & 14.8 & 11.4 & 0.6 & none: one bootstrap unit \\
+ibmconsole & conv\_ae & mixed & main & periodic\_masked & 28.7 & 35 & -- & -- & -- & counts only & 2.8 & 2.6 & 0 & 2.6 & 0.8 & 0.929 & 0 & 0.741 & 0.811 & 0.05 & 72 & 10.8 & 14.8 & 10.8 & 1.4 & none: one bootstrap unit \\
+ibmconsole & conv\_ae & mixed & main & recalibrate\_only & 28.2 & 35 & -- & -- & -- & counts only & 2.8 & 2.4 & 0 & 2.4 & 1 & 0.857 & 0 & 0.478 & 0.811 & 0.05 & 72 & 11.2 & 14.8 & 11.2 & 1 & none: one bootstrap unit \\
+ibmconsole & conv\_ae & mixed & main & shap\_drift & 2.75 & 35 & -- & -- & -- & counts only & 2.8 & 0.8 & 0 & 0.8 & 0.4 & 0.286 & 0 & 0.912 & 0.811 & 0.05 & 72 & 1.8 & 14.8 & 1.8 & 7.4 & none: one bootstrap unit \\
+ibmconsole & conv\_ae & mixed & nomask & adig & 4.33 & 35 & -- & -- & -- & counts only & 2.8 & 0.6 & 0 & 0.6 & 1 & 0.214 & 0 & 0.697 & 0.811 & 0.05 & 72 & 1.6 & 14.8 & 1.6 & 4.6 & none: one bootstrap unit \\
+ibmconsole & conv\_ae & mixed & q95 & adig & 2.75 & 35 & -- & -- & -- & counts only & 2.8 & 0.2 & 0 & 0.2 & 2.8 & 0.0714 & 1.8 & 0.886 & 0.811 & 0.05 & 72 & 1.2 & 14.8 & 1.6 & 20 & none: one bootstrap unit \\
+ibmconsole & conv\_ae & mixed & q995 & adig & 4.17 & 35 & -- & -- & -- & counts only & 2.8 & 0.2 & 0 & 1.8 & 0.4 & 0.0714 & 0.4 & 0.686 & 0.811 & 0.05 & 72 & 1.8 & 14.8 & 6.2 & 1.6 & none: one bootstrap unit \\
+ibmconsole & conv\_ae & mixed & thr50 & adig & 5.5 & 35 & -- & -- & -- & counts only & 2.8 & 0.4 & 0.2 & 0.6 & 1.8 & 0.143 & 4.2 & 0.667 & 0.811 & 0.05 & 72 & 2 & 14.8 & 4.2 & 5 & none: one bootstrap unit \\
+ibmconsole & conv\_ae & mixed & thr50-nomask & adig & 7.17 & 35 & -- & -- & -- & counts only & 2.8 & 0.4 & 0.2 & 0.6 & 1.8 & 0.143 & 2.6 & 0.605 & 0.811 & 0.05 & 72 & 3.2 & 14.8 & 4.8 & 5.2 & none: one bootstrap unit \\
+ibmconsole & conv\_ae & none & delay12 & adig & 0 & 17 & -- & -- & -- & counts only & 3.8 & 0 & 0 & 0 & 4.2 & 0 & 0 & 0.412 & 0.75 & 0.05 & 72 & 0 & 15.2 & 0 & 4.2 & none: one bootstrap unit \\
+ibmconsole & conv\_ae & none & delay3 & adig & 0 & 17 & -- & -- & -- & counts only & 3.8 & 0 & 0 & 0 & 1.2 & 0 & 0 & 0.573 & 0.75 & 0.05 & 72 & 0 & 15.2 & 0 & 1.2 & none: one bootstrap unit \\
+ibmconsole & conv\_ae & none & main & adig & 0 & 17 & -- & -- & -- & counts only & 3.8 & 0 & 0 & 0 & 1.6 & 0 & 0 & 0.536 & 0.75 & 0.05 & 72 & 0 & 15.2 & 0 & 1.6 & none: one bootstrap unit \\
+ibmconsole & conv\_ae & none & main & adwin\_raw & 0 & 17 & -- & -- & -- & counts only & 3.8 & 0 & 0 & 0 & 1 & 0 & 0 & 0.784 & 0.75 & 0.05 & 72 & 0 & 15.2 & 0 & 7 & none: one bootstrap unit \\
+ibmconsole & conv\_ae & none & main & every\_alarm & 13 & 17 & -- & -- & -- & counts only & 3.8 & 3 & 0 & 3 & 0 & 0.789 & 0 & 0.526 & 0.75 & 0.05 & 72 & 11.4 & 15.2 & 11.4 & 0 & none: one bootstrap unit \\
+ibmconsole & conv\_ae & none & main & k\_alarms & 9.2 & 17 & -- & -- & -- & counts only & 3.8 & 1.8 & 0 & 1.8 & 2.8 & 0.474 & 0 & 0.701 & 0.75 & 0.05 & 72 & 9 & 15.2 & 9 & 13.2 & none: one bootstrap unit \\
+ibmconsole & conv\_ae & none & main & k\_window\_page & 0 & 17 & -- & -- & -- & counts only & 3.8 & 0 & 0 & 2 & 0 & 0 & 0 & 0.763 & 0.75 & 0.05 & 72 & 0 & 15.2 & 3.4 & 0 & none: one bootstrap unit \\
+ibmconsole & conv\_ae & none & main & kswin\_masked & 1 & 17 & -- & -- & -- & counts only & 3.8 & 1 & 0 & 1 & 0 & 0.263 & 0 & 0.827 & 0.75 & 0.05 & 72 & 1 & 15.2 & 1 & 2 & none: one bootstrap unit \\
+ibmconsole & conv\_ae & none & main & kswin\_raw & 2 & 17 & -- & -- & -- & counts only & 3.8 & 1 & 0 & 1 & 0 & 0.263 & 0 & 0.816 & 0.75 & 0.05 & 72 & 2 & 15.2 & 2 & 2 & none: one bootstrap unit \\
+ibmconsole & conv\_ae & none & main & periodic & 12.5 & 17 & -- & -- & -- & counts only & 3.8 & 3 & 0 & 3 & 0.2 & 0.789 & 0 & 0.739 & 0.75 & 0.05 & 72 & 11.2 & 15.2 & 11.2 & 0.6 & none: one bootstrap unit \\
+ibmconsole & conv\_ae & none & main & periodic\_masked & 10.4 & 17 & -- & -- & -- & counts only & 3.8 & 2.2 & 0 & 2.2 & 0.4 & 0.579 & 0 & 0.588 & 0.75 & 0.05 & 72 & 9.4 & 15.2 & 9.4 & 1 & none: one bootstrap unit \\
+ibmconsole & conv\_ae & none & main & recalibrate\_only & 13 & 17 & -- & -- & -- & counts only & 3.8 & 3 & 0 & 3 & 1.2 & 0.789 & 0 & 0.52 & 0.75 & 0.05 & 72 & 11.4 & 15.2 & 11.4 & 1.2 & none: one bootstrap unit \\
+ibmconsole & conv\_ae & none & main & shap\_drift & 2.45 & 17 & -- & -- & -- & counts only & 3.8 & 1.2 & 0 & 1.2 & 1 & 0.316 & 0 & 0.731 & 0.75 & 0.05 & 72 & 2.4 & 15.2 & 2.4 & 2.8 & none: one bootstrap unit \\
+ibmconsole & conv\_ae & none & nomask & adig & 0 & 17 & -- & -- & -- & counts only & 3.8 & 0 & 0 & 0 & 1.6 & 0 & 0 & 0.536 & 0.75 & 0.05 & 72 & 0 & 15.2 & 0 & 1.6 & none: one bootstrap unit \\
+ibmconsole & conv\_ae & none & q95 & adig & 0 & 17 & -- & -- & -- & counts only & 3.8 & 0 & 0 & 0 & 6.2 & 0 & 0 & 0.799 & 0.75 & 0.05 & 72 & 0 & 15.2 & 0 & 15.6 & none: one bootstrap unit \\
+ibmconsole & conv\_ae & none & q995 & adig & 0 & 17 & -- & -- & -- & counts only & 3.8 & 0 & 0 & 1.4 & 1.2 & 0 & 0 & 0.446 & 0.75 & 0.05 & 72 & 0 & 15.2 & 5.2 & 1.2 & none: one bootstrap unit \\
+ibmconsole & iforest & mixed & delay12 & adig & 5.75 & 47 & -- & -- & -- & counts only & 7.4 & 1 & 1.2 & 2.2 & 2 & 0.135 & 2.4 & 0.372 & 0.602 & 0.05 & 72 & 2.2 & 18.6 & 4 & 4.2 & none: one bootstrap unit \\
+ibmconsole & iforest & mixed & delay3 & adig & 9.15 & 47 & -- & -- & -- & counts only & 7.4 & 2 & 0.4 & 2.4 & 1.6 & 0.27 & 2.4 & 0.657 & 0.602 & 0.05 & 72 & 4 & 18.6 & 4.6 & 7 & none: one bootstrap unit \\
+ibmconsole & iforest & mixed & main & adig & 7.2 & 47 & -- & -- & -- & counts only & 7.4 & 2 & 0.6 & 2.6 & 1.8 & 0.27 & 2 & 0.57 & 0.602 & 0.05 & 72 & 3.2 & 18.6 & 3.8 & 5.2 & none: one bootstrap unit \\
+ibmconsole & iforest & mixed & main & adwin\_raw & 14.2 & 47 & -- & -- & -- & counts only & 7.4 & 1.8 & 0 & 1.8 & 2.2 & 0.243 & 0 & 0.631 & 0.602 & 0.05 & 72 & 5.6 & 18.6 & 5.6 & 9.2 & none: one bootstrap unit \\
+ibmconsole & iforest & mixed & main & every\_alarm & 45.4 & 47 & -- & -- & -- & counts only & 7.4 & 7 & 0 & 7 & 0 & 0.946 & 0 & 0.5 & 0.602 & 0.05 & 72 & 17.8 & 18.6 & 17.8 & 0 & none: one bootstrap unit \\
+ibmconsole & iforest & mixed & main & k\_alarms & 33.8 & 47 & -- & -- & -- & counts only & 7.4 & 5 & 0 & 5 & 0.8 & 0.676 & 0 & 0.525 & 0.602 & 0.05 & 72 & 12.2 & 18.6 & 12.2 & 1.6 & none: one bootstrap unit \\
+ibmconsole & iforest & mixed & main & k\_window\_page & 0 & 47 & -- & -- & -- & counts only & 7.4 & 0 & 0 & 4.2 & 0 & 0 & 0 & 0.536 & 0.602 & 0.05 & 72 & 0 & 18.6 & 7.4 & 0 & none: one bootstrap unit \\
+ibmconsole & iforest & mixed & main & kswin\_masked & 11 & 47 & -- & -- & -- & counts only & 7.4 & 0.8 & 0 & 0.8 & 3.6 & 0.108 & 0 & 0.699 & 0.602 & 0.05 & 72 & 3.8 & 18.6 & 3.8 & 11.8 & none: one bootstrap unit \\
+ibmconsole & iforest & mixed & main & kswin\_raw & 9.45 & 47 & -- & -- & -- & counts only & 7.4 & 1.2 & 0 & 1.2 & 4.6 & 0.162 & 0 & 0.66 & 0.602 & 0.05 & 72 & 3.2 & 18.6 & 3.2 & 13.4 & none: one bootstrap unit \\
+ibmconsole & iforest & mixed & main & periodic & 43 & 47 & -- & -- & -- & counts only & 7.4 & 6.8 & 0 & 6.8 & 0.4 & 0.919 & 0 & 0.529 & 0.602 & 0.05 & 72 & 15.6 & 18.6 & 15.6 & 0.4 & none: one bootstrap unit \\
+ibmconsole & iforest & mixed & main & periodic\_masked & 37.4 & 47 & -- & -- & -- & counts only & 7.4 & 4.8 & 0 & 4.8 & 1 & 0.649 & 0 & 0.486 & 0.602 & 0.05 & 72 & 12.8 & 18.6 & 12.8 & 1.2 & none: one bootstrap unit \\
+ibmconsole & iforest & mixed & main & recalibrate\_only & 41.4 & 47 & -- & -- & -- & counts only & 7.4 & 5.8 & 0 & 5.8 & 0 & 0.784 & 0 & 0.429 & 0.602 & 0.05 & 72 & 14.4 & 18.6 & 14.4 & 0 & none: one bootstrap unit \\
+ibmconsole & iforest & mixed & main & shap\_drift & 3.23 & 47 & -- & -- & -- & counts only & 7.4 & 1 & 0 & 1 & 2.2 & 0.135 & 0 & 0.74 & 0.602 & 0.05 & 72 & 1.8 & 18.6 & 1.8 & 8.6 & none: one bootstrap unit \\
+ibmconsole & iforest & mixed & nomask & adig & 8.88 & 47 & -- & -- & -- & counts only & 7.4 & 2.2 & 0.4 & 2.6 & 1.4 & 0.297 & 0.6 & 0.529 & 0.602 & 0.05 & 72 & 3.6 & 18.6 & 4.2 & 3 & none: one bootstrap unit \\
+ibmconsole & iforest & mixed & q95 & adig & 20.8 & 47 & -- & -- & -- & counts only & 7.4 & 2.8 & 0.2 & 3 & 3.6 & 0.378 & 3.2 & 0.764 & 0.602 & 0.05 & 72 & 8.4 & 18.6 & 9.2 & 16 & none: one bootstrap unit \\
+ibmconsole & iforest & mixed & q995 & adig & 0 & 47 & -- & -- & -- & counts only & 7.4 & 0 & 0 & 4.2 & 0.4 & 0 & 0 & 0.344 & 0.602 & 0.05 & 72 & 0 & 18.6 & 6.2 & 0.4 & none: one bootstrap unit \\
+ibmconsole & iforest & mixed & thr50 & adig & 6.73 & 47 & -- & -- & -- & counts only & 7.4 & 1.4 & 0.4 & 1.8 & 2.6 & 0.189 & 2.4 & 0.596 & 0.602 & 0.05 & 72 & 3 & 18.6 & 3.6 & 6.8 & none: one bootstrap unit \\
+ibmconsole & iforest & mixed & thr50-nomask & adig & 8.4 & 47 & -- & -- & -- & counts only & 7.4 & 1.6 & 0 & 1.6 & 2.2 & 0.216 & 0.2 & 0.546 & 0.602 & 0.05 & 72 & 3.4 & 18.6 & 3.6 & 4.4 & none: one bootstrap unit \\
+ibmconsole & iforest & none & delay12 & adig & 0 & 25 & -- & -- & -- & counts only & 8.6 & 0 & 0 & 0 & 3.8 & 0 & 0 & 0.108 & 0.482 & 0.05 & 72 & 0 & 16.6 & 0 & 3.8 & none: one bootstrap unit \\
+ibmconsole & iforest & none & delay3 & adig & 0 & 25 & -- & -- & -- & counts only & 8.6 & 0 & 0 & 0 & 0.4 & 0 & 0 & 0.318 & 0.482 & 0.05 & 72 & 0 & 16.6 & 0 & 0.4 & none: one bootstrap unit \\
+ibmconsole & iforest & none & main & adig & 0 & 25 & -- & -- & -- & counts only & 8.6 & 0 & 0 & 0 & 3.2 & 0 & 0 & 0.182 & 0.482 & 0.05 & 72 & 0 & 16.6 & 0 & 3.2 & none: one bootstrap unit \\
+ibmconsole & iforest & none & main & adwin\_raw & 0 & 25 & -- & -- & -- & counts only & 8.6 & 0 & 0 & 0 & 1.4 & 0 & 0 & 0.632 & 0.482 & 0.05 & 72 & 0 & 16.6 & 0 & 10.6 & none: one bootstrap unit \\
+ibmconsole & iforest & none & main & every\_alarm & 23.4 & 25 & -- & -- & -- & counts only & 8.6 & 7.8 & 0 & 7.8 & 0 & 0.907 & 0 & 0 & 0.482 & 0.05 & 72 & 15.6 & 16.6 & 15.6 & 0 & none: one bootstrap unit \\
+ibmconsole & iforest & none & main & k\_alarms & 17.8 & 25 & -- & -- & -- & counts only & 8.6 & 5.2 & 0 & 5.2 & 1.2 & 0.605 & 0 & 0.617 & 0.482 & 0.05 & 72 & 10.8 & 16.6 & 10.8 & 3.6 & none: one bootstrap unit \\
+ibmconsole & iforest & none & main & k\_window\_page & 0 & 25 & -- & -- & -- & counts only & 8.6 & 0 & 0 & 4 & 0 & 0 & 0 & 0.279 & 0.482 & 0.05 & 72 & 0 & 16.6 & 8 & 0 & none: one bootstrap unit \\
+ibmconsole & iforest & none & main & kswin\_masked & 2.2 & 25 & -- & -- & -- & counts only & 8.6 & 0.8 & 0 & 0.8 & 0.8 & 0.093 & 0 & 0.567 & 0.482 & 0.05 & 72 & 1.4 & 16.6 & 1.4 & 4.2 & none: one bootstrap unit \\
+ibmconsole & iforest & none & main & kswin\_raw & 2.2 & 25 & -- & -- & -- & counts only & 8.6 & 0.8 & 0 & 0.8 & 0.8 & 0.093 & 0 & 0.495 & 0.482 & 0.05 & 72 & 1.4 & 16.6 & 1.4 & 3 & none: one bootstrap unit \\
+ibmconsole & iforest & none & main & periodic & 21.5 & 25 & -- & -- & -- & counts only & 8.6 & 7.2 & 0 & 7.2 & 0.2 & 0.837 & 0 & 0.474 & 0.482 & 0.05 & 72 & 13.2 & 16.6 & 13.2 & 0.4 & none: one bootstrap unit \\
+ibmconsole & iforest & none & main & periodic\_masked & 17 & 25 & -- & -- & -- & counts only & 8.6 & 4.4 & 0 & 4.4 & 1.8 & 0.512 & 0 & 0.489 & 0.482 & 0.05 & 72 & 9.6 & 16.6 & 9.6 & 2 & none: one bootstrap unit \\
+ibmconsole & iforest & none & main & recalibrate\_only & 20.7 & 25 & -- & -- & -- & counts only & 8.6 & 7.2 & 0 & 7.2 & 0 & 0.837 & 0 & 0.421 & 0.482 & 0.05 & 72 & 12.8 & 16.6 & 12.8 & 0 & none: one bootstrap unit \\
+ibmconsole & iforest & none & main & shap\_drift & 3.55 & 25 & -- & -- & -- & counts only & 8.6 & 1.2 & 0 & 1.2 & 2.2 & 0.14 & 0 & 0.711 & 0.482 & 0.05 & 72 & 2.4 & 16.6 & 2.4 & 8.6 & none: one bootstrap unit \\
+ibmconsole & iforest & none & nomask & adig & 0 & 25 & -- & -- & -- & counts only & 8.6 & 0 & 0 & 0 & 3.2 & 0 & 0 & 0.182 & 0.482 & 0.05 & 72 & 0 & 16.6 & 0 & 3.2 & none: one bootstrap unit \\
+ibmconsole & iforest & none & q95 & adig & 0 & 25 & -- & -- & -- & counts only & 8.6 & 0 & 0 & 0 & 13.6 & 0 & 0 & 0.415 & 0.482 & 0.05 & 72 & 0 & 16.6 & 0 & 18.6 & none: one bootstrap unit \\
+ibmconsole & iforest & none & q995 & adig & 0 & 25 & -- & -- & -- & counts only & 8.6 & 0 & 0 & 1.4 & 1.8 & 0 & 0 & 0.143 & 0.482 & 0.05 & 72 & 0 & 16.6 & 1.6 & 1.8 & none: one bootstrap unit \\
+mscloud & conv\_ae & mixed & delay12 & adig & 0 & 22 & -- & -- & -- & counts only & 14.8 & 0 & 0.8 & 0.8 & 0.2 & 0 & 1.6 & 0 & 0.204 & 0.05 & 72 & 0 & 18.6 & 1.6 & 0.2 & entity bootstrap 95\% \\
+mscloud & conv\_ae & mixed & delay3 & adig & 0 & 22 & -- & -- & -- & counts only & 14.8 & 0 & 0 & 0 & 0.2 & 0 & 0.8 & 0.301 & 0.204 & 0.05 & 72 & 0 & 18.6 & 0.8 & 0.8 & entity bootstrap 95\% \\
+mscloud & conv\_ae & mixed & main & adig & 0 & 22 & -- & -- & -- & counts only & 14.8 & 0 & 0.4 & 0.4 & 0 & 0 & 0.4 & 0.24 & 0.204 & 0.05 & 72 & 0 & 18.6 & 0.4 & 1 & entity bootstrap 95\% \\
+mscloud & conv\_ae & mixed & main & adwin\_raw & 1.6 & 22 & -- & -- & -- & counts only & 14.8 & 1.2 & 0 & 1.2 & 0 & 0.0811 & 0 & 0.416 & 0.204 & 0.05 & 72 & 1.4 & 18.6 & 1.4 & 0.6 & entity bootstrap 95\% \\
+mscloud & conv\_ae & mixed & main & every\_alarm & 14.6 & 22 & -- & -- & -- & counts only & 14.8 & 10.4 & 0 & 10.4 & 0 & 0.703 & 0 & 0.125 & 0.204 & 0.05 & 72 & 12.2 & 18.6 & 12.2 & 0 & entity bootstrap 95\% \\
+mscloud & conv\_ae & mixed & main & k\_alarms & 6.53 & 22 & -- & -- & -- & counts only & 14.8 & 4.2 & 0 & 4.2 & 0.2 & 0.284 & 0 & 0.388 & 0.204 & 0.05 & 72 & 5.4 & 18.6 & 5.4 & 0.2 & entity bootstrap 95\% \\
+mscloud & conv\_ae & mixed & main & k\_window\_page & 0 & 22 & -- & -- & -- & counts only & 14.8 & 0 & 0 & 13.4 & 0 & 0 & 0 & 0.292 & 0.204 & 0.05 & 72 & 0 & 18.6 & 13.8 & 0 & entity bootstrap 95\% \\
+mscloud & conv\_ae & mixed & main & kswin\_masked & 2.75 & 22 & -- & -- & -- & counts only & 14.8 & 2 & 0 & 2 & 0.2 & 0.135 & 0 & 0.591 & 0.204 & 0.05 & 72 & 2.2 & 18.6 & 2.2 & 1.2 & entity bootstrap 95\% \\
+mscloud & conv\_ae & mixed & main & kswin\_raw & 3.45 & 22 & -- & -- & -- & counts only & 14.8 & 2.8 & 0 & 2.8 & 0.4 & 0.189 & 0 & 0.659 & 0.204 & 0.05 & 72 & 2.8 & 18.6 & 2.8 & 1.2 & entity bootstrap 95\% \\
+mscloud & conv\_ae & mixed & main & periodic & 10.2 & 22 & -- & -- & -- & counts only & 14.8 & 8.4 & 0 & 8.4 & 0.2 & 0.568 & 0 & 0.365 & 0.204 & 0.05 & 72 & 8.4 & 18.6 & 8.4 & 0.2 & entity bootstrap 95\% \\
+mscloud & conv\_ae & mixed & main & periodic\_masked & 3.9 & 22 & -- & -- & -- & counts only & 14.8 & 3.6 & 0 & 3.6 & 0.4 & 0.243 & 0 & 0.247 & 0.204 & 0.05 & 72 & 3.6 & 18.6 & 3.6 & 0.4 & entity bootstrap 95\% \\
+mscloud & conv\_ae & mixed & main & recalibrate\_only & 9.42 & 22 & -- & -- & -- & counts only & 14.8 & 7.8 & 0 & 7.8 & 0.2 & 0.527 & 0 & 0.345 & 0.204 & 0.05 & 72 & 7.8 & 18.6 & 7.8 & 0.2 & entity bootstrap 95\% \\
+mscloud & conv\_ae & mixed & main & shap\_drift & 0 & 22 & -- & -- & -- & counts only & 14.8 & 0 & 0 & 0 & 0 & 0 & 0 & 0.204 & 0.204 & 0.05 & 72 & 0 & 18.6 & 0 & 0 & entity bootstrap 95\% \\
+mscloud & conv\_ae & mixed & nomask & adig & 1.08 & 22 & -- & -- & -- & counts only & 14.8 & 0.8 & 0.4 & 1.2 & 0 & 0.0541 & 1.2 & 0.205 & 0.204 & 0.05 & 72 & 0.8 & 18.6 & 2 & 1 & entity bootstrap 95\% \\
+mscloud & conv\_ae & mixed & q95 & adig & 0 & 22 & -- & -- & -- & counts only & 14.8 & 0 & 0.4 & 0.4 & 1 & 0 & 0.4 & 0.146 & 0.204 & 0.05 & 72 & 0 & 18.6 & 0.4 & 1 & entity bootstrap 95\% \\
+mscloud & conv\_ae & mixed & q995 & adig & 0 & 22 & -- & -- & -- & counts only & 14.8 & 0 & 0.4 & 0.4 & 0 & 0 & 0.4 & 0.229 & 0.204 & 0.05 & 72 & 0 & 18.6 & 0.4 & 1 & entity bootstrap 95\% \\
+mscloud & conv\_ae & none & delay12 & adig & 0 & 33 & -- & -- & -- & counts only & 19.8 & 0 & 0 & 0 & 0 & 0 & 0 & 0.0714 & 0.293 & 0.05 & 72 & 0 & 28 & 0 & 0 & entity bootstrap 95\% \\
+mscloud & conv\_ae & none & delay3 & adig & 0 & 33 & -- & -- & -- & counts only & 19.8 & 0 & 0 & 0 & 0 & 0 & 0 & 0.257 & 0.293 & 0.05 & 72 & 0 & 28 & 0 & 0 & entity bootstrap 95\% \\
+mscloud & conv\_ae & none & main & adig & 0 & 33 & -- & -- & -- & counts only & 19.8 & 0 & 0 & 0 & 0 & 0 & 0 & 0.207 & 0.293 & 0.05 & 72 & 0 & 28 & 0 & 0 & entity bootstrap 95\% \\
+mscloud & conv\_ae & none & main & adwin\_raw & 1 & 33 & -- & -- & -- & counts only & 19.8 & 1 & 0 & 1 & 0 & 0.0505 & 0 & 0.341 & 0.293 & 0.05 & 72 & 1 & 28 & 1 & 0 & entity bootstrap 95\% \\
+mscloud & conv\_ae & none & main & every\_alarm & 21.2 & 33 & -- & -- & -- & counts only & 19.8 & 12.6 & 0 & 12.6 & 0 & 0.636 & 0 & 0.164 & 0.293 & 0.05 & 72 & 17 & 28 & 17 & 0 & entity bootstrap 95\% \\
+mscloud & conv\_ae & none & main & k\_alarms & 6.93 & 33 & -- & -- & -- & counts only & 19.8 & 6.8 & 0 & 6.8 & 0 & 0.343 & 0 & 0.387 & 0.293 & 0.05 & 72 & 6.8 & 28 & 6.8 & 0 & entity bootstrap 95\% \\
+mscloud & conv\_ae & none & main & k\_window\_page & 0 & 33 & -- & -- & -- & counts only & 19.8 & 0 & 0 & 17.6 & 0 & 0 & 0 & 0.231 & 0.293 & 0.05 & 72 & 0 & 28 & 17.6 & 0 & entity bootstrap 95\% \\
+mscloud & conv\_ae & none & main & kswin\_masked & 1.8 & 33 & -- & -- & -- & counts only & 19.8 & 1.8 & 0 & 1.8 & 0.2 & 0.0909 & 0 & 0.659 & 0.293 & 0.05 & 72 & 1.8 & 28 & 1.8 & 0.2 & entity bootstrap 95\% \\
+mscloud & conv\_ae & none & main & kswin\_raw & 3.2 & 33 & -- & -- & -- & counts only & 19.8 & 3.2 & 0 & 3.2 & 0.4 & 0.162 & 0 & 0.654 & 0.293 & 0.05 & 72 & 3.2 & 28 & 3.2 & 0.6 & entity bootstrap 95\% \\
+mscloud & conv\_ae & none & main & periodic & 13.8 & 33 & -- & -- & -- & counts only & 19.8 & 10.4 & 0 & 10.4 & 0 & 0.525 & 0 & 0.329 & 0.293 & 0.05 & 72 & 12.2 & 28 & 12.2 & 0 & entity bootstrap 95\% \\
+mscloud & conv\_ae & none & main & periodic\_masked & 3.2 & 33 & -- & -- & -- & counts only & 19.8 & 3.2 & 0 & 3.2 & 0 & 0.162 & 0 & 0.315 & 0.293 & 0.05 & 72 & 3.2 & 28 & 3.2 & 0 & entity bootstrap 95\% \\
+mscloud & conv\_ae & none & main & recalibrate\_only & 13.4 & 33 & -- & -- & -- & counts only & 19.8 & 10 & 0 & 10 & 0 & 0.505 & 0 & 0.284 & 0.293 & 0.05 & 72 & 11.8 & 28 & 11.8 & 0 & entity bootstrap 95\% \\
+mscloud & conv\_ae & none & main & shap\_drift & 0 & 33 & -- & -- & -- & counts only & 19.8 & 0 & 0 & 0 & 0 & 0 & 0 & 0.293 & 0.293 & 0.05 & 72 & 0 & 28 & 0 & 0 & entity bootstrap 95\% \\
+mscloud & conv\_ae & none & nomask & adig & 0 & 33 & -- & -- & -- & counts only & 19.8 & 0 & 0 & 0 & 0 & 0 & 0 & 0.207 & 0.293 & 0.05 & 72 & 0 & 28 & 0 & 0 & entity bootstrap 95\% \\
+mscloud & conv\_ae & none & q95 & adig & 0 & 33 & -- & -- & -- & counts only & 19.8 & 0 & 0 & 0 & 0.6 & 0 & 0 & 0.217 & 0.293 & 0.05 & 72 & 0 & 28 & 0 & 0.6 & entity bootstrap 95\% \\
+mscloud & conv\_ae & none & q995 & adig & 0 & 33 & -- & -- & -- & counts only & 19.8 & 0 & 0 & 0 & 0 & 0 & 0 & 0.207 & 0.293 & 0.05 & 72 & 0 & 28 & 0 & 0 & entity bootstrap 95\% \\
+mscloud & iforest & mixed & delay12 & adig & 0 & 10 & -- & -- & -- & counts only & 2.6 & 0 & 0.4 & 0.4 & 0 & 0 & 0.4 & 0.0417 & 0.5 & 0.05 & 72 & 0 & 5.2 & 0.4 & 0 & entity bootstrap 95\% \\
+mscloud & iforest & mixed & delay3 & adig & 0 & 10 & -- & -- & -- & counts only & 2.6 & 0 & 0.2 & 0.2 & 0.2 & 0 & 0.8 & 0.304 & 0.5 & 0.05 & 72 & 0 & 5.2 & 0.8 & 0.2 & entity bootstrap 95\% \\
+mscloud & iforest & mixed & main & adig & 0 & 10 & -- & -- & -- & counts only & 2.6 & 0 & 0.2 & 0.2 & 0.4 & 0 & 1 & 0.185 & 0.5 & 0.05 & 72 & 0 & 5.2 & 0.2 & 0.4 & entity bootstrap 95\% \\
+mscloud & iforest & mixed & main & adwin\_raw & 0.833 & 10 & -- & -- & -- & counts only & 2.6 & 0.2 & 0 & 0.2 & 2.4 & 0.0769 & 0 & 0.465 & 0.5 & 0.05 & 72 & 0.4 & 5.2 & 0.4 & 3.8 & entity bootstrap 95\% \\
+mscloud & iforest & mixed & main & every\_alarm & 7 & 10 & -- & -- & -- & counts only & 2.6 & 1.4 & 0 & 1.4 & 0 & 0.538 & 0 & 0 & 0.5 & 0.05 & 72 & 4 & 5.2 & 4 & 0 & entity bootstrap 95\% \\
+mscloud & iforest & mixed & main & k\_alarms & 0 & 10 & -- & -- & -- & counts only & 2.6 & 0 & 0 & 0 & 1.6 & 0 & 0 & 0.447 & 0.5 & 0.05 & 72 & 0 & 5.2 & 0 & 2.4 & entity bootstrap 95\% \\
+mscloud & iforest & mixed & main & k\_window\_page & 0 & 10 & -- & -- & -- & counts only & 2.6 & 0 & 0 & 1 & 0 & 0 & 0 & 0.2 & 0.5 & 0.05 & 72 & 0 & 5.2 & 1.2 & 0 & entity bootstrap 95\% \\
+mscloud & iforest & mixed & main & kswin\_masked & 3.5 & 10 & -- & -- & -- & counts only & 2.6 & 0.8 & 0 & 0.8 & 3.6 & 0.308 & 0 & 0.566 & 0.5 & 0.05 & 72 & 2 & 5.2 & 2 & 7.4 & entity bootstrap 95\% \\
+mscloud & iforest & mixed & main & kswin\_raw & 0.75 & 10 & -- & -- & -- & counts only & 2.6 & 0 & 0 & 0 & 2.8 & 0 & 0 & 0.662 & 0.5 & 0.05 & 72 & 0.4 & 5.2 & 0.4 & 8.2 & entity bootstrap 95\% \\
+mscloud & iforest & mixed & main & periodic & 0.833 & 10 & -- & -- & -- & counts only & 2.6 & 0.2 & 0 & 0.2 & 1.2 & 0.0769 & 0 & 0.4 & 0.5 & 0.05 & 72 & 0.6 & 5.2 & 0.6 & 2.4 & entity bootstrap 95\% \\
+mscloud & iforest & mixed & main & periodic\_masked & 1.83 & 10 & -- & -- & -- & counts only & 2.6 & 0.4 & 0 & 0.4 & 1.6 & 0.154 & 0 & 0.459 & 0.5 & 0.05 & 72 & 1.2 & 5.2 & 1.2 & 3.4 & entity bootstrap 95\% \\
+mscloud & iforest & mixed & main & recalibrate\_only & 0 & 10 & -- & -- & -- & counts only & 2.6 & 0 & 0 & 0 & 1.2 & 0 & 0 & 0.459 & 0.5 & 0.05 & 72 & 0 & 5.2 & 0 & 2.2 & entity bootstrap 95\% \\
+mscloud & iforest & mixed & main & shap\_drift & 0 & 10 & -- & -- & -- & counts only & 2.6 & 0 & 0 & 0 & 0 & 0 & 0 & 0.5 & 0.5 & 0.05 & 72 & 0 & 5.2 & 0 & 0 & entity bootstrap 95\% \\
+mscloud & iforest & mixed & nomask & adig & 0.333 & 10 & -- & -- & -- & counts only & 2.6 & 0.2 & 0.2 & 0.4 & 0.2 & 0.0769 & 0.4 & 0.276 & 0.5 & 0.05 & 72 & 0.2 & 5.2 & 0.4 & 1 & entity bootstrap 95\% \\
+mscloud & iforest & mixed & q95 & adig & 0 & 10 & -- & -- & -- & counts only & 2.6 & 0 & 0.2 & 0.2 & 5 & 0 & 0.6 & 0.196 & 0.5 & 0.05 & 72 & 0 & 5.2 & 0.2 & 5.2 & entity bootstrap 95\% \\
+mscloud & iforest & mixed & q995 & adig & 0 & 10 & -- & -- & -- & counts only & 2.6 & 0 & 0.2 & 0.2 & 0.4 & 0 & 1 & 0.185 & 0.5 & 0.05 & 72 & 0 & 5.2 & 0.2 & 0.4 & entity bootstrap 95\% \\
+mscloud & iforest & none & delay12 & adig & 0 & 20 & -- & -- & -- & counts only & 15.6 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0.22 & 0.05 & 72 & 0 & 20 & 0 & 0 & entity bootstrap 95\% \\
+mscloud & iforest & none & delay3 & adig & 0 & 20 & -- & -- & -- & counts only & 15.6 & 0 & 0 & 0 & 0 & 0 & 0 & 0.17 & 0.22 & 0.05 & 72 & 0 & 20 & 0 & 0 & entity bootstrap 95\% \\
+mscloud & iforest & none & main & adig & 0 & 20 & -- & -- & -- & counts only & 15.6 & 0 & 0 & 0 & 0 & 0 & 0 & 0.09 & 0.22 & 0.05 & 72 & 0 & 20 & 0 & 0 & entity bootstrap 95\% \\
+mscloud & iforest & none & main & adwin\_raw & 0 & 20 & -- & -- & -- & counts only & 15.6 & 0 & 0 & 0 & 1 & 0 & 0 & 0.238 & 0.22 & 0.05 & 72 & 0 & 20 & 0 & 1 & entity bootstrap 95\% \\
+mscloud & iforest & none & main & every\_alarm & 11.2 & 20 & -- & -- & -- & counts only & 15.6 & 7.8 & 0 & 7.8 & 0.4 & 0.5 & 0 & 0.0435 & 0.22 & 0.05 & 72 & 11.2 & 20 & 11.2 & 0.4 & entity bootstrap 95\% \\
+mscloud & iforest & none & main & k\_alarms & 1.2 & 20 & -- & -- & -- & counts only & 15.6 & 1.2 & 0 & 1.2 & 0 & 0.0769 & 0 & 0.234 & 0.22 & 0.05 & 72 & 1.2 & 20 & 1.2 & 0 & entity bootstrap 95\% \\
+mscloud & iforest & none & main & k\_window\_page & 0 & 20 & -- & -- & -- & counts only & 15.6 & 0 & 0 & 10.2 & 0 & 0 & 0 & 0.0909 & 0.22 & 0.05 & 72 & 0 & 20 & 11.2 & 0 & entity bootstrap 95\% \\
+mscloud & iforest & none & main & kswin\_masked & 1.6 & 20 & -- & -- & -- & counts only & 15.6 & 1.6 & 0 & 1.6 & 4.4 & 0.103 & 0 & 0.394 & 0.22 & 0.05 & 72 & 1.6 & 20 & 1.6 & 7 & entity bootstrap 95\% \\
+mscloud & iforest & none & main & kswin\_raw & 0.6 & 20 & -- & -- & -- & counts only & 15.6 & 0.6 & 0 & 0.6 & 5 & 0.0385 & 0 & 0.387 & 0.22 & 0.05 & 72 & 0.6 & 20 & 0.6 & 8 & entity bootstrap 95\% \\
+mscloud & iforest & none & main & periodic & 5.4 & 20 & -- & -- & -- & counts only & 15.6 & 4.4 & 0 & 4.4 & 0 & 0.282 & 0 & 0.205 & 0.22 & 0.05 & 72 & 5.4 & 20 & 5.4 & 0 & entity bootstrap 95\% \\
+mscloud & iforest & none & main & periodic\_masked & 1 & 20 & -- & -- & -- & counts only & 15.6 & 0.4 & 0 & 0.4 & 2 & 0.0256 & 0 & 0.276 & 0.22 & 0.05 & 72 & 1 & 20 & 1 & 2 & entity bootstrap 95\% \\
+mscloud & iforest & none & main & recalibrate\_only & 4 & 20 & -- & -- & -- & counts only & 15.6 & 3 & 0 & 3 & 0 & 0.192 & 0 & 0.237 & 0.22 & 0.05 & 72 & 4 & 20 & 4 & 0 & entity bootstrap 95\% \\
+mscloud & iforest & none & main & shap\_drift & 0 & 20 & -- & -- & -- & counts only & 15.6 & 0 & 0 & 0 & 0 & 0 & 0 & 0.22 & 0.22 & 0.05 & 72 & 0 & 20 & 0 & 0 & entity bootstrap 95\% \\
+mscloud & iforest & none & nomask & adig & 0 & 20 & -- & -- & -- & counts only & 15.6 & 0 & 0 & 0 & 0 & 0 & 0 & 0.09 & 0.22 & 0.05 & 72 & 0 & 20 & 0 & 0 & entity bootstrap 95\% \\
+mscloud & iforest & none & q95 & adig & 0 & 20 & -- & -- & -- & counts only & 15.6 & 0 & 0 & 0 & 0.4 & 0 & 0 & 0.127 & 0.22 & 0.05 & 72 & 0 & 20 & 0 & 0.4 & entity bootstrap 95\% \\
+mscloud & iforest & none & q995 & adig & 0 & 20 & -- & -- & -- & counts only & 15.6 & 0 & 0 & 0 & 0 & 0 & 0 & 0.09 & 0.22 & 0.05 & 72 & 0 & 20 & 0 & 0 & entity bootstrap 95\% \\
+nab & conv\_ae & mixed & delay12 & adig & 0 & 13 & -- & -- & -- & counts only & 5.6 & 0 & 0 & 0.6 & 0 & 0 & 0 & 0.0345 & 0.125 & 0.05 & 72 & 0 & 6.4 & 0.6 & 0 & entity bootstrap 95\% \\
+nab & conv\_ae & mixed & delay3 & adig & 0 & 13 & -- & -- & -- & counts only & 5.6 & 0 & 0 & 0.6 & 0 & 0 & 0 & 0.069 & 0.125 & 0.05 & 72 & 0 & 6.4 & 0.6 & 0 & entity bootstrap 95\% \\
+nab & conv\_ae & mixed & main & adig & 0 & 13 & -- & -- & -- & counts only & 5.6 & 0 & 0 & 0.6 & 0 & 0 & 0 & 0.0345 & 0.125 & 0.05 & 72 & 0 & 6.4 & 0.6 & 0 & entity bootstrap 95\% \\
+nab & conv\_ae & mixed & main & adwin\_raw & 3.25 & 13 & -- & -- & -- & counts only & 5.6 & 1.2 & 0 & 1.2 & 0.6 & 0.214 & 0 & 0.161 & 0.125 & 0.05 & 72 & 1.2 & 6.4 & 1.2 & 1 & entity bootstrap 95\% \\
+nab & conv\_ae & mixed & main & every\_alarm & 8.85 & 13 & -- & -- & -- & counts only & 5.6 & 3.6 & 0 & 3.6 & 0.2 & 0.643 & 0 & 0.0714 & 0.125 & 0.05 & 72 & 3.8 & 6.4 & 3.8 & 0.2 & entity bootstrap 95\% \\
+nab & conv\_ae & mixed & main & k\_alarms & 2 & 13 & -- & -- & -- & counts only & 5.6 & 0.4 & 0 & 0.4 & 0.6 & 0.0714 & 0 & 0.25 & 0.125 & 0.05 & 72 & 0.4 & 6.4 & 0.4 & 1.2 & entity bootstrap 95\% \\
+nab & conv\_ae & mixed & main & k\_window\_page & 0 & 13 & -- & -- & -- & counts only & 5.6 & 0 & 0 & 4.8 & 0 & 0 & 0 & 0.125 & 0.125 & 0.05 & 72 & 0 & 6.4 & 4.8 & 0 & entity bootstrap 95\% \\
+nab & conv\_ae & mixed & main & kswin\_masked & 0.95 & 13 & -- & -- & -- & counts only & 5.6 & 0.6 & 0 & 0.6 & 1.2 & 0.107 & 0 & 0.289 & 0.125 & 0.05 & 72 & 0.6 & 6.4 & 0.6 & 1.8 & entity bootstrap 95\% \\
+nab & conv\_ae & mixed & main & kswin\_raw & 2 & 13 & -- & -- & -- & counts only & 5.6 & 0.4 & 0 & 0.4 & 1.2 & 0.0714 & 0 & 0.282 & 0.125 & 0.05 & 72 & 0.4 & 6.4 & 0.4 & 1.8 & entity bootstrap 95\% \\
+nab & conv\_ae & mixed & main & periodic & 5.65 & 13 & -- & -- & -- & counts only & 5.6 & 2 & 0 & 2 & 0.4 & 0.357 & 0 & 0.0417 & 0.125 & 0.05 & 72 & 2 & 6.4 & 2 & 0.4 & entity bootstrap 95\% \\
+nab & conv\_ae & mixed & main & periodic\_masked & 2 & 13 & -- & -- & -- & counts only & 5.6 & 0.6 & 0 & 0.6 & 1.6 & 0.107 & 0 & 0.0789 & 0.125 & 0.05 & 72 & 0.6 & 6.4 & 0.6 & 1.8 & entity bootstrap 95\% \\
+nab & conv\_ae & mixed & main & recalibrate\_only & 5.9 & 13 & -- & -- & -- & counts only & 5.6 & 2.2 & 0 & 2.2 & 0.4 & 0.393 & 0 & 0.0435 & 0.125 & 0.05 & 72 & 2.2 & 6.4 & 2.2 & 0.4 & entity bootstrap 95\% \\
+nab & conv\_ae & mixed & main & shap\_drift & 0 & 13 & -- & -- & -- & counts only & 5.6 & 0 & 0 & 0 & 0 & 0 & 0 & 0.125 & 0.125 & 0.05 & 72 & 0 & 6.4 & 0 & 0 & entity bootstrap 95\% \\
+nab & conv\_ae & mixed & nomask & adig & 1 & 13 & -- & -- & -- & counts only & 5.6 & 0.2 & 0 & 0.8 & 0.4 & 0.0357 & 0 & 0.0333 & 0.125 & 0.05 & 72 & 0.2 & 6.4 & 0.8 & 0.4 & entity bootstrap 95\% \\
+nab & conv\_ae & mixed & q95 & adig & 0 & 13 & -- & -- & -- & counts only & 5.6 & 0 & 0 & 0.6 & 1 & 0 & 0 & 0.143 & 0.125 & 0.05 & 72 & 0 & 6.4 & 0.6 & 1.2 & entity bootstrap 95\% \\
+nab & conv\_ae & mixed & q995 & adig & 0 & 13 & -- & -- & -- & counts only & 5.6 & 0 & 0.2 & 1 & 0 & 0 & 0.2 & 0.0741 & 0.125 & 0.05 & 72 & 0 & 6.4 & 1 & 0 & entity bootstrap 95\% \\
+nab & conv\_ae & none & delay12 & adig & 0 & 12 & -- & -- & -- & counts only & 9.4 & 0 & 0 & 1 & 0 & 0 & 0 & 0.0196 & 0.161 & 0.05 & 72 & 0 & 11.2 & 1 & 0 & entity bootstrap 95\% \\
+nab & conv\_ae & none & delay3 & adig & 0 & 12 & -- & -- & -- & counts only & 9.4 & 0 & 0 & 1 & 0 & 0 & 0 & 0.0196 & 0.161 & 0.05 & 72 & 0 & 11.2 & 1 & 0 & entity bootstrap 95\% \\
+nab & conv\_ae & none & main & adig & 0 & 12 & -- & -- & -- & counts only & 9.4 & 0 & 0 & 1 & 0 & 0 & 0 & 0.0196 & 0.161 & 0.05 & 72 & 0 & 11.2 & 1 & 0 & entity bootstrap 95\% \\
+nab & conv\_ae & none & main & adwin\_raw & 0 & 12 & -- & -- & -- & counts only & 9.4 & 0 & 0 & 0 & 0 & 0 & 0 & 0.213 & 0.161 & 0.05 & 72 & 0 & 11.2 & 0 & 1 & entity bootstrap 95\% \\
+nab & conv\_ae & none & main & every\_alarm & 5 & 12 & -- & -- & -- & counts only & 9.4 & 4 & 0 & 4 & 0.8 & 0.426 & 0 & 0.128 & 0.161 & 0.05 & 72 & 4.2 & 11.2 & 4.2 & 0.8 & entity bootstrap 95\% \\
+nab & conv\_ae & none & main & k\_alarms & 0 & 12 & -- & -- & -- & counts only & 9.4 & 0 & 0 & 0 & 0 & 0 & 0 & 0.161 & 0.161 & 0.05 & 72 & 0 & 11.2 & 0 & 0 & entity bootstrap 95\% \\
+nab & conv\_ae & none & main & k\_window\_page & 0 & 12 & -- & -- & -- & counts only & 9.4 & 0 & 0 & 7.6 & 0 & 0 & 0 & 0 & 0.161 & 0.05 & 72 & 0 & 11.2 & 7.6 & 0 & entity bootstrap 95\% \\
+nab & conv\_ae & none & main & kswin\_masked & 0 & 12 & -- & -- & -- & counts only & 9.4 & 0 & 0 & 0 & 0.2 & 0 & 0 & 0.367 & 0.161 & 0.05 & 72 & 0 & 11.2 & 0 & 0.8 & entity bootstrap 95\% \\
+nab & conv\_ae & none & main & kswin\_raw & 0 & 12 & -- & -- & -- & counts only & 9.4 & 0 & 0 & 0 & 0 & 0 & 0 & 0.377 & 0.161 & 0.05 & 72 & 0 & 11.2 & 0 & 1 & entity bootstrap 95\% \\
+nab & conv\_ae & none & main & periodic & 3 & 12 & -- & -- & -- & counts only & 9.4 & 2 & 0 & 2 & 1 & 0.213 & 0 & 0.1 & 0.161 & 0.05 & 72 & 2.2 & 11.2 & 2.2 & 1 & entity bootstrap 95\% \\
+nab & conv\_ae & none & main & periodic\_masked & 0.2 & 12 & -- & -- & -- & counts only & 9.4 & 0.2 & 0 & 0.2 & 2.8 & 0.0213 & 0 & 0.188 & 0.161 & 0.05 & 72 & 0.2 & 11.2 & 0.2 & 2.8 & entity bootstrap 95\% \\
+nab & conv\_ae & none & main & recalibrate\_only & 2 & 12 & -- & -- & -- & counts only & 9.4 & 1.8 & 0 & 1.8 & 1.2 & 0.191 & 0 & 0.0962 & 0.161 & 0.05 & 72 & 2 & 11.2 & 2 & 1.2 & entity bootstrap 95\% \\
+nab & conv\_ae & none & main & shap\_drift & 0 & 12 & -- & -- & -- & counts only & 9.4 & 0 & 0 & 0 & 0 & 0 & 0 & 0.161 & 0.161 & 0.05 & 72 & 0 & 11.2 & 0 & 0 & entity bootstrap 95\% \\
+nab & conv\_ae & none & nomask & adig & 0 & 12 & -- & -- & -- & counts only & 9.4 & 0 & 0 & 1 & 0 & 0 & 0 & 0.0196 & 0.161 & 0.05 & 72 & 0 & 11.2 & 1 & 0 & entity bootstrap 95\% \\
+nab & conv\_ae & none & q95 & adig & 0 & 12 & -- & -- & -- & counts only & 9.4 & 0 & 0 & 0.6 & 2.4 & 0 & 0 & 0.0308 & 0.161 & 0.05 & 72 & 0 & 11.2 & 0.6 & 2.4 & entity bootstrap 95\% \\
+nab & conv\_ae & none & q995 & adig & 0 & 12 & -- & -- & -- & counts only & 9.4 & 0 & 0 & 1 & 0 & 0 & 0 & 0.0196 & 0.161 & 0.05 & 72 & 0 & 11.2 & 1 & 0 & entity bootstrap 95\% \\
+nab & iforest & mixed & delay12 & adig & 0 & 11 & -- & -- & -- & counts only & 4.2 & 0 & 0.2 & 0.2 & 0 & 0 & 0.2 & 0.08 & 0.192 & 0.05 & 72 & 0 & 5.2 & 0.2 & 0 & entity bootstrap 95\% \\
+nab & iforest & mixed & delay3 & adig & 0.333 & 11 & -- & -- & -- & counts only & 4.2 & 0.2 & 0 & 0.2 & 0 & 0.0476 & 0 & 0.16 & 0.192 & 0.05 & 72 & 0.2 & 5.2 & 0.2 & 0 & entity bootstrap 95\% \\
+nab & iforest & mixed & main & adig & 1.33 & 11 & -- & -- & -- & counts only & 4.2 & 0.4 & 0.2 & 0.6 & 0 & 0.0952 & 0.2 & 0.087 & 0.192 & 0.05 & 72 & 0.4 & 5.2 & 0.6 & 0 & entity bootstrap 95\% \\
+nab & iforest & mixed & main & adwin\_raw & 2.5 & 11 & -- & -- & -- & counts only & 4.2 & 1 & 0 & 1 & 0.6 & 0.238 & 0 & 0.346 & 0.192 & 0.05 & 72 & 1 & 5.2 & 1 & 1 & entity bootstrap 95\% \\
+nab & iforest & mixed & main & every\_alarm & 7.87 & 11 & -- & -- & -- & counts only & 4.2 & 3 & 0 & 3 & 0.6 & 0.714 & 0 & 0 & 0.192 & 0.05 & 72 & 3.4 & 5.2 & 3.4 & 0.6 & entity bootstrap 95\% \\
+nab & iforest & mixed & main & k\_alarms & 0.5 & 11 & -- & -- & -- & counts only & 4.2 & 0.2 & 0 & 0.2 & 0.2 & 0.0476 & 0 & 0.154 & 0.192 & 0.05 & 72 & 0.2 & 5.2 & 0.2 & 0.2 & entity bootstrap 95\% \\
+nab & iforest & mixed & main & k\_window\_page & 0 & 11 & -- & -- & -- & counts only & 4.2 & 0 & 0 & 2.8 & 0 & 0 & 0 & 0.0833 & 0.192 & 0.05 & 72 & 0 & 5.2 & 2.8 & 0 & entity bootstrap 95\% \\
+nab & iforest & mixed & main & kswin\_masked & 1.67 & 11 & -- & -- & -- & counts only & 4.2 & 0.4 & 0 & 0.4 & 1 & 0.0952 & 0 & 0.29 & 0.192 & 0.05 & 72 & 0.6 & 5.2 & 0.6 & 1.6 & entity bootstrap 95\% \\
+nab & iforest & mixed & main & kswin\_raw & 1 & 11 & -- & -- & -- & counts only & 4.2 & 0.2 & 0 & 0.2 & 1 & 0.0476 & 0 & 0.312 & 0.192 & 0.05 & 72 & 0.6 & 5.2 & 0.6 & 1.8 & entity bootstrap 95\% \\
+nab & iforest & mixed & main & periodic & 5.83 & 11 & -- & -- & -- & counts only & 4.2 & 2 & 0 & 2 & 1.6 & 0.476 & 0 & 0.0909 & 0.192 & 0.05 & 72 & 2.4 & 5.2 & 2.4 & 1.6 & entity bootstrap 95\% \\
+nab & iforest & mixed & main & periodic\_masked & 3.17 & 11 & -- & -- & -- & counts only & 4.2 & 1.2 & 0 & 1.2 & 1.8 & 0.286 & 0 & 0.129 & 0.192 & 0.05 & 72 & 1.2 & 5.2 & 1.2 & 2.2 & entity bootstrap 95\% \\
+nab & iforest & mixed & main & recalibrate\_only & 6.33 & 11 & -- & -- & -- & counts only & 4.2 & 2.4 & 0 & 2.4 & 0.6 & 0.571 & 0 & 0.0667 & 0.192 & 0.05 & 72 & 2.8 & 5.2 & 2.8 & 0.6 & entity bootstrap 95\% \\
+nab & iforest & mixed & main & shap\_drift & 0 & 11 & -- & -- & -- & counts only & 4.2 & 0 & 0 & 0 & 0 & 0 & 0 & 0.192 & 0.192 & 0.05 & 72 & 0 & 5.2 & 0 & 0 & entity bootstrap 95\% \\
+nab & iforest & mixed & nomask & adig & 2 & 11 & -- & -- & -- & counts only & 4.2 & 0.8 & 0.2 & 1.2 & 0 & 0.19 & 0.2 & 0.1 & 0.192 & 0.05 & 72 & 0.8 & 5.2 & 1.2 & 0 & entity bootstrap 95\% \\
+nab & iforest & mixed & q95 & adig & 0 & 11 & -- & -- & -- & counts only & 4.2 & 0 & 0 & 0 & 1 & 0 & 0 & 0.235 & 0.192 & 0.05 & 72 & 0 & 5.2 & 0 & 1.6 & entity bootstrap 95\% \\
+nab & iforest & mixed & q995 & adig & 0 & 11 & -- & -- & -- & counts only & 4.2 & 0 & 0.2 & 0.2 & 0 & 0 & 0.2 & 0.08 & 0.192 & 0.05 & 72 & 0 & 5.2 & 0.2 & 0 & entity bootstrap 95\% \\
+nab & iforest & none & delay12 & adig & 0 & 14 & -- & -- & -- & counts only & 10 & 0 & 0 & 0.2 & 0 & 0 & 0 & 0 & 0.0741 & 0.05 & 72 & 0 & 10.8 & 0.2 & 0 & entity bootstrap 95\% \\
+nab & iforest & none & delay3 & adig & 0 & 14 & -- & -- & -- & counts only & 10 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0.0741 & 0.05 & 72 & 0 & 10.8 & 0 & 0 & entity bootstrap 95\% \\
+nab & iforest & none & main & adig & 0 & 14 & -- & -- & -- & counts only & 10 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0.0741 & 0.05 & 72 & 0 & 10.8 & 0 & 0 & entity bootstrap 95\% \\
+nab & iforest & none & main & adwin\_raw & 0 & 14 & -- & -- & -- & counts only & 10 & 0 & 0 & 0 & 0 & 0 & 0 & 0.155 & 0.0741 & 0.05 & 72 & 0 & 10.8 & 0 & 0.8 & entity bootstrap 95\% \\
+nab & iforest & none & main & every\_alarm & 5.33 & 14 & -- & -- & -- & counts only & 10 & 4.4 & 0 & 4.4 & 1.4 & 0.44 & 0 & 0 & 0.0741 & 0.05 & 72 & 4.4 & 10.8 & 4.4 & 1.4 & entity bootstrap 95\% \\
+nab & iforest & none & main & k\_alarms & 1 & 14 & -- & -- & -- & counts only & 10 & 1 & 0 & 1 & 0 & 0.1 & 0 & 0.122 & 0.0741 & 0.05 & 72 & 1 & 10.8 & 1 & 0 & entity bootstrap 95\% \\
+nab & iforest & none & main & k\_window\_page & 0 & 14 & -- & -- & -- & counts only & 10 & 0 & 0 & 5.6 & 0 & 0 & 0 & 0 & 0.0741 & 0.05 & 72 & 0 & 10.8 & 5.6 & 0 & entity bootstrap 95\% \\
+nab & iforest & none & main & kswin\_masked & 0 & 14 & -- & -- & -- & counts only & 10 & 0 & 0 & 0 & 0.4 & 0 & 0 & 0.232 & 0.0741 & 0.05 & 72 & 0 & 10.8 & 0 & 0.4 & entity bootstrap 95\% \\
+nab & iforest & none & main & kswin\_raw & 0 & 14 & -- & -- & -- & counts only & 10 & 0 & 0 & 0 & 0 & 0 & 0 & 0.281 & 0.0741 & 0.05 & 72 & 0 & 10.8 & 0 & 0.6 & entity bootstrap 95\% \\
+nab & iforest & none & main & periodic & 2.4 & 14 & -- & -- & -- & counts only & 10 & 1.6 & 0 & 1.6 & 3.4 & 0.16 & 0 & 0 & 0.0741 & 0.05 & 72 & 1.6 & 10.8 & 1.6 & 3.4 & entity bootstrap 95\% \\
+nab & iforest & none & main & periodic\_masked & 0.2 & 14 & -- & -- & -- & counts only & 10 & 0.2 & 0 & 0.2 & 3.6 & 0.02 & 0 & 0.122 & 0.0741 & 0.05 & 72 & 0.2 & 10.8 & 0.2 & 4.2 & entity bootstrap 95\% \\
+nab & iforest & none & main & recalibrate\_only & 2 & 14 & -- & -- & -- & counts only & 10 & 1.2 & 0 & 1.2 & 3.2 & 0.12 & 0 & 0 & 0.0741 & 0.05 & 72 & 1.2 & 10.8 & 1.2 & 3.2 & entity bootstrap 95\% \\
+nab & iforest & none & main & shap\_drift & 0 & 14 & -- & -- & -- & counts only & 10 & 0 & 0 & 0 & 0 & 0 & 0 & 0.0741 & 0.0741 & 0.05 & 72 & 0 & 10.8 & 0 & 0 & entity bootstrap 95\% \\
+nab & iforest & none & nomask & adig & 0 & 14 & -- & -- & -- & counts only & 10 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0.0741 & 0.05 & 72 & 0 & 10.8 & 0 & 0 & entity bootstrap 95\% \\
+nab & iforest & none & q95 & adig & 0 & 14 & -- & -- & -- & counts only & 10 & 0 & 0 & 0 & 4.2 & 0 & 0 & 0 & 0.0741 & 0.05 & 72 & 0 & 10.8 & 0 & 4.2 & entity bootstrap 95\% \\
+nab & iforest & none & q995 & adig & 0 & 14 & -- & -- & -- & counts only & 10 & 0 & 0 & 0.2 & 0 & 0 & 0 & 0 & 0.0741 & 0.05 & 72 & 0 & 10.8 & 0.2 & 0 & entity bootstrap 95\% \\
+\bottomrule
+\end{tabular}
+\end{table}

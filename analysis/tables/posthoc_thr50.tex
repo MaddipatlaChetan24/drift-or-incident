@@ -1,0 +1,29 @@
+\begin{table}[!ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{POST HOC, EXPLORATORY (internal review M4, decided after the grid-v1 results were seen): gate threshold 0.5 against the reference variant, drift mixed. Intervals: 95\% entity bootstrap where shown; none for IBM Console (one bootstrap unit) or where undefined. Full table and definitions: analysis/tables/posthoc\_thr50.csv.}
+\label{tab:posthoc_thr50}
+\begin{tabular}{llllllllll}
+\hline
+Study & Dataset & Detector & Method & Variant & Refits/trace & Fresh absorbed / caught (suppr.) & False pages/day after change & Paged share after change & Delta paged share vs ref. \\
+\hline
+thr50 & exathlon & conv\_ae & adig & thr50 & 0.3 & 0.0 / 5.4 (0.6) & 10.63 & 0.53 & -0.04 [-0.11, 0.03] \\
+ &  & conv\_ae & adig & main & 0.1 & 0.0 / 5.4 (0.4) & 10.64 & 0.57 & -- \\
+ &  & iforest & adig & thr50 & 0.5 & 0.0 / 9.0 (1.8) & 21.86 & 0.54 & -0.05 [-0.10, -0.01] \\
+ &  & iforest & adig & main & 0.3 & 0.0 / 9.0 (1.4) & 21.87 & 0.59 & -- \\
+ & ibmconsole & conv\_ae & adig & thr50 & 4.5 & 0.4 / 3.4 (0.2) & 0.25 & 0.30 & -0.11 \\
+ &  & conv\_ae & adig & main & 1.2 & 0.4 / 3.4 (0.0) & 0.27 & 0.40 & -- \\
+ &  & iforest & adig & thr50 & 2.7 & 1.6 / 9.6 (0.6) & 0.55 & 0.27 & -0.02 \\
+ &  & iforest & adig & main & 1.5 & 2.0 / 9.6 (0.6) & 0.49 & 0.29 & -- \\
+thr50\_nomask & exathlon & conv\_ae & adig & thr50-nomask & 0.3 & 0.0 / 5.4 (0.2) & 11.42 & 0.51 & -0.02 [-0.07, 0.02] \\
+ &  & conv\_ae & adig & thr50 & 0.3 & 0.0 / 5.4 (0.6) & 10.63 & 0.53 & -- \\
+ &  & iforest & adig & thr50-nomask & 0.6 & 0.0 / 9.0 (1.8) & 20.29 & 0.52 & -0.02 [-0.07, 0.01] \\
+ &  & iforest & adig & thr50 & 0.5 & 0.0 / 9.0 (1.8) & 21.86 & 0.54 & -- \\
+ & ibmconsole & conv\_ae & adig & thr50-nomask & 5.7 & 0.4 / 3.4 (0.2) & 0.30 & 0.24 & -0.05 \\
+ &  & conv\_ae & adig & thr50 & 4.5 & 0.4 / 3.4 (0.2) & 0.25 & 0.30 & -- \\
+ &  & iforest & adig & thr50-nomask & 2.4 & 2.4 / 9.6 (0.2) & 0.47 & 0.23 & -0.04 \\
+ &  & iforest & adig & thr50 & 2.7 & 1.6 / 9.6 (0.6) & 0.55 & 0.27 & -- \\
+\hline
+\end{tabular}
+\end{table}

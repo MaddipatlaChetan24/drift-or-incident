@@ -1,0 +1,37 @@
+\begin{table}[!ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{M7: KSWIN flag missing, by truth class, lead datasets. Intervals: 95\% entity bootstrap where shown; none for IBM Console (one bootstrap unit) or where undefined. Full table and definitions: analysis/tables/kswin\_missing.csv.}
+\label{tab:kswin_missing}
+\begin{tabular}{llllllll}
+\hline
+Dataset & Detector & Drift & Variant & Method & Missing (drift) & Missing (incident) & Episodes drift / incident \\
+\hline
+exathlon & conv\_ae & mixed & frozen & adig & 0.54 & 0.70 & 65 / 37 \\
+ &  & mixed & frozen-noalign & adig & 0.54 & 0.70 & 65 / 37 \\
+ &  & mixed & frozen-noalign & rawsig & 0.60 & 0.81 & 65 / 37 \\
+ &  & none & frozen & adig & -- & 0.75 & 0 / 61 \\
+ &  & none & frozen-noalign & adig & -- & 0.75 & 0 / 61 \\
+ &  & none & frozen-noalign & rawsig & -- & 0.77 & 0 / 61 \\
+ & iforest & mixed & frozen & adig & 0.59 & 0.69 & 106 / 52 \\
+ &  & mixed & frozen-noalign & adig & 0.59 & 0.69 & 106 / 52 \\
+ &  & mixed & frozen-noalign & rawsig & 0.69 & 0.79 & 106 / 52 \\
+ &  & none & frozen & adig & -- & 0.57 & 0 / 69 \\
+ &  & none & frozen-noalign & adig & -- & 0.57 & 0 / 69 \\
+ &  & none & frozen-noalign & rawsig & -- & 0.62 & 0 / 69 \\
+ibmconsole & conv\_ae & mixed & frozen & adig & 0.82 & 0.74 & 98 / 38 \\
+ &  & mixed & frozen-noalign & adig & 0.82 & 0.74 & 98 / 38 \\
+ &  & mixed & frozen-noalign & rawsig & 0.72 & 0.92 & 98 / 38 \\
+ &  & none & frozen & adig & -- & 0.76 & 0 / 41 \\
+ &  & none & frozen-noalign & adig & -- & 0.76 & 0 / 41 \\
+ &  & none & frozen-noalign & rawsig & -- & 0.80 & 0 / 41 \\
+ & iforest & mixed & frozen & adig & 0.63 & 0.73 & 179 / 82 \\
+ &  & mixed & frozen-noalign & adig & 0.63 & 0.73 & 179 / 82 \\
+ &  & mixed & frozen-noalign & rawsig & 0.79 & 0.78 & 179 / 82 \\
+ &  & none & frozen & adig & -- & 0.67 & 0 / 73 \\
+ &  & none & frozen-noalign & adig & -- & 0.67 & 0 / 73 \\
+ &  & none & frozen-noalign & rawsig & -- & 0.77 & 0 / 73 \\
+\hline
+\end{tabular}
+\end{table}

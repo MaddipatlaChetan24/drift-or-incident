@@ -1,0 +1,194 @@
+\begin{table}
+\caption{Ablation and sensitivity studies minus their reference variant, paired over entities. Threshold studies are sensitivity only; the main threshold quantile stays 0.99 (C10). The gate pool is judged per run, so per entity x seed: units whose pool had < 5 examples of a class (C8) are left out of every AUC and reported as counts (report = counts only). An entity can be scored in some seeds and counts-only in others: n_entities = entities scored in >= 1 seed; *_entity_seeds count entity x seed units; counts_only_all_seeds_entities = entities never scored. No interval where a dataset is one bootstrap unit (IBM: platform-wide incident labels, configs/datasets.yaml bootstrap_unit: dataset); point estimates and counts only.}
+\label{tab:ablations}
+\begin{tabular}{lllllllllrrrrrrrrrrrrl}
+\toprule
+study & kind & dataset & detector & drift & method & variant & reference & status & false\_pages\_per\_day\_change\_diff & false\_pages\_per\_day\_change\_diff\_lo & false\_pages\_per\_day\_change\_diff\_hi & paged\_normal\_share\_change\_diff & paged\_normal\_share\_change\_diff\_lo & paged\_normal\_share\_change\_diff\_hi & event\_f1\_page\_diff & event\_f1\_page\_diff\_lo & event\_f1\_page\_diff\_hi & auc\_diff & auc\_diff\_lo & auc\_diff\_hi & interval \\
+\midrule
+ablation\_mask & ablation & exathlon & conv\_ae & mixed & adig & nomask & main & scored & -0.594 & -2.98 & 1.17 & -0.0314 & -0.0787 & -0.000908 & 0.00112 & -0.0166 & 0.0234 & 0.0794 & -0.0444 & 0.177 & entity bootstrap 95\% \\
+ablation\_mask & ablation & exathlon & conv\_ae & none & adig & nomask & main & scored & -- & -- & -- & -- & -- & -- & 0 & 0 & 0 & -- & -- & -- & entity bootstrap 95\% \\
+ablation\_mask & ablation & exathlon & iforest & mixed & adig & nomask & main & scored & -1.36 & -4.11 & 0 & -0.00454 & -0.0207 & 0.00718 & 0.00382 & 0.0012 & 0.00667 & -0.0394 & -0.0519 & 0.0344 & entity bootstrap 95\% \\
+ablation\_mask & ablation & exathlon & iforest & none & adig & nomask & main & scored & -- & -- & -- & -- & -- & -- & 0 & 0 & 0 & -- & -- & -- & entity bootstrap 95\% \\
+ablation\_mask & ablation & ibmconsole & conv\_ae & mixed & adig & nomask & main & scored & 0.0199 & -- & -- & -0.0474 & -- & -- & -0.00826 & -- & -- & 0.0297 & -- & -- & none: one bootstrap unit \\
+ablation\_mask & ablation & ibmconsole & conv\_ae & none & adig & nomask & main & scored & -- & -- & -- & -- & -- & -- & 0 & -- & -- & -- & -- & -- & none: one bootstrap unit \\
+ablation\_mask & ablation & ibmconsole & iforest & mixed & adig & nomask & main & scored & -0.00759 & -- & -- & -0.0419 & -- & -- & -0.0426 & -- & -- & 0.0496 & -- & -- & none: one bootstrap unit \\
+ablation\_mask & ablation & ibmconsole & iforest & none & adig & nomask & main & scored & -- & -- & -- & -- & -- & -- & 0 & -- & -- & -- & -- & -- & none: one bootstrap unit \\
+ablation\_mask & ablation & mscloud & conv\_ae & mixed & adig & nomask & main & scored & -0.00301 & -0.0483 & 0 & -0.0051 & -0.0155 & 0 & -0.012 & -0.03 & 0.0011 & 0 & -- & -- & entity bootstrap 95\% \\
+ablation\_mask & ablation & mscloud & conv\_ae & none & adig & nomask & main & scored & -- & -- & -- & -- & -- & -- & 0 & 0 & 0 & -- & -- & -- & entity bootstrap 95\% \\
+ablation\_mask & ablation & mscloud & iforest & mixed & adig & nomask & main & scored & 0.00877 & -0.18 & 0.288 & -0.0333 & -0.0786 & 0.00529 & 0.0128 & -0.0146 & 0.0404 & -0.141 & -0.688 & 0.237 & entity bootstrap 95\% \\
+ablation\_mask & ablation & mscloud & iforest & none & adig & nomask & main & scored & -- & -- & -- & -- & -- & -- & 0 & 0 & 0 & -- & -- & -- & entity bootstrap 95\% \\
+ablation\_mask & ablation & nab & conv\_ae & mixed & adig & nomask & main & scored & 0.02 & 0 & 0.0555 & 0.00988 & 0 & 0.0224 & -0.0108 & -0.0226 & 0 & -0.102 & -- & -- & entity bootstrap 95\% \\
+ablation\_mask & ablation & nab & conv\_ae & none & adig & nomask & main & scored & -- & -- & -- & -- & -- & -- & 0 & 0 & 0 & -- & -- & -- & entity bootstrap 95\% \\
+ablation\_mask & ablation & nab & iforest & mixed & adig & nomask & main & scored & -0.00627 & -0.0173 & 0 & -0.000966 & -0.00186 & -0.000162 & 0.00646 & -0.00248 & 0.0381 & 0.00861 & -- & -- & entity bootstrap 95\% \\
+ablation\_mask & ablation & nab & iforest & none & adig & nomask & main & scored & -- & -- & -- & -- & -- & -- & 0 & 0 & 0 & -- & -- & -- & entity bootstrap 95\% \\
+drop\_spread & ablation & exathlon & conv\_ae & mixed & adig & frozen-nospread & frozen & scored & 0 & 0 & 0 & -0.00068 & -0.0795 & 0.0765 & 0.00247 & -0.0502 & 0.0525 & -0.0849 & -0.59 & 0.278 & entity bootstrap 95\% \\
+drop\_spread & ablation & exathlon & conv\_ae & none & adig & frozen-nospread & frozen & scored & -- & -- & -- & -- & -- & -- & 0 & 0 & 0 & -- & -- & -- & entity bootstrap 95\% \\
+drop\_spread & ablation & exathlon & iforest & mixed & adig & frozen-nospread & frozen & scored & -0.582 & -2.32 & 0.576 & -0.186 & -0.286 & -0.0777 & -0.0945 & -0.236 & -0.0293 & 0.0688 & -0.00794 & 0.264 & entity bootstrap 95\% \\
+drop\_spread & ablation & exathlon & iforest & none & adig & frozen-nospread & frozen & scored & -- & -- & -- & -- & -- & -- & 0 & 0 & 0 & -- & -- & -- & entity bootstrap 95\% \\
+drop\_spread & ablation & ibmconsole & conv\_ae & mixed & adig & frozen-nospread & frozen & scored & -0.00402 & -- & -- & -0.0226 & -- & -- & -0.00908 & -- & -- & -0.0122 & -- & -- & none: one bootstrap unit \\
+drop\_spread & ablation & ibmconsole & conv\_ae & none & adig & frozen-nospread & frozen & scored & -- & -- & -- & -- & -- & -- & 0 & -- & -- & -- & -- & -- & none: one bootstrap unit \\
+drop\_spread & ablation & ibmconsole & iforest & mixed & adig & frozen-nospread & frozen & scored & -0.0123 & -- & -- & -0.0055 & -- & -- & -0.0134 & -- & -- & -0.00593 & -- & -- & none: one bootstrap unit \\
+drop\_spread & ablation & ibmconsole & iforest & none & adig & frozen-nospread & frozen & scored & -- & -- & -- & -- & -- & -- & 0 & -- & -- & -- & -- & -- & none: one bootstrap unit \\
+drop\_spread & ablation & mscloud & conv\_ae & mixed & adig & frozen-nospread & frozen & scored & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & entity bootstrap 95\% \\
+drop\_spread & ablation & mscloud & conv\_ae & none & adig & frozen-nospread & frozen & scored & -- & -- & -- & -- & -- & -- & 0 & 0 & 0 & -- & -- & -- & entity bootstrap 95\% \\
+drop\_spread & ablation & mscloud & iforest & mixed & adig & frozen-nospread & frozen & scored & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & entity bootstrap 95\% \\
+drop\_spread & ablation & mscloud & iforest & none & adig & frozen-nospread & frozen & scored & -- & -- & -- & -- & -- & -- & 0 & 0 & 0 & -- & -- & -- & entity bootstrap 95\% \\
+drop\_spread & ablation & nab & conv\_ae & mixed & adig & frozen-nospread & frozen & scored & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & -- & -- & entity bootstrap 95\% \\
+drop\_spread & ablation & nab & conv\_ae & none & adig & frozen-nospread & frozen & scored & -- & -- & -- & -- & -- & -- & 0 & 0 & 0 & -- & -- & -- & entity bootstrap 95\% \\
+drop\_spread & ablation & nab & iforest & mixed & adig & frozen-nospread & frozen & scored & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & -- & -- & entity bootstrap 95\% \\
+drop\_spread & ablation & nab & iforest & none & adig & frozen-nospread & frozen & scored & -- & -- & -- & -- & -- & -- & 0 & 0 & 0 & -- & -- & -- & entity bootstrap 95\% \\
+drop\_coherence & ablation & exathlon & conv\_ae & mixed & adig & frozen-nocoherence & frozen & scored & 0 & 0 & 0 & -0.0351 & -0.154 & 0.0927 & -0.0173 & -0.109 & 0.059 & -0.0738 & -0.451 & 0.589 & entity bootstrap 95\% \\
+drop\_coherence & ablation & exathlon & conv\_ae & none & adig & frozen-nocoherence & frozen & scored & -- & -- & -- & -- & -- & -- & 0 & 0 & 0 & -- & -- & -- & entity bootstrap 95\% \\
+drop\_coherence & ablation & exathlon & iforest & mixed & adig & frozen-nocoherence & frozen & scored & 0.397 & 0 & 0.981 & 0.0697 & 0.0135 & 0.128 & 0.0449 & 0.0135 & 0.0898 & 0.0166 & -0.212 & 0.333 & entity bootstrap 95\% \\
+drop\_coherence & ablation & exathlon & iforest & none & adig & frozen-nocoherence & frozen & scored & -- & -- & -- & -- & -- & -- & 0 & 0 & 0 & -- & -- & -- & entity bootstrap 95\% \\
+drop\_coherence & ablation & ibmconsole & conv\_ae & mixed & adig & frozen-nocoherence & frozen & scored & -0.00486 & -- & -- & -0.000678 & -- & -- & 0.00756 & -- & -- & 0.0448 & -- & -- & none: one bootstrap unit \\
+drop\_coherence & ablation & ibmconsole & conv\_ae & none & adig & frozen-nocoherence & frozen & scored & -- & -- & -- & -- & -- & -- & 0 & -- & -- & -- & -- & -- & none: one bootstrap unit \\
+drop\_coherence & ablation & ibmconsole & iforest & mixed & adig & frozen-nocoherence & frozen & scored & 0.101 & -- & -- & 0.0475 & -- & -- & 0.0165 & -- & -- & 0.0315 & -- & -- & none: one bootstrap unit \\
+drop\_coherence & ablation & ibmconsole & iforest & none & adig & frozen-nocoherence & frozen & scored & -- & -- & -- & -- & -- & -- & 0 & -- & -- & -- & -- & -- & none: one bootstrap unit \\
+drop\_coherence & ablation & mscloud & conv\_ae & mixed & adig & frozen-nocoherence & frozen & scored & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & entity bootstrap 95\% \\
+drop\_coherence & ablation & mscloud & conv\_ae & none & adig & frozen-nocoherence & frozen & scored & -- & -- & -- & -- & -- & -- & 0 & 0 & 0 & -- & -- & -- & entity bootstrap 95\% \\
+drop\_coherence & ablation & mscloud & iforest & mixed & adig & frozen-nocoherence & frozen & scored & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & entity bootstrap 95\% \\
+drop\_coherence & ablation & mscloud & iforest & none & adig & frozen-nocoherence & frozen & scored & -- & -- & -- & -- & -- & -- & 0 & 0 & 0 & -- & -- & -- & entity bootstrap 95\% \\
+drop\_coherence & ablation & nab & conv\_ae & mixed & adig & frozen-nocoherence & frozen & scored & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & -- & -- & entity bootstrap 95\% \\
+drop\_coherence & ablation & nab & conv\_ae & none & adig & frozen-nocoherence & frozen & scored & -- & -- & -- & -- & -- & -- & 0 & 0 & 0 & -- & -- & -- & entity bootstrap 95\% \\
+drop\_coherence & ablation & nab & iforest & mixed & adig & frozen-nocoherence & frozen & scored & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & -- & -- & entity bootstrap 95\% \\
+drop\_coherence & ablation & nab & iforest & none & adig & frozen-nocoherence & frozen & scored & -- & -- & -- & -- & -- & -- & 0 & 0 & 0 & -- & -- & -- & entity bootstrap 95\% \\
+drop\_persistence & ablation & exathlon & conv\_ae & mixed & adig & frozen-nopersistence & frozen & scored & -0.198 & -0.598 & 0 & 0.0757 & 0.0189 & 0.133 & 0.0438 & 0.0104 & 0.0905 & 0.0278 & -0.435 & 0.4 & entity bootstrap 95\% \\
+drop\_persistence & ablation & exathlon & conv\_ae & none & adig & frozen-nopersistence & frozen & scored & -- & -- & -- & -- & -- & -- & 0 & 0 & 0 & -- & -- & -- & entity bootstrap 95\% \\
+drop\_persistence & ablation & exathlon & iforest & mixed & adig & frozen-nopersistence & frozen & scored & 0.788 & 0.198 & 1.38 & -0.0774 & -0.167 & 0.000271 & -0.0538 & -0.137 & -0.0111 & -0.0752 & -0.244 & 0.0882 & entity bootstrap 95\% \\
+drop\_persistence & ablation & exathlon & iforest & none & adig & frozen-nopersistence & frozen & scored & -- & -- & -- & -- & -- & -- & 0 & 0 & 0 & -- & -- & -- & entity bootstrap 95\% \\
+drop\_persistence & ablation & ibmconsole & conv\_ae & mixed & adig & frozen-nopersistence & frozen & scored & -0.00415 & -- & -- & 0.0125 & -- & -- & 0.0162 & -- & -- & -0.081 & -- & -- & none: one bootstrap unit \\
+drop\_persistence & ablation & ibmconsole & conv\_ae & none & adig & frozen-nopersistence & frozen & scored & -- & -- & -- & -- & -- & -- & 0 & -- & -- & -- & -- & -- & none: one bootstrap unit \\
+drop\_persistence & ablation & ibmconsole & iforest & mixed & adig & frozen-nopersistence & frozen & scored & -0.00845 & -- & -- & -0.00558 & -- & -- & -0.0104 & -- & -- & 0.00246 & -- & -- & none: one bootstrap unit \\
+drop\_persistence & ablation & ibmconsole & iforest & none & adig & frozen-nopersistence & frozen & scored & -- & -- & -- & -- & -- & -- & 0 & -- & -- & -- & -- & -- & none: one bootstrap unit \\
+drop\_persistence & ablation & mscloud & conv\_ae & mixed & adig & frozen-nopersistence & frozen & scored & 0.0235 & 0.00342 & 0.292 & 0.00163 & 0.000273 & 0.00374 & -0.00291 & -0.019 & 0.0132 & -- & -- & -- & entity bootstrap 95\% \\
+drop\_persistence & ablation & mscloud & conv\_ae & none & adig & frozen-nopersistence & frozen & scored & -- & -- & -- & -- & -- & -- & 0 & 0 & 0 & -- & -- & -- & entity bootstrap 95\% \\
+drop\_persistence & ablation & mscloud & iforest & mixed & adig & frozen-nopersistence & frozen & scored & 0.0293 & 0.0053 & 0.262 & 0.019 & 0.00506 & 0.0414 & -0.00713 & -0.0178 & 0.00946 & -- & -- & -- & entity bootstrap 95\% \\
+drop\_persistence & ablation & mscloud & iforest & none & adig & frozen-nopersistence & frozen & scored & -- & -- & -- & -- & -- & -- & 0 & 0 & 0 & -- & -- & -- & entity bootstrap 95\% \\
+drop\_persistence & ablation & nab & conv\_ae & mixed & adig & frozen-nopersistence & frozen & scored & 0.00307 & 0 & 0.0146 & 0.011 & 0.000642 & 0.0263 & -0.00186 & -0.00533 & 0 & -- & -- & -- & entity bootstrap 95\% \\
+drop\_persistence & ablation & nab & conv\_ae & none & adig & frozen-nopersistence & frozen & scored & -- & -- & -- & -- & -- & -- & 0 & 0 & 0 & -- & -- & -- & entity bootstrap 95\% \\
+drop\_persistence & ablation & nab & iforest & mixed & adig & frozen-nopersistence & frozen & scored & 0.0155 & 0.00126 & 0.0495 & 0.00342 & 0.000497 & 0.00743 & -0.0124 & -0.0395 & -0.000229 & -- & -- & -- & entity bootstrap 95\% \\
+drop\_persistence & ablation & nab & iforest & none & adig & frozen-nopersistence & frozen & scored & -- & -- & -- & -- & -- & -- & 0 & 0 & 0 & -- & -- & -- & entity bootstrap 95\% \\
+drop\_kswin & ablation & exathlon & conv\_ae & mixed & adig & frozen-nokswin & frozen & scored & 0.396 & 0 & 1.18 & 0.0319 & 0 & 0.075 & 0.0118 & -0.00255 & 0.0419 & -0.16 & -0.319 & -0.0833 & entity bootstrap 95\% \\
+drop\_kswin & ablation & exathlon & conv\_ae & none & adig & frozen-nokswin & frozen & scored & -- & -- & -- & -- & -- & -- & 0 & 0 & 0 & -- & -- & -- & entity bootstrap 95\% \\
+drop\_kswin & ablation & exathlon & iforest & mixed & adig & frozen-nokswin & frozen & scored & 0.197 & -0.414 & 0.799 & 0.0931 & 0.0225 & 0.179 & 0.0643 & 0.0149 & 0.139 & 0.207 & -0.104 & 0.567 & entity bootstrap 95\% \\
+drop\_kswin & ablation & exathlon & iforest & none & adig & frozen-nokswin & frozen & scored & -- & -- & -- & -- & -- & -- & 0 & 0 & 0 & -- & -- & -- & entity bootstrap 95\% \\
+drop\_kswin & ablation & ibmconsole & conv\_ae & mixed & adig & frozen-nokswin & frozen & scored & -0.00409 & -- & -- & -0.0231 & -- & -- & -0.00906 & -- & -- & 0 & -- & -- & none: one bootstrap unit \\
+drop\_kswin & ablation & ibmconsole & conv\_ae & none & adig & frozen-nokswin & frozen & scored & -- & -- & -- & -- & -- & -- & 0 & -- & -- & -- & -- & -- & none: one bootstrap unit \\
+drop\_kswin & ablation & ibmconsole & iforest & mixed & adig & frozen-nokswin & frozen & scored & 0.00363 & -- & -- & 0.0233 & -- & -- & 0.00414 & -- & -- & -0.0539 & -- & -- & none: one bootstrap unit \\
+drop\_kswin & ablation & ibmconsole & iforest & none & adig & frozen-nokswin & frozen & scored & -- & -- & -- & -- & -- & -- & 0 & -- & -- & -- & -- & -- & none: one bootstrap unit \\
+drop\_kswin & ablation & mscloud & conv\_ae & mixed & adig & frozen-nokswin & frozen & scored & 0.0235 & 0.00342 & 0.292 & 0.00163 & 0.000273 & 0.00374 & -0.00291 & -0.019 & 0.0132 & -- & -- & -- & entity bootstrap 95\% \\
+drop\_kswin & ablation & mscloud & conv\_ae & none & adig & frozen-nokswin & frozen & scored & -- & -- & -- & -- & -- & -- & 0 & 0 & 0 & -- & -- & -- & entity bootstrap 95\% \\
+drop\_kswin & ablation & mscloud & iforest & mixed & adig & frozen-nokswin & frozen & scored & 0.0293 & 0.0053 & 0.262 & 0.019 & 0.00506 & 0.0414 & -0.00713 & -0.0178 & 0.00946 & -- & -- & -- & entity bootstrap 95\% \\
+drop\_kswin & ablation & mscloud & iforest & none & adig & frozen-nokswin & frozen & scored & -- & -- & -- & -- & -- & -- & 0 & 0 & 0 & -- & -- & -- & entity bootstrap 95\% \\
+drop\_kswin & ablation & nab & conv\_ae & mixed & adig & frozen-nokswin & frozen & scored & 0.00307 & 0 & 0.0146 & 0.011 & 0.000642 & 0.0263 & -0.00186 & -0.00533 & 0 & -- & -- & -- & entity bootstrap 95\% \\
+drop\_kswin & ablation & nab & conv\_ae & none & adig & frozen-nokswin & frozen & scored & -- & -- & -- & -- & -- & -- & 0 & 0 & 0 & -- & -- & -- & entity bootstrap 95\% \\
+drop\_kswin & ablation & nab & iforest & mixed & adig & frozen-nokswin & frozen & scored & 0.0155 & 0.00126 & 0.0495 & 0.00342 & 0.000497 & 0.00743 & -0.0124 & -0.0395 & -0.000229 & -- & -- & -- & entity bootstrap 95\% \\
+drop\_kswin & ablation & nab & iforest & none & adig & frozen-nokswin & frozen & scored & -- & -- & -- & -- & -- & -- & 0 & 0 & 0 & -- & -- & -- & entity bootstrap 95\% \\
+sens\_q95 & sensitivity & exathlon & conv\_ae & mixed & no\_retrain & q95 & main & scored & -0.00393 & -1.4 & 1.35 & 0.0141 & 0.00438 & 0.0286 & 0.0223 & -0.0418 & 0.0633 & -- & -- & -- & entity bootstrap 95\% \\
+sens\_q95 & sensitivity & exathlon & conv\_ae & none & no\_retrain & q95 & main & scored & -- & -- & -- & -- & -- & -- & 0.0175 & -0.0336 & 0.0791 & -- & -- & -- & entity bootstrap 95\% \\
+sens\_q95 & sensitivity & exathlon & iforest & mixed & no\_retrain & q95 & main & scored & -1.73 & -5.04 & 1.21 & 0.03 & 0.011 & 0.0529 & -0.00599 & -0.0411 & 0.0313 & -- & -- & -- & entity bootstrap 95\% \\
+sens\_q95 & sensitivity & exathlon & iforest & none & no\_retrain & q95 & main & scored & -- & -- & -- & -- & -- & -- & -0.0714 & -0.1 & -0.0144 & -- & -- & -- & entity bootstrap 95\% \\
+sens\_q95 & sensitivity & ibmconsole & conv\_ae & mixed & no\_retrain & q95 & main & scored & 0.222 & -- & -- & 0.229 & -- & -- & -0.00068 & -- & -- & -- & -- & -- & none: one bootstrap unit \\
+sens\_q95 & sensitivity & ibmconsole & conv\_ae & none & no\_retrain & q95 & main & scored & -- & -- & -- & -- & -- & -- & -0.0186 & -- & -- & -- & -- & -- & none: one bootstrap unit \\
+sens\_q95 & sensitivity & ibmconsole & iforest & mixed & no\_retrain & q95 & main & scored & 0.0367 & -- & -- & 0.23 & -- & -- & 0.0604 & -- & -- & -- & -- & -- & none: one bootstrap unit \\
+sens\_q95 & sensitivity & ibmconsole & iforest & none & no\_retrain & q95 & main & scored & -- & -- & -- & -- & -- & -- & 0.0301 & -- & -- & -- & -- & -- & none: one bootstrap unit \\
+sens\_q95 & sensitivity & mscloud & conv\_ae & mixed & no\_retrain & q95 & main & scored & 0.159 & 0.0344 & 1.48 & 0.077 & 0.0459 & 0.107 & -0.088 & -0.124 & -0.0139 & -- & -- & -- & entity bootstrap 95\% \\
+sens\_q95 & sensitivity & mscloud & conv\_ae & none & no\_retrain & q95 & main & scored & -- & -- & -- & -- & -- & -- & -0.157 & -0.24 & -0.0461 & -- & -- & -- & entity bootstrap 95\% \\
+sens\_q95 & sensitivity & mscloud & iforest & mixed & no\_retrain & q95 & main & scored & 0.0798 & -0.0144 & 0.999 & 0.0744 & 0.04 & 0.11 & -0.00398 & -0.0959 & 0.0966 & -- & -- & -- & entity bootstrap 95\% \\
+sens\_q95 & sensitivity & mscloud & iforest & none & no\_retrain & q95 & main & scored & -- & -- & -- & -- & -- & -- & -0.0943 & -0.146 & -0.0472 & -- & -- & -- & entity bootstrap 95\% \\
+sens\_q95 & sensitivity & nab & conv\_ae & mixed & no\_retrain & q95 & main & scored & 0.0502 & 0.0125 & 0.17 & 0.0945 & 0.0116 & 0.197 & -0.0114 & -0.0359 & 0.0193 & -- & -- & -- & entity bootstrap 95\% \\
+sens\_q95 & sensitivity & nab & conv\_ae & none & no\_retrain & q95 & main & scored & -- & -- & -- & -- & -- & -- & -0.0627 & -0.206 & -0.00596 & -- & -- & -- & entity bootstrap 95\% \\
+sens\_q95 & sensitivity & nab & iforest & mixed & no\_retrain & q95 & main & scored & 0.0329 & -0.00718 & 0.156 & 0.126 & 0.0265 & 0.237 & -0.00242 & -0.0503 & 0.0835 & -- & -- & -- & entity bootstrap 95\% \\
+sens\_q95 & sensitivity & nab & iforest & none & no\_retrain & q95 & main & scored & -- & -- & -- & -- & -- & -- & -0.103 & -0.183 & 0.0215 & -- & -- & -- & entity bootstrap 95\% \\
+sens\_q95 & sensitivity & exathlon & conv\_ae & mixed & adig & q95 & main & scored & 0.996 & -3.43 & 5.17 & -0.0163 & -0.0803 & 0.0531 & -0.0337 & -0.138 & 0.0492 & 0.121 & -0.0804 & 0.688 & entity bootstrap 95\% \\
+sens\_q95 & sensitivity & exathlon & conv\_ae & none & adig & q95 & main & scored & -- & -- & -- & -- & -- & -- & 0.0175 & -0.0336 & 0.0791 & -- & -- & -- & entity bootstrap 95\% \\
+sens\_q95 & sensitivity & exathlon & iforest & mixed & adig & q95 & main & scored & -2.8 & -8.16 & 1.3 & 0.028 & -0.0211 & 0.0747 & 0.00113 & -0.0401 & 0.0315 & -0.0277 & -0.115 & 0.278 & entity bootstrap 95\% \\
+sens\_q95 & sensitivity & exathlon & iforest & none & adig & q95 & main & scored & -- & -- & -- & -- & -- & -- & -0.081 & -0.105 & -0.0315 & -- & -- & -- & entity bootstrap 95\% \\
+sens\_q95 & sensitivity & ibmconsole & conv\_ae & mixed & adig & q95 & main & scored & -0.0434 & -- & -- & 0.268 & -- & -- & 0.131 & -- & -- & -0.125 & -- & -- & none: one bootstrap unit \\
+sens\_q95 & sensitivity & ibmconsole & conv\_ae & none & adig & q95 & main & scored & -- & -- & -- & -- & -- & -- & -0.0252 & -- & -- & -- & -- & -- & none: one bootstrap unit \\
+sens\_q95 & sensitivity & ibmconsole & iforest & mixed & adig & q95 & main & scored & -0.121 & -- & -- & 0.0991 & -- & -- & 0.045 & -- & -- & -0.0548 & -- & -- & none: one bootstrap unit \\
+sens\_q95 & sensitivity & ibmconsole & iforest & none & adig & q95 & main & scored & -- & -- & -- & -- & -- & -- & 0.0219 & -- & -- & -- & -- & -- & none: one bootstrap unit \\
+sens\_q95 & sensitivity & mscloud & conv\_ae & mixed & adig & q95 & main & scored & 0.174 & 0.0396 & 1.6 & 0.0138 & -0.0361 & 0.0608 & -0.118 & -0.154 & -0.0212 & -0.167 & -- & -- & entity bootstrap 95\% \\
+sens\_q95 & sensitivity & mscloud & conv\_ae & none & adig & q95 & main & scored & -- & -- & -- & -- & -- & -- & -0.156 & -0.24 & -0.046 & -- & -- & -- & entity bootstrap 95\% \\
+sens\_q95 & sensitivity & mscloud & iforest & mixed & adig & q95 & main & scored & 0.139 & 0.0145 & 1.42 & 0.0453 & -0.00786 & 0.0939 & -0.0131 & -0.104 & 0.0726 & 0.338 & -0.0301 & 0.503 & entity bootstrap 95\% \\
+sens\_q95 & sensitivity & mscloud & iforest & none & adig & q95 & main & scored & -- & -- & -- & -- & -- & -- & -0.0933 & -0.144 & -0.0461 & -- & -- & -- & entity bootstrap 95\% \\
+sens\_q95 & sensitivity & nab & conv\_ae & mixed & adig & q95 & main & scored & 0.0439 & 0.0126 & 0.129 & 0.0528 & -0.0114 & 0.132 & -0.0309 & -0.0527 & 0.0122 & -0.00778 & -- & -- & entity bootstrap 95\% \\
+sens\_q95 & sensitivity & nab & conv\_ae & none & adig & q95 & main & scored & -- & -- & -- & -- & -- & -- & -0.058 & -0.184 & -0.00895 & -- & -- & -- & entity bootstrap 95\% \\
+sens\_q95 & sensitivity & nab & iforest & mixed & adig & q95 & main & scored & 0.0406 & -0.00399 & 0.19 & 0.112 & 0.00359 & 0.231 & 0.0148 & -0.0514 & 0.129 & -0.0567 & -- & -- & entity bootstrap 95\% \\
+sens\_q95 & sensitivity & nab & iforest & none & adig & q95 & main & scored & -- & -- & -- & -- & -- & -- & -0.104 & -0.188 & 0.0284 & -- & -- & -- & entity bootstrap 95\% \\
+sens\_q995 & sensitivity & exathlon & conv\_ae & mixed & no\_retrain & q995 & main & scored & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & -- & -- & -- & entity bootstrap 95\% \\
+sens\_q995 & sensitivity & exathlon & conv\_ae & none & no\_retrain & q995 & main & scored & -- & -- & -- & -- & -- & -- & 0 & 0 & 0 & -- & -- & -- & entity bootstrap 95\% \\
+sens\_q995 & sensitivity & exathlon & iforest & mixed & no\_retrain & q995 & main & scored & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & -- & -- & -- & entity bootstrap 95\% \\
+sens\_q995 & sensitivity & exathlon & iforest & none & no\_retrain & q995 & main & scored & -- & -- & -- & -- & -- & -- & 0 & 0 & 0 & -- & -- & -- & entity bootstrap 95\% \\
+sens\_q995 & sensitivity & ibmconsole & conv\_ae & mixed & no\_retrain & q995 & main & scored & -0.0625 & -- & -- & -0.0526 & -- & -- & 0.00691 & -- & -- & -- & -- & -- & none: one bootstrap unit \\
+sens\_q995 & sensitivity & ibmconsole & conv\_ae & none & no\_retrain & q995 & main & scored & -- & -- & -- & -- & -- & -- & -0.0129 & -- & -- & -- & -- & -- & none: one bootstrap unit \\
+sens\_q995 & sensitivity & ibmconsole & iforest & mixed & no\_retrain & q995 & main & scored & -0.115 & -- & -- & -0.086 & -- & -- & -0.0201 & -- & -- & -- & -- & -- & none: one bootstrap unit \\
+sens\_q995 & sensitivity & ibmconsole & iforest & none & no\_retrain & q995 & main & scored & -- & -- & -- & -- & -- & -- & 0.00102 & -- & -- & -- & -- & -- & none: one bootstrap unit \\
+sens\_q995 & sensitivity & mscloud & conv\_ae & mixed & no\_retrain & q995 & main & scored & 0.00295 & 0 & 0.0485 & -9.27e-05 & -0.000283 & 0 & 0 & 0 & 0 & -- & -- & -- & entity bootstrap 95\% \\
+sens\_q995 & sensitivity & mscloud & conv\_ae & none & no\_retrain & q995 & main & scored & -- & -- & -- & -- & -- & -- & 0.00224 & 0 & 0.00724 & -- & -- & -- & entity bootstrap 95\% \\
+sens\_q995 & sensitivity & mscloud & iforest & mixed & no\_retrain & q995 & main & scored & 0 & 0 & 0 & 0 & 0 & 0 & 0.000393 & 0 & 0.00105 & -- & -- & -- & entity bootstrap 95\% \\
+sens\_q995 & sensitivity & mscloud & iforest & none & no\_retrain & q995 & main & scored & -- & -- & -- & -- & -- & -- & 0 & 0 & 0 & -- & -- & -- & entity bootstrap 95\% \\
+sens\_q995 & sensitivity & nab & conv\_ae & mixed & no\_retrain & q995 & main & scored & -0.00464 & -0.035 & 0 & -0.013 & -0.0391 & 0 & 0.0138 & 0 & 0.049 & -- & -- & -- & entity bootstrap 95\% \\
+sens\_q995 & sensitivity & nab & conv\_ae & none & no\_retrain & q995 & main & scored & -- & -- & -- & -- & -- & -- & 0.0132 & 0 & 0.065 & -- & -- & -- & entity bootstrap 95\% \\
+sens\_q995 & sensitivity & nab & iforest & mixed & no\_retrain & q995 & main & scored & -0.00153 & -0.0126 & 0 & -0.000834 & -0.0025 & 0 & 0.00218 & 0 & 0.00421 & -- & -- & -- & entity bootstrap 95\% \\
+sens\_q995 & sensitivity & nab & iforest & none & no\_retrain & q995 & main & scored & -- & -- & -- & -- & -- & -- & 0.0353 & 0 & 0.123 & -- & -- & -- & entity bootstrap 95\% \\
+sens\_q995 & sensitivity & exathlon & conv\_ae & mixed & adig & q995 & main & scored & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & entity bootstrap 95\% \\
+sens\_q995 & sensitivity & exathlon & conv\_ae & none & adig & q995 & main & scored & -- & -- & -- & -- & -- & -- & 0 & 0 & 0 & -- & -- & -- & entity bootstrap 95\% \\
+sens\_q995 & sensitivity & exathlon & iforest & mixed & adig & q995 & main & scored & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & entity bootstrap 95\% \\
+sens\_q995 & sensitivity & exathlon & iforest & none & adig & q995 & main & scored & -- & -- & -- & -- & -- & -- & 0 & 0 & 0 & -- & -- & -- & entity bootstrap 95\% \\
+sens\_q995 & sensitivity & ibmconsole & conv\_ae & mixed & adig & q995 & main & scored & -0.0214 & -- & -- & -0.102 & -- & -- & -0.0847 & -- & -- & 0.103 & -- & -- & none: one bootstrap unit \\
+sens\_q995 & sensitivity & ibmconsole & conv\_ae & none & adig & q995 & main & scored & -- & -- & -- & -- & -- & -- & -0.0125 & -- & -- & -- & -- & -- & none: one bootstrap unit \\
+sens\_q995 & sensitivity & ibmconsole & iforest & mixed & adig & q995 & main & scored & 0.038 & -- & -- & -0.1 & -- & -- & -0.0617 & -- & -- & -- & -- & -- & none: one bootstrap unit \\
+sens\_q995 & sensitivity & ibmconsole & iforest & none & adig & q995 & main & scored & -- & -- & -- & -- & -- & -- & -0.00353 & -- & -- & -- & -- & -- & none: one bootstrap unit \\
+sens\_q995 & sensitivity & mscloud & conv\_ae & mixed & adig & q995 & main & scored & 0.00295 & 0 & 0.0485 & -0.000278 & -0.00085 & 0 & 0 & 0 & 0 & 0 & -- & -- & entity bootstrap 95\% \\
+sens\_q995 & sensitivity & mscloud & conv\_ae & none & adig & q995 & main & scored & -- & -- & -- & -- & -- & -- & 0.00224 & 0 & 0.00724 & -- & -- & -- & entity bootstrap 95\% \\
+sens\_q995 & sensitivity & mscloud & iforest & mixed & adig & q995 & main & scored & 0 & 0 & 0 & 0 & 0 & 0 & 0.00035 & 0 & 0.00108 & 0 & 0 & 0 & entity bootstrap 95\% \\
+sens\_q995 & sensitivity & mscloud & iforest & none & adig & q995 & main & scored & -- & -- & -- & -- & -- & -- & 0 & 0 & 0 & -- & -- & -- & entity bootstrap 95\% \\
+sens\_q995 & sensitivity & nab & conv\_ae & mixed & adig & q995 & main & scored & -0.00465 & -0.0462 & 0.00672 & -0.00191 & -0.0348 & 0.0244 & 0.0222 & -0.0131 & 0.0591 & 0.0106 & -- & -- & entity bootstrap 95\% \\
+sens\_q995 & sensitivity & nab & conv\_ae & none & adig & q995 & main & scored & -- & -- & -- & -- & -- & -- & 0.0137 & 0 & 0.0656 & -- & -- & -- & entity bootstrap 95\% \\
+sens\_q995 & sensitivity & nab & iforest & mixed & adig & q995 & main & scored & 0.00784 & -0.00195 & 0.0396 & 0.00193 & -0.000837 & 0.00459 & 0.00542 & -0.012 & 0.0117 & 0.0138 & -- & -- & entity bootstrap 95\% \\
+sens\_q995 & sensitivity & nab & iforest & none & adig & q995 & main & scored & -- & -- & -- & -- & -- & -- & 0.0367 & 0 & 0.126 & -- & -- & -- & entity bootstrap 95\% \\
+sens\_delay3 & sensitivity & exathlon & conv\_ae & mixed & adig & delay3 & main & scored & -1.38 & -3.55 & 0.192 & 0.113 & 0.0504 & 0.176 & 0.0439 & 0.00748 & 0.0991 & 0.0314 & -0.414 & 0.364 & entity bootstrap 95\% \\
+sens\_delay3 & sensitivity & exathlon & conv\_ae & none & adig & delay3 & main & scored & -- & -- & -- & -- & -- & -- & 0 & 0 & 0 & -- & -- & -- & entity bootstrap 95\% \\
+sens\_delay3 & sensitivity & exathlon & iforest & mixed & adig & delay3 & main & scored & -2.38 & -7.3 & 2.52 & -0.0482 & -0.117 & 0.011 & -0.0173 & -0.0773 & 0.0135 & 0.142 & 0.0708 & 0.449 & entity bootstrap 95\% \\
+sens\_delay3 & sensitivity & exathlon & iforest & none & adig & delay3 & main & scored & -- & -- & -- & -- & -- & -- & -0.00524 & -0.0123 & 0 & -- & -- & -- & entity bootstrap 95\% \\
+sens\_delay3 & sensitivity & ibmconsole & conv\_ae & mixed & adig & delay3 & main & scored & -0.00543 & -- & -- & 0.124 & -- & -- & 0.036 & -- & -- & -0.206 & -- & -- & none: one bootstrap unit \\
+sens\_delay3 & sensitivity & ibmconsole & conv\_ae & none & adig & delay3 & main & scored & -- & -- & -- & -- & -- & -- & -0.00307 & -- & -- & -- & -- & -- & none: one bootstrap unit \\
+sens\_delay3 & sensitivity & ibmconsole & iforest & mixed & adig & delay3 & main & scored & -0.0118 & -- & -- & 0.00906 & -- & -- & -0.00617 & -- & -- & 0.0859 & -- & -- & none: one bootstrap unit \\
+sens\_delay3 & sensitivity & ibmconsole & iforest & none & adig & delay3 & main & scored & -- & -- & -- & -- & -- & -- & -0.0137 & -- & -- & -- & -- & -- & none: one bootstrap unit \\
+sens\_delay3 & sensitivity & mscloud & conv\_ae & mixed & adig & delay3 & main & scored & 0.0744 & 0.0153 & 0.794 & -0.016 & -0.0525 & 0.0125 & -0.0406 & -0.0596 & -0.00818 & -0.5 & -- & -- & entity bootstrap 95\% \\
+sens\_delay3 & sensitivity & mscloud & conv\_ae & none & adig & delay3 & main & scored & -- & -- & -- & -- & -- & -- & 0 & 0 & 0 & -- & -- & -- & entity bootstrap 95\% \\
+sens\_delay3 & sensitivity & mscloud & iforest & mixed & adig & delay3 & main & scored & 0.00207 & -0.21 & 0.375 & 0.0411 & -0.00637 & 0.082 & -0.0135 & -0.0413 & 0.0274 & 0.318 & -- & -- & entity bootstrap 95\% \\
+sens\_delay3 & sensitivity & mscloud & iforest & none & adig & delay3 & main & scored & -- & -- & -- & -- & -- & -- & 0 & 0 & 0 & -- & -- & -- & entity bootstrap 95\% \\
+sens\_delay3 & sensitivity & nab & conv\_ae & mixed & adig & delay3 & main & scored & 0.00922 & 0.00479 & 0.0366 & 0.0393 & 0.0224 & 0.061 & 0.0113 & -0.0169 & 0.0575 & -0.109 & -- & -- & entity bootstrap 95\% \\
+sens\_delay3 & sensitivity & nab & conv\_ae & none & adig & delay3 & main & scored & -- & -- & -- & -- & -- & -- & -0.0169 & -0.032 & -0.00738 & -- & -- & -- & entity bootstrap 95\% \\
+sens\_delay3 & sensitivity & nab & iforest & mixed & adig & delay3 & main & scored & 0.0218 & 0.00977 & 0.0716 & 0.0313 & 0.0212 & 0.0395 & 0.00862 & -0.0254 & 0.0328 & -0.0901 & -- & -- & entity bootstrap 95\% \\
+sens\_delay3 & sensitivity & nab & iforest & none & adig & delay3 & main & scored & -- & -- & -- & -- & -- & -- & -0.00541 & -0.017 & 0 & -- & -- & -- & entity bootstrap 95\% \\
+sens\_delay12 & sensitivity & exathlon & conv\_ae & mixed & adig & delay12 & main & scored & 0.977 & -2.42 & 4.64 & 0.024 & -0.0496 & 0.0971 & 0.0137 & -0.038 & 0.0688 & -0.0939 & -0.367 & 0.345 & entity bootstrap 95\% \\
+sens\_delay12 & sensitivity & exathlon & conv\_ae & none & adig & delay12 & main & scored & -- & -- & -- & -- & -- & -- & 0.000832 & 0 & 0.00252 & -- & -- & -- & entity bootstrap 95\% \\
+sens\_delay12 & sensitivity & exathlon & iforest & mixed & adig & delay12 & main & scored & -3.77 & -8.13 & -0.301 & 0.0147 & -0.0314 & 0.0793 & 0.0711 & 0.0115 & 0.159 & 0.12 & -0.262 & 0.384 & entity bootstrap 95\% \\
+sens\_delay12 & sensitivity & exathlon & iforest & none & adig & delay12 & main & scored & -- & -- & -- & -- & -- & -- & 0.00108 & 0 & 0.0019 & -- & -- & -- & entity bootstrap 95\% \\
+sens\_delay12 & sensitivity & ibmconsole & conv\_ae & mixed & adig & delay12 & main & scored & 0.0159 & -- & -- & -0.0338 & -- & -- & -0.0162 & -- & -- & 0.066 & -- & -- & none: one bootstrap unit \\
+sens\_delay12 & sensitivity & ibmconsole & conv\_ae & none & adig & delay12 & main & scored & -- & -- & -- & -- & -- & -- & 0.0188 & -- & -- & -- & -- & -- & none: one bootstrap unit \\
+sens\_delay12 & sensitivity & ibmconsole & iforest & mixed & adig & delay12 & main & scored & -0.0508 & -- & -- & -0.0605 & -- & -- & -0.0285 & -- & -- & 0.0696 & -- & -- & none: one bootstrap unit \\
+sens\_delay12 & sensitivity & ibmconsole & iforest & none & adig & delay12 & main & scored & -- & -- & -- & -- & -- & -- & 0.00324 & -- & -- & -- & -- & -- & none: one bootstrap unit \\
+sens\_delay12 & sensitivity & mscloud & conv\_ae & mixed & adig & delay12 & main & scored & -0.000363 & -0.098 & 0.0984 & -0.0784 & -0.132 & -0.0347 & -0.0301 & -0.0589 & 0.00234 & -0.244 & -- & -- & entity bootstrap 95\% \\
+sens\_delay12 & sensitivity & mscloud & conv\_ae & none & adig & delay12 & main & scored & -- & -- & -- & -- & -- & -- & 0 & 0 & 0 & -- & -- & -- & entity bootstrap 95\% \\
+sens\_delay12 & sensitivity & mscloud & iforest & mixed & adig & delay12 & main & scored & -0.04 & -0.423 & 0.000807 & -0.0728 & -0.107 & -0.0411 & -0.00458 & -0.0229 & 0.00991 & 0.0298 & -- & -- & entity bootstrap 95\% \\
+sens\_delay12 & sensitivity & mscloud & iforest & none & adig & delay12 & main & scored & -- & -- & -- & -- & -- & -- & 0.000815 & 0 & 0.00339 & -- & -- & -- & entity bootstrap 95\% \\
+sens\_delay12 & sensitivity & nab & conv\_ae & mixed & adig & delay12 & main & scored & -0.0032 & -0.0377 & 0.00888 & -0.034 & -0.0484 & -0.0209 & 0.00171 & 0 & 0.00682 & -0.176 & -- & -- & entity bootstrap 95\% \\
+sens\_delay12 & sensitivity & nab & conv\_ae & none & adig & delay12 & main & scored & -- & -- & -- & -- & -- & -- & 0.0128 & 0.00342 & 0.0296 & -- & -- & -- & entity bootstrap 95\% \\
+sens\_delay12 & sensitivity & nab & iforest & mixed & adig & delay12 & main & scored & -0.00774 & -0.0502 & 0.00215 & -0.0309 & -0.0423 & -0.0184 & 0.0231 & 0.000452 & 0.0542 & -0.0138 & -- & -- & entity bootstrap 95\% \\
+sens\_delay12 & sensitivity & nab & iforest & none & adig & delay12 & main & scored & -- & -- & -- & -- & -- & -- & -0.0055 & -0.0149 & 0 & -- & -- & -- & entity bootstrap 95\% \\
+thr50 & post hoc, exploratory & exathlon & conv\_ae & mixed & adig & thr50 & main & scored & -0.00884 & -2.74 & 3.14 & -0.0404 & -0.111 & 0.0304 & -0.034 & -0.0946 & 0.011 & 0.0269 & -0.25 & 0.258 & entity bootstrap 95\% \\
+thr50 & post hoc, exploratory & exathlon & iforest & mixed & adig & thr50 & main & scored & -0.0098 & -2.16 & 1.79 & -0.0514 & -0.0982 & -0.0115 & -0.014 & -0.0613 & 0.00218 & 0.0513 & -0.0345 & 0.171 & entity bootstrap 95\% \\
+thr50 & post hoc, exploratory & ibmconsole & conv\_ae & mixed & adig & thr50 & main & scored & -0.0132 & -- & -- & -0.106 & -- & -- & -0.0691 & -- & -- & 0.0595 & -- & -- & none: one bootstrap unit \\
+thr50 & post hoc, exploratory & ibmconsole & iforest & mixed & adig & thr50 & main & scored & 0.0539 & -- & -- & -0.0156 & -- & -- & -0.0173 & -- & -- & -0.00616 & -- & -- & none: one bootstrap unit \\
+thr50\_nomask & post hoc, exploratory & exathlon & conv\_ae & mixed & adig & thr50-nomask & thr50 & scored & 0.79 & 0 & 1.96 & -0.0168 & -0.066 & 0.0151 & 0.0122 & 0.00108 & 0.0331 & -0.0444 & -0.178 & 0.0934 & entity bootstrap 95\% \\
+thr50\_nomask & post hoc, exploratory & exathlon & iforest & mixed & adig & thr50-nomask & thr50 & scored & -1.57 & -3.91 & -0.194 & -0.0198 & -0.0678 & 0.00956 & 0.00866 & -0.000599 & 0.0262 & 0.0187 & -0.0655 & 0.0766 & entity bootstrap 95\% \\
+thr50\_nomask & post hoc, exploratory & ibmconsole & conv\_ae & mixed & adig & thr50-nomask & thr50 & scored & 0.0499 & -- & -- & -0.0541 & -- & -- & -0.0366 & -- & -- & -0.0165 & -- & -- & none: one bootstrap unit \\
+thr50\_nomask & post hoc, exploratory & ibmconsole & iforest & mixed & adig & thr50-nomask & thr50 & scored & -0.0738 & -- & -- & -0.0423 & -- & -- & -0.0179 & -- & -- & 0.0401 & -- & -- & none: one bootstrap unit \\
+\bottomrule
+\end{tabular}
+\end{table}

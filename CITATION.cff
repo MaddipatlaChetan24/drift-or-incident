@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Do Explanations Help Tell Drift from Incidents? Code and analysis"
+authors:
+  - family-names: Chetan
+    given-names: Maddipatla
+    affiliation: "Department of Computer Science and Engineering, Amrita School of Computing, Amrita Vishwa Vidyapeetham, Chennai, India"
+license: MIT
+repository-code: "https://github.com/MaddipatlaChetan24/drift-or-incident"
+version: "1.0.0"
+date-released: "2026-12-13"

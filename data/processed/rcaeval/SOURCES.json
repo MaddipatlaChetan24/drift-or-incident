@@ -1,0 +1,32 @@
+{
+ "dataset": "RCAEval",
+ "version": "Zenodo 14590730",
+ "data_licence": "CC-BY-4.0 (Zenodo); MIT (GitHub)",
+ "retrieved": "2026-12-11 (OB, SS); 2026-12-12 (TT)",
+ "files": [
+  {
+   "file": "RE1-OB.zip",
+   "url": "https://zenodo.org/records/14590730/files/RE1-OB.zip",
+   "md5": "47cce26ed24140e8974e68f9db2a5e9c",
+   "sha256": "4a709297e0a829f0f2ee8a7792a6d74da32d663c600565b7fffc860963b840c4",
+   "bytes": 30966778,
+   "table": "data.csv"
+  },
+  {
+   "file": "RE1-SS.zip",
+   "url": "https://zenodo.org/records/14590730/files/RE1-SS.zip",
+   "md5": "d2b15cbd3bb3cf6ec5f3cc65f7fac225",
+   "sha256": "b4424b0b3863b7397712caa0f305ef59964b03784dfcb23e23e0a95a2e746f99",
+   "bytes": 79089075,
+   "table": "simple_data.csv"
+  },
+  {
+   "file": "RE1-TT.zip",
+   "url": "https://zenodo.org/records/14590730/files/RE1-TT.zip",
+   "md5": "48a26925ce47fd4bcfbedbae4f31475b",
+   "sha256": "2b33b7ab07198e0d69f229e697bfcef794a656e8db73a1d732142effde17c595",
+   "bytes": 279663965,
+   "table": "simple_data.csv"
+  }
+ ]
+}

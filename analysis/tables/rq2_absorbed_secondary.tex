@@ -1,0 +1,24 @@
+\begin{table}[!ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Absorbed incidents, secondary datasets, drift mixed, variant main, among FRESH incidents (paged by no\_retrain and not under a page already running when they began; M1). Cell: absorbed / fresh caught by no\_retrain (suppressed: alarmed, judged drift, never paged); lost: fresh, not paged by the method for any reason; +gained: paged fresh by the method only. Mean counts per seed. Counts only (C14). Intervals: 95\% entity bootstrap where shown; none for IBM Console (one bootstrap unit) or where undefined. Full table and definitions: analysis/tables/rq2\_absorbed.csv.}
+\label{tab:rq2_absorbed_secondary}
+\begin{tabular}{lllll}
+\hline
+Method & mscloud conv\_ae & mscloud iforest & nab conv\_ae & nab iforest \\
+\hline
+adig & 0.0 / 17.4 (0.4); 0.4; +0.0 & 0.0 / 7.6 (0.2); 0.2; +0.4 & 0.0 / 7.0 (0.0); 0.8; +0.0 & 0.4 / 5.0 (0.2); 0.6; +0.0 \\
+adwin\_raw & 1.2 / 17.4 (0.0); 1.2; +0.0 & 0.6 / 7.6 (0.0); 0.6; +2.4 & 1.2 / 7.0 (0.0); 1.2; +0.6 & 1.2 / 5.0 (0.0); 1.2; +1.2 \\
+every\_alarm & 11.2 / 17.4 (0.0); 11.2; +0.0 & 4.4 / 7.6 (0.0); 4.4; +0.0 & 4.8 / 7.0 (0.0); 4.8; +0.2 & 3.6 / 5.0 (0.0); 3.6; +0.6 \\
+k\_alarms & 4.4 / 17.4 (0.0); 4.4; +0.2 & 0.4 / 7.6 (0.0); 0.4; +1.6 & 1.0 / 7.0 (0.0); 1.0; +0.6 & 0.2 / 5.0 (0.0); 0.2; +0.2 \\
+k\_window\_page & 0.0 / 17.4 (0.0); 15.4; +0.0 & 0.0 / 7.6 (0.0); 4.4; +0.0 & 0.0 / 7.0 (0.0); 6.0; +0.0 & 0.0 / 5.0 (0.0); 3.2; +0.0 \\
+kswin\_masked & 2.0 / 17.4 (0.0); 2.0; +0.2 & 1.0 / 7.6 (0.0); 1.0; +3.6 & 0.6 / 7.0 (0.0); 0.6; +1.2 & 0.6 / 5.0 (0.0); 0.6; +1.2 \\
+kswin\_raw & 3.0 / 17.4 (0.0); 3.0; +0.4 & 0.4 / 7.6 (0.0); 0.4; +2.8 & 0.4 / 7.0 (0.0); 0.4; +1.2 & 0.2 / 5.0 (0.0); 0.2; +1.2 \\
+periodic & 9.0 / 17.4 (0.0); 9.0; +0.2 & 3.2 / 7.6 (0.0); 3.2; +1.2 & 2.6 / 7.0 (0.0); 2.6; +1.2 & 2.8 / 5.0 (0.0); 2.8; +3.2 \\
+periodic\_masked & 3.6 / 17.4 (0.0); 3.6; +0.4 & 2.8 / 7.6 (0.0); 2.8; +1.6 & 0.8 / 7.0 (0.0); 0.8; +2.4 & 1.2 / 5.0 (0.0); 1.2; +3.6 \\
+recalibrate\_only & 8.4 / 17.4 (0.0); 8.4; +0.2 & 2.8 / 7.6 (0.0); 2.8; +1.2 & 2.8 / 7.0 (0.0); 2.8; +1.2 & 3.0 / 5.0 (0.0); 3.0; +1.8 \\
+shap\_drift & 0.0 / 17.4 (0.0); 0.0; +0.0 & 0.0 / 7.6 (0.0); 0.0; +0.0 & 0.0 / 7.0 (0.0); 0.0; +0.0 & 0.0 / 5.0 (0.0); 0.0; +0.0 \\
+\hline
+\end{tabular}
+\end{table}

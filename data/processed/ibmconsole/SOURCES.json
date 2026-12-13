@@ -1,0 +1,34 @@
+{
+ "dataset": "IBM Console",
+ "version": "Zenodo 14062900 v1.0",
+ "data_licence": "CC-BY-4.0",
+ "retrieved": "2026-12-12",
+ "bootstrap_unit": "dataset",
+ "bootstrap_note": "incident labels are platform-wide; the data centres share them and form ONE bootstrap unit",
+ "files": [
+  {
+   "file": "pivoted_data_all.parquet",
+   "url": "https://zenodo.org/records/14062900/files/pivoted_data_all.parquet",
+   "sha256": "43a6277372a80d32582a94eae5858b5fbc68b3e9053d2b7aabd7cdf3333f512e",
+   "bytes": 2725080655
+  },
+  {
+   "file": "anomaly_windows.csv",
+   "url": "https://zenodo.org/records/14062900/files/anomaly_windows.csv",
+   "sha256": "7b8a038ef9bb9a443d57191abd3a1fc9669153245f82568f93b9383d4d7f29f5",
+   "bytes": 1465
+  },
+  {
+   "file": "location_downtime.csv",
+   "url": "https://zenodo.org/records/14062900/files/location_downtime.csv",
+   "sha256": "5bd681eb8022873d619f86430ed1453e97d6c459845f1f233434b83fbd50988c",
+   "bytes": 6083
+  },
+  {
+   "file": "demo.ipynb",
+   "url": "https://zenodo.org/records/14062900/files/demo.ipynb",
+   "sha256": "8e51f8fe4909b2edecaa7caa70d359c3c6404fbfaf8598952bf6321d8b9d65cd",
+   "bytes": 13409
+  }
+ ]
+}

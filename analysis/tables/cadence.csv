@@ -1,0 +1,5 @@
+dataset,role,step_minutes,window_rows,window_minutes,stride_rows,stride_minutes,decision_delay_windows,verdict_wait_minutes,change_horizon_windows,post_change_horizon_minutes,post_change_horizon_hours,injected_ramp_minutes,injected_hold_minutes,new_load_ramp_minutes,step_min_minutes,step_max_minutes,n_entities,incidents_distinct,incident_median_minutes,incident_p75_minutes,incident_share_shorter_than_window
+exathlon,lead,0.08333333333333333,32,2.6666666666666665,8,0.6666666666666666,6,3.333333333333333,50,33.33333333333333,0.5555555555555555,0-3.33,4-10,excluded,0.08333333333333333,0.08333333333333333,10,44,16.05,16.266666666666666,0.06818181818181818
+ibmconsole,lead,5.0,32,160.0,8,40.0,6,200.0,50,2000.0,33.333333333333336,0-200,240-600,300-800,5.0,5.0,7,23,44.96666666666667,197.0,0.6086956521739131
+mscloud,secondary,1.0,32,32.0,8,8.0,6,40.0,50,400.0,6.666666666666667,0-40,48-120,excluded,1.0,60.0,10,55,11.0,240.0,0.509090909090909
+nab,secondary,5.0,32,160.0,8,40.0,6,200.0,50,2000.0,33.333333333333336,0-200,240-600,excluded,5.0,60.0,6,17,2830.0,6180.0,0.0

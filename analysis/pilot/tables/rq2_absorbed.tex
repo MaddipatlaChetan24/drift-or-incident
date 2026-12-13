@@ -1,0 +1,54 @@
+\begin{table}
+\caption{PILOT: 1 seed, Exathlon only, ADIG gate under repair (vote fallback) - not results. Absorbed incidents vs no_retrain; non-inferiority margin 5% (C6), counts only below 72 incidents.}
+\label{tab:rq2_absorbed}
+\begin{tabular}{lllllrrrrrlrrrr}
+\toprule
+dataset & detector & drift & variant & method & absorbed & caught\_by\_no\_retrain & rate & lo & hi & verdict & margin & min\_incidents & lost & gained \\
+\midrule
+exathlon & conv\_ae & mixed & main & adig & 3 & 14 & -- & -- & -- & counts only & 0.05 & 72 & 9 & 4 \\
+exathlon & conv\_ae & mixed & main & adwin\_raw & 0 & 14 & -- & -- & -- & counts only & 0.05 & 72 & 0 & 5 \\
+exathlon & conv\_ae & mixed & main & every\_alarm & 8 & 14 & -- & -- & -- & counts only & 0.05 & 72 & 8 & 0 \\
+exathlon & conv\_ae & mixed & main & k\_alarms & 3 & 14 & -- & -- & -- & counts only & 0.05 & 72 & 3 & 0 \\
+exathlon & conv\_ae & mixed & main & k\_window\_page & 0 & 14 & -- & -- & -- & counts only & 0.05 & 72 & 0 & 0 \\
+exathlon & conv\_ae & mixed & main & kswin\_masked & 0 & 14 & -- & -- & -- & counts only & 0.05 & 72 & 0 & 4 \\
+exathlon & conv\_ae & mixed & main & kswin\_raw & 0 & 14 & -- & -- & -- & counts only & 0.05 & 72 & 0 & 4 \\
+exathlon & conv\_ae & mixed & main & periodic & 3 & 14 & -- & -- & -- & counts only & 0.05 & 72 & 3 & 2 \\
+exathlon & conv\_ae & mixed & main & periodic\_masked & 3 & 14 & -- & -- & -- & counts only & 0.05 & 72 & 3 & 2 \\
+exathlon & conv\_ae & mixed & main & recalibrate\_only & 4 & 14 & -- & -- & -- & counts only & 0.05 & 72 & 4 & 2 \\
+exathlon & conv\_ae & mixed & main & shap\_drift & 2 & 14 & -- & -- & -- & counts only & 0.05 & 72 & 2 & 5 \\
+exathlon & conv\_ae & none & main & adig & 0 & 14 & -- & -- & -- & counts only & 0.05 & 72 & 7 & 2 \\
+exathlon & conv\_ae & none & main & adwin\_raw & 1 & 14 & -- & -- & -- & counts only & 0.05 & 72 & 1 & 5 \\
+exathlon & conv\_ae & none & main & every\_alarm & 8 & 14 & -- & -- & -- & counts only & 0.05 & 72 & 8 & 0 \\
+exathlon & conv\_ae & none & main & k\_alarms & 1 & 14 & -- & -- & -- & counts only & 0.05 & 72 & 1 & 0 \\
+exathlon & conv\_ae & none & main & k\_window\_page & 0 & 14 & -- & -- & -- & counts only & 0.05 & 72 & 0 & 0 \\
+exathlon & conv\_ae & none & main & kswin\_masked & 0 & 14 & -- & -- & -- & counts only & 0.05 & 72 & 0 & 3 \\
+exathlon & conv\_ae & none & main & kswin\_raw & 0 & 14 & -- & -- & -- & counts only & 0.05 & 72 & 0 & 3 \\
+exathlon & conv\_ae & none & main & periodic & 0 & 14 & -- & -- & -- & counts only & 0.05 & 72 & 0 & 2 \\
+exathlon & conv\_ae & none & main & periodic\_masked & 0 & 14 & -- & -- & -- & counts only & 0.05 & 72 & 0 & 2 \\
+exathlon & conv\_ae & none & main & recalibrate\_only & 1 & 14 & -- & -- & -- & counts only & 0.05 & 72 & 1 & 2 \\
+exathlon & conv\_ae & none & main & shap\_drift & 0 & 14 & -- & -- & -- & counts only & 0.05 & 72 & 0 & 1 \\
+exathlon & iforest & mixed & main & adig & 3 & 14 & -- & -- & -- & counts only & 0.05 & 72 & 10 & 1 \\
+exathlon & iforest & mixed & main & adwin\_raw & 3 & 14 & -- & -- & -- & counts only & 0.05 & 72 & 3 & 4 \\
+exathlon & iforest & mixed & main & every\_alarm & 7 & 14 & -- & -- & -- & counts only & 0.05 & 72 & 7 & 0 \\
+exathlon & iforest & mixed & main & k\_alarms & 3 & 14 & -- & -- & -- & counts only & 0.05 & 72 & 3 & 0 \\
+exathlon & iforest & mixed & main & k\_window\_page & 0 & 14 & -- & -- & -- & counts only & 0.05 & 72 & 0 & 0 \\
+exathlon & iforest & mixed & main & kswin\_masked & 2 & 14 & -- & -- & -- & counts only & 0.05 & 72 & 2 & 6 \\
+exathlon & iforest & mixed & main & kswin\_raw & 1 & 14 & -- & -- & -- & counts only & 0.05 & 72 & 1 & 6 \\
+exathlon & iforest & mixed & main & periodic & 3 & 14 & -- & -- & -- & counts only & 0.05 & 72 & 3 & 3 \\
+exathlon & iforest & mixed & main & periodic\_masked & 3 & 14 & -- & -- & -- & counts only & 0.05 & 72 & 3 & 5 \\
+exathlon & iforest & mixed & main & recalibrate\_only & 4 & 14 & -- & -- & -- & counts only & 0.05 & 72 & 4 & 4 \\
+exathlon & iforest & mixed & main & shap\_drift & 2 & 14 & -- & -- & -- & counts only & 0.05 & 72 & 2 & 5 \\
+exathlon & iforest & none & main & adig & 1 & 13 & -- & -- & -- & counts only & 0.05 & 72 & 9 & 0 \\
+exathlon & iforest & none & main & adwin\_raw & 0 & 13 & -- & -- & -- & counts only & 0.05 & 72 & 0 & 6 \\
+exathlon & iforest & none & main & every\_alarm & 4 & 13 & -- & -- & -- & counts only & 0.05 & 72 & 4 & 0 \\
+exathlon & iforest & none & main & k\_alarms & 0 & 13 & -- & -- & -- & counts only & 0.05 & 72 & 0 & 1 \\
+exathlon & iforest & none & main & k\_window\_page & 0 & 13 & -- & -- & -- & counts only & 0.05 & 72 & 0 & 0 \\
+exathlon & iforest & none & main & kswin\_masked & 0 & 13 & -- & -- & -- & counts only & 0.05 & 72 & 0 & 7 \\
+exathlon & iforest & none & main & kswin\_raw & 0 & 13 & -- & -- & -- & counts only & 0.05 & 72 & 0 & 7 \\
+exathlon & iforest & none & main & periodic & 2 & 13 & -- & -- & -- & counts only & 0.05 & 72 & 2 & 2 \\
+exathlon & iforest & none & main & periodic\_masked & 1 & 13 & -- & -- & -- & counts only & 0.05 & 72 & 1 & 4 \\
+exathlon & iforest & none & main & recalibrate\_only & 1 & 13 & -- & -- & -- & counts only & 0.05 & 72 & 1 & 5 \\
+exathlon & iforest & none & main & shap\_drift & 0 & 13 & -- & -- & -- & counts only & 0.05 & 72 & 0 & 5 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,25 @@
+\begin{table}[!ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Deletion test, ADIG alerts, drift mixed, variant main: score drop of the top-k metrics minus random-k, relative to the score. Intervals: 95\% entity bootstrap where shown; none for IBM Console (one bootstrap unit) or where undefined. Full table and definitions: analysis/tables/rq3\_faithfulness.csv.}
+\label{tab:rq3_faithfulness}
+\begin{tabular}{lllll}
+\hline
+Dataset & Detector & k & Excess drop / score & Share beating random \\
+\hline
+exathlon & conv\_ae & 1 & 0.27 [0.15, 0.41] & 0.93 [0.84, 0.99] \\
+ &  & 3 & 0.36 [0.26, 0.48] & 0.97 [0.92, 1.00] \\
+ &  & 5 & 0.39 [0.30, 0.49] & 0.97 [0.92, 1.00] \\
+ & iforest & 1 & 0.02 [0.02, 0.03] & 0.96 [0.95, 0.96] \\
+ &  & 3 & 0.06 [0.05, 0.07] & 1.00 [1.00, 1.00] \\
+ &  & 5 & 0.08 [0.07, 0.09] & 1.00 [1.00, 1.00] \\
+ibmconsole & conv\_ae & 1 & 0.41 & 0.97 \\
+ &  & 3 & 0.59 & 1.00 \\
+ &  & 5 & 0.65 & 1.00 \\
+ & iforest & 1 & 0.03 & 0.98 \\
+ &  & 3 & 0.06 & 1.00 \\
+ &  & 5 & 0.08 & 1.00 \\
+\hline
+\end{tabular}
+\end{table}

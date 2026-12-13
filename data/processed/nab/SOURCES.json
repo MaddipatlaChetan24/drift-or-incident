@@ -1,0 +1,17 @@
+{
+ "dataset": "NAB",
+ "version": "ea702d75cc2258d9d7dd35ca8e5e2539d71f3140",
+ "data_licence": "MIT (no separate data licence stated)",
+ "retrieved": "2026-12-11",
+ "files": [
+  {
+   "file": "nab.tar.gz",
+   "url": "https://codeload.github.com/numenta/NAB/tar.gz/refs/heads/master",
+   "sha256": "511b3929cf5cbe8f581e7032bd073a2209cbfef2275683e18c760628f1c3f729",
+   "bytes": 48095536,
+   "pinned_url": "https://codeload.github.com/numenta/NAB/tar.gz/ea702d75cc2258d9d7dd35ca8e5e2539d71f3140",
+   "pinned_sha256": "d7bd94c1ad6e79a5c5c249f315399debe25a318ed8f25c9c7e16a16e51f720eb",
+   "pinned_checked": "2026-12-12: extracted files identical to the branch-head tarball"
+  }
+ ]
+}

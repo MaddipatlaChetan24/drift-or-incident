@@ -1,0 +1,26 @@
+\begin{table}
+\caption{C10: base-detector alarm behaviour (no_retrain, variant main, threshold quantile 0.99). never_alarm: no alarm in any seed; never_alarm_some_seed: none in at least one seed; flooding: alarm share of stream windows (mean over seeds) above 50%. Reported as detector behaviour, not tuned away.}
+\label{tab:alarm_behaviour}
+\begin{tabular}{lllrrrrrrrll}
+\toprule
+dataset & detector & drift & n\_entities & n\_seeds & never\_alarm & never\_alarm\_some\_seed & flooding & flood\_cut & median\_alarm\_share & never\_alarm\_entities & flooding\_entities \\
+\midrule
+exathlon & conv\_ae & mixed & 10 & 5 & 0 & 1 & 7 & 0.5 & 0.843 &  & trace\_10\_3\_1000000\_75;trace\_10\_4\_1000000\_79;trace\_1\_4\_1000000\_80;trace\_2\_5\_1000000\_87;trace\_5\_5\_1000000\_91;trace\_8\_4\_1000000\_77;trace\_9\_4\_1000000\_78 \\
+exathlon & conv\_ae & none & 10 & 5 & 0 & 1 & 5 & 0.5 & 0.513 &  & trace\_10\_4\_1000000\_79;trace\_2\_5\_1000000\_87;trace\_5\_5\_1000000\_91;trace\_8\_4\_1000000\_77;trace\_9\_4\_1000000\_78 \\
+exathlon & iforest & mixed & 10 & 5 & 0 & 1 & 7 & 0.5 & 0.8 &  & trace\_10\_4\_1000000\_79;trace\_1\_4\_1000000\_80;trace\_2\_5\_1000000\_87;trace\_5\_5\_1000000\_91;trace\_8\_4\_1000000\_77;trace\_9\_3\_500000\_74;trace\_9\_4\_1000000\_78 \\
+exathlon & iforest & none & 10 & 5 & 1 & 2 & 5 & 0.5 & 0.58 & trace\_8\_3\_200000\_73 & trace\_10\_4\_1000000\_79;trace\_2\_5\_1000000\_87;trace\_5\_5\_1000000\_91;trace\_8\_4\_1000000\_77;trace\_9\_4\_1000000\_78 \\
+ibmconsole & conv\_ae & mixed & 7 & 5 & 0 & 1 & 2 & 0.5 & 0.353 &  & datacenter2;datacenter5 \\
+ibmconsole & conv\_ae & none & 7 & 5 & 1 & 1 & 1 & 0.5 & 0.0918 & datacenter6 & datacenter2 \\
+ibmconsole & iforest & mixed & 7 & 5 & 0 & 0 & 1 & 0.5 & 0.299 &  & datacenter2 \\
+ibmconsole & iforest & none & 7 & 5 & 0 & 0 & 0 & 0.5 & 0.0512 &  &  \\
+mscloud & conv\_ae & mixed & 10 & 5 & 0 & 1 & 1 & 0.5 & 0.0781 &  & api-01 \\
+mscloud & conv\_ae & none & 10 & 5 & 0 & 2 & 0 & 0.5 & 0.0382 &  &  \\
+mscloud & iforest & mixed & 10 & 5 & 0 & 1 & 4 & 0.5 & 0.356 &  & api-01;ingress-01;ingress-05;mongo-03 \\
+mscloud & iforest & none & 10 & 5 & 1 & 1 & 1 & 0.5 & 0.0189 & mongo-04 & mongo-03 \\
+nab & conv\_ae & mixed & 6 & 5 & 0 & 1 & 2 & 0.5 & 0.303 &  & ambient\_temperature\_system\_failure;cpu\_utilization\_asg\_misconfiguration \\
+nab & conv\_ae & none & 6 & 5 & 0 & 0 & 0 & 0.5 & 0.0438 &  &  \\
+nab & iforest & mixed & 6 & 5 & 0 & 2 & 2 & 0.5 & 0.369 &  & ambient\_temperature\_system\_failure;cpu\_utilization\_asg\_misconfiguration \\
+nab & iforest & none & 6 & 5 & 0 & 0 & 0 & 0.5 & 0.114 &  &  \\
+\bottomrule
+\end{tabular}
+\end{table}

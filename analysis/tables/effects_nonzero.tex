@@ -1,0 +1,86 @@
+\begin{table}[!ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Every ablation, sensitivity and post-hoc difference whose 95\% interval excludes zero (all of them; none selected). Intervals: 95\% entity bootstrap where shown; none for IBM Console (one bootstrap unit) or where undefined. Full table and definitions: analysis/tables/effects\_nonzero.csv.}
+\label{tab:effects_nonzero}
+\begin{tabular}{llllllll}
+\hline
+Kind & Study & Dataset & Detector & Drift & Method & Metric & Diff [95\%] \\
+\hline
+ablation & ablation\_mask & exathlon & conv\_ae & mixed & adig & paged\_normal\_share\_change & -0.031 [-0.079, -0.001] \\
+ &  & exathlon & iforest & mixed & adig & event\_f1\_page & 0.004 [0.001, 0.007] \\
+ &  & nab & iforest & mixed & adig & paged\_normal\_share\_change & -0.001 [-0.002, -0.000] \\
+ & drop\_coherence & exathlon & iforest & mixed & adig & event\_f1\_page & 0.045 [0.013, 0.090] \\
+ &  & exathlon & iforest & mixed & adig & paged\_normal\_share\_change & 0.070 [0.014, 0.128] \\
+ & drop\_kswin & exathlon & conv\_ae & mixed & adig & auc & -0.160 [-0.319, -0.083] \\
+ &  & exathlon & iforest & mixed & adig & event\_f1\_page & 0.064 [0.015, 0.139] \\
+ &  & exathlon & iforest & mixed & adig & paged\_normal\_share\_change & 0.093 [0.023, 0.179] \\
+ &  & mscloud & conv\_ae & mixed & adig & false\_pages\_per\_day\_change & 0.024 [0.003, 0.292] \\
+ &  & mscloud & conv\_ae & mixed & adig & paged\_normal\_share\_change & 0.002 [0.000, 0.004] \\
+ &  & mscloud & iforest & mixed & adig & false\_pages\_per\_day\_change & 0.029 [0.005, 0.262] \\
+ &  & mscloud & iforest & mixed & adig & paged\_normal\_share\_change & 0.019 [0.005, 0.041] \\
+ &  & nab & conv\_ae & mixed & adig & paged\_normal\_share\_change & 0.011 [0.001, 0.026] \\
+ &  & nab & iforest & mixed & adig & event\_f1\_page & -0.012 [-0.039, -0.000] \\
+ &  & nab & iforest & mixed & adig & false\_pages\_per\_day\_change & 0.016 [0.001, 0.050] \\
+ &  & nab & iforest & mixed & adig & paged\_normal\_share\_change & 0.003 [0.000, 0.007] \\
+ & drop\_persistence & exathlon & conv\_ae & mixed & adig & event\_f1\_page & 0.044 [0.010, 0.090] \\
+ &  & exathlon & conv\_ae & mixed & adig & paged\_normal\_share\_change & 0.076 [0.019, 0.133] \\
+ &  & exathlon & iforest & mixed & adig & event\_f1\_page & -0.054 [-0.137, -0.011] \\
+ &  & exathlon & iforest & mixed & adig & false\_pages\_per\_day\_change & 0.788 [0.198, 1.384] \\
+ &  & mscloud & conv\_ae & mixed & adig & false\_pages\_per\_day\_change & 0.024 [0.003, 0.292] \\
+ &  & mscloud & conv\_ae & mixed & adig & paged\_normal\_share\_change & 0.002 [0.000, 0.004] \\
+ &  & mscloud & iforest & mixed & adig & false\_pages\_per\_day\_change & 0.029 [0.005, 0.262] \\
+ &  & mscloud & iforest & mixed & adig & paged\_normal\_share\_change & 0.019 [0.005, 0.041] \\
+ &  & nab & conv\_ae & mixed & adig & paged\_normal\_share\_change & 0.011 [0.001, 0.026] \\
+ &  & nab & iforest & mixed & adig & event\_f1\_page & -0.012 [-0.039, -0.000] \\
+ &  & nab & iforest & mixed & adig & false\_pages\_per\_day\_change & 0.016 [0.001, 0.050] \\
+ &  & nab & iforest & mixed & adig & paged\_normal\_share\_change & 0.003 [0.000, 0.007] \\
+ & drop\_spread & exathlon & iforest & mixed & adig & event\_f1\_page & -0.095 [-0.236, -0.029] \\
+ &  & exathlon & iforest & mixed & adig & paged\_normal\_share\_change & -0.186 [-0.286, -0.078] \\
+post hoc, exploratory & thr50 & exathlon & iforest & mixed & adig & paged\_normal\_share\_change & -0.051 [-0.098, -0.012] \\
+ & thr50\_nomask & exathlon & conv\_ae & mixed & adig & event\_f1\_page & 0.012 [0.001, 0.033] \\
+ &  & exathlon & iforest & mixed & adig & false\_pages\_per\_day\_change & -1.567 [-3.908, -0.194] \\
+sensitivity & sens\_delay12 & exathlon & iforest & mixed & adig & event\_f1\_page & 0.071 [0.011, 0.159] \\
+ &  & exathlon & iforest & mixed & adig & false\_pages\_per\_day\_change & -3.772 [-8.127, -0.301] \\
+ &  & mscloud & conv\_ae & mixed & adig & paged\_normal\_share\_change & -0.078 [-0.132, -0.035] \\
+ &  & mscloud & iforest & mixed & adig & paged\_normal\_share\_change & -0.073 [-0.107, -0.041] \\
+ &  & nab & conv\_ae & mixed & adig & paged\_normal\_share\_change & -0.034 [-0.048, -0.021] \\
+ &  & nab & conv\_ae & none & adig & event\_f1\_page & 0.013 [0.003, 0.030] \\
+ &  & nab & iforest & mixed & adig & event\_f1\_page & 0.023 [0.000, 0.054] \\
+ &  & nab & iforest & mixed & adig & paged\_normal\_share\_change & -0.031 [-0.042, -0.018] \\
+ & sens\_delay3 & exathlon & conv\_ae & mixed & adig & event\_f1\_page & 0.044 [0.007, 0.099] \\
+ &  & exathlon & conv\_ae & mixed & adig & paged\_normal\_share\_change & 0.113 [0.050, 0.176] \\
+ &  & exathlon & iforest & mixed & adig & auc & 0.142 [0.071, 0.449] \\
+ &  & mscloud & conv\_ae & mixed & adig & event\_f1\_page & -0.041 [-0.060, -0.008] \\
+ &  & mscloud & conv\_ae & mixed & adig & false\_pages\_per\_day\_change & 0.074 [0.015, 0.794] \\
+ &  & nab & conv\_ae & mixed & adig & false\_pages\_per\_day\_change & 0.009 [0.005, 0.037] \\
+ &  & nab & conv\_ae & mixed & adig & paged\_normal\_share\_change & 0.039 [0.022, 0.061] \\
+ &  & nab & conv\_ae & none & adig & event\_f1\_page & -0.017 [-0.032, -0.007] \\
+ &  & nab & iforest & mixed & adig & false\_pages\_per\_day\_change & 0.022 [0.010, 0.072] \\
+ &  & nab & iforest & mixed & adig & paged\_normal\_share\_change & 0.031 [0.021, 0.039] \\
+ & sens\_q95 & exathlon & conv\_ae & mixed & no\_retrain & paged\_normal\_share\_change & 0.014 [0.004, 0.029] \\
+ &  & exathlon & iforest & mixed & no\_retrain & paged\_normal\_share\_change & 0.030 [0.011, 0.053] \\
+ &  & exathlon & iforest & none & no\_retrain & event\_f1\_page & -0.071 [-0.100, -0.014] \\
+ &  & exathlon & iforest & none & adig & event\_f1\_page & -0.081 [-0.105, -0.031] \\
+ &  & mscloud & conv\_ae & mixed & no\_retrain & event\_f1\_page & -0.088 [-0.124, -0.014] \\
+ &  & mscloud & conv\_ae & mixed & adig & event\_f1\_page & -0.118 [-0.154, -0.021] \\
+ &  & mscloud & conv\_ae & mixed & no\_retrain & false\_pages\_per\_day\_change & 0.159 [0.034, 1.475] \\
+ &  & mscloud & conv\_ae & mixed & adig & false\_pages\_per\_day\_change & 0.174 [0.040, 1.596] \\
+ &  & mscloud & conv\_ae & mixed & no\_retrain & paged\_normal\_share\_change & 0.077 [0.046, 0.107] \\
+ &  & mscloud & conv\_ae & none & no\_retrain & event\_f1\_page & -0.157 [-0.240, -0.046] \\
+ &  & mscloud & conv\_ae & none & adig & event\_f1\_page & -0.156 [-0.240, -0.046] \\
+ &  & mscloud & iforest & mixed & adig & false\_pages\_per\_day\_change & 0.139 [0.014, 1.422] \\
+ &  & mscloud & iforest & mixed & no\_retrain & paged\_normal\_share\_change & 0.074 [0.040, 0.110] \\
+ &  & mscloud & iforest & none & no\_retrain & event\_f1\_page & -0.094 [-0.146, -0.047] \\
+ &  & mscloud & iforest & none & adig & event\_f1\_page & -0.093 [-0.144, -0.046] \\
+ &  & nab & conv\_ae & mixed & no\_retrain & false\_pages\_per\_day\_change & 0.050 [0.012, 0.170] \\
+ &  & nab & conv\_ae & mixed & adig & false\_pages\_per\_day\_change & 0.044 [0.013, 0.129] \\
+ &  & nab & conv\_ae & mixed & no\_retrain & paged\_normal\_share\_change & 0.095 [0.012, 0.197] \\
+ &  & nab & conv\_ae & none & no\_retrain & event\_f1\_page & -0.063 [-0.206, -0.006] \\
+ &  & nab & conv\_ae & none & adig & event\_f1\_page & -0.058 [-0.184, -0.009] \\
+ &  & nab & iforest & mixed & no\_retrain & paged\_normal\_share\_change & 0.126 [0.026, 0.237] \\
+ &  & nab & iforest & mixed & adig & paged\_normal\_share\_change & 0.112 [0.004, 0.231] \\
+\hline
+\end{tabular}
+\end{table}

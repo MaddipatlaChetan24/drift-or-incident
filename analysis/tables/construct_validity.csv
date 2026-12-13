@@ -1,0 +1,161 @@
+dataset,detector,drift,method,drift_episodes_one_injection,drift_episodes_other,quantity,bin,n_episodes,n_entities,estimate,lo,hi,hypothesis,median_drift,median_incident,missing_drift,missing_incident,n_drift,interval
+exathlon,conv_ae,mixed,adig,49,16,"spearman(spread, injected share)",all,49,9,0.44340570250249034,0.04466105381756264,0.7112671939975882,> 0,,,,,,entity bootstrap 95%
+exathlon,conv_ae,mixed,adig,49,16,"spearman(coherence, one direction)",all,49,9,0.3474190685766219,0.14009938776228503,0.5799568446275347,> 0 (up/down/same vs mixed),,,,,,entity bootstrap 95%
+exathlon,conv_ae,mixed,adig,49,16,median spread,one_metric,16,4,0.5714285714285714,,,rises with breadth,,,,,,entity bootstrap 95%
+exathlon,conv_ae,mixed,adig,49,16,median spread,one_service,8,6,0.4365079365079365,0.2857142857142857,0.7142857142857143,rises with breadth,,,,,,entity bootstrap 95%
+exathlon,conv_ae,mixed,adig,49,16,median spread,0.1,9,7,0.5714285714285714,0.375,0.6428571428571428,rises with breadth,,,,,,entity bootstrap 95%
+exathlon,conv_ae,mixed,adig,49,16,median spread,0.4,9,5,0.5714285714285714,0.125,0.875,rises with breadth,,,,,,entity bootstrap 95%
+exathlon,conv_ae,mixed,adig,49,16,median spread,0.9,7,4,0.8571428571428571,,,rises with breadth,,,,,,entity bootstrap 95%
+exathlon,conv_ae,mixed,adig,49,16,median coherence,up,14,5,0.5027499805787355,0.20934302146128464,0.8458570280518705,higher for one direction than mixed,,,,,,entity bootstrap 95%
+exathlon,conv_ae,mixed,adig,49,16,median coherence,down,9,4,0.6126539676456354,,,higher for one direction than mixed,,,,,,entity bootstrap 95%
+exathlon,conv_ae,mixed,adig,49,16,median coherence,same,13,5,0.004948310059823695,-0.0846550021130405,0.6455457834295922,higher for one direction than mixed,,,,,,entity bootstrap 95%
+exathlon,conv_ae,mixed,adig,49,16,median coherence,mixed,13,7,-0.019357720490879488,-0.06875770924499751,0.0887202023257293,higher for one direction than mixed,,,,,,entity bootstrap 95%
+exathlon,conv_ae,mixed,adig,49,16,median spread: drift - incident,class,102,9,-0.1428571428571429,-0.4285714285714286,0.12544642857142613,drift > incident,0.5714285714285714,0.7142857142857143,0.0,0.0,,entity bootstrap 95%
+exathlon,conv_ae,mixed,adig,49,16,median coherence: drift - incident,class,102,9,0.0575474134660653,-0.15062767534594346,0.1938873254778163,drift > incident,0.07188588103961717,0.01433846757355187,0.06153846153846154,0.0,,entity bootstrap 95%
+exathlon,conv_ae,mixed,adig,49,16,median persistence: drift - incident,class,102,9,0.0,-1.0,1.0,drift > incident,6.0,6.0,0.0,0.0,,entity bootstrap 95%
+exathlon,conv_ae,mixed,adig,49,16,median kswin: drift - incident,class,102,9,0.0,-1.0,1.0,not stated,1.0,1.0,0.5384615384615384,0.7027027027027027,,entity bootstrap 95%
+exathlon,conv_ae,mixed,adig,49,16,AUC by breadth bin,one_metric,13,5,,,,> 0.5,,,,,0.0,entity bootstrap 95%
+exathlon,conv_ae,mixed,adig,49,16,AUC by breadth bin,one_service,15,5,0.6538461538461539,,,> 0.5,,,,,2.0,entity bootstrap 95%
+exathlon,conv_ae,mixed,adig,49,16,AUC by breadth bin,0.1,15,5,0.15384615384615385,,,> 0.5,,,,,2.0,entity bootstrap 95%
+exathlon,conv_ae,mixed,adig,49,16,AUC by breadth bin,0.4,14,5,0.9230769230769231,,,> 0.5,,,,,1.0,entity bootstrap 95%
+exathlon,conv_ae,mixed,adig,49,16,AUC by breadth bin,0.9,14,5,1.0,,,> 0.5,,,,,1.0,entity bootstrap 95%
+exathlon,conv_ae,mixed,rawsig,49,16,"spearman(spread, injected share)",all,49,9,0.5844762703375017,0.20617617182541073,0.84393563952825,> 0,,,,,,entity bootstrap 95%
+exathlon,conv_ae,mixed,rawsig,49,16,"spearman(coherence, one direction)",all,49,9,0.28800921644239164,-0.08321744195934075,0.7821922788100705,> 0 (up/down/same vs mixed),,,,,,entity bootstrap 95%
+exathlon,conv_ae,mixed,rawsig,49,16,median spread,one_metric,16,4,0.2857142857142857,,,rises with breadth,,,,,,entity bootstrap 95%
+exathlon,conv_ae,mixed,rawsig,49,16,median spread,one_service,8,6,0.14285714285714285,0.14285714285714285,0.2857142857142857,rises with breadth,,,,,,entity bootstrap 95%
+exathlon,conv_ae,mixed,rawsig,49,16,median spread,0.1,9,7,0.5,0.4017857142857143,0.8571428571428571,rises with breadth,,,,,,entity bootstrap 95%
+exathlon,conv_ae,mixed,rawsig,49,16,median spread,0.4,9,5,0.7142857142857143,0.42857142857142855,0.875,rises with breadth,,,,,,entity bootstrap 95%
+exathlon,conv_ae,mixed,rawsig,49,16,median spread,0.9,7,4,1.0,,,rises with breadth,,,,,,entity bootstrap 95%
+exathlon,conv_ae,mixed,rawsig,49,16,median coherence,up,14,5,0.672711345254271,0.011586729996265484,0.8192875955394492,higher for one direction than mixed,,,,,,entity bootstrap 95%
+exathlon,conv_ae,mixed,rawsig,49,16,median coherence,down,9,4,-0.022305460214358027,,,higher for one direction than mixed,,,,,,entity bootstrap 95%
+exathlon,conv_ae,mixed,rawsig,49,16,median coherence,same,13,5,0.34500520936272044,-0.08885637665553399,0.808310543283197,higher for one direction than mixed,,,,,,entity bootstrap 95%
+exathlon,conv_ae,mixed,rawsig,49,16,median coherence,mixed,13,7,-0.05568433033664682,-0.08146749607699476,0.08702423859399741,higher for one direction than mixed,,,,,,entity bootstrap 95%
+exathlon,conv_ae,mixed,rawsig,49,16,median spread: drift - incident,class,102,9,-0.1428571428571429,-0.4305555555555556,0.0,drift > incident,0.5714285714285714,0.7142857142857143,0.0,0.0,,entity bootstrap 95%
+exathlon,conv_ae,mixed,rawsig,49,16,median coherence: drift - incident,class,102,9,-0.10872445593961652,-0.5754609326040272,0.5321546531380412,drift > incident,0.11342397686064865,0.22214843280026517,0.13846153846153847,0.0,,entity bootstrap 95%
+exathlon,conv_ae,mixed,rawsig,49,16,median persistence: drift - incident,class,102,9,0.0,-1.0,1.0,drift > incident,6.0,6.0,0.0,0.0,,entity bootstrap 95%
+exathlon,conv_ae,mixed,rawsig,49,16,median kswin: drift - incident,class,102,9,0.0,-1.0,1.0,not stated,1.0,1.0,0.6,0.8108108108108109,,entity bootstrap 95%
+exathlon,conv_ae,mixed,rawsig,49,16,AUC by breadth bin,one_metric,13,5,,,,> 0.5,,,,,0.0,entity bootstrap 95%
+exathlon,conv_ae,mixed,rawsig,49,16,AUC by breadth bin,one_service,15,5,0.46153846153846156,,,> 0.5,,,,,2.0,entity bootstrap 95%
+exathlon,conv_ae,mixed,rawsig,49,16,AUC by breadth bin,0.1,15,5,0.7307692307692307,,,> 0.5,,,,,2.0,entity bootstrap 95%
+exathlon,conv_ae,mixed,rawsig,49,16,AUC by breadth bin,0.4,14,5,0.15384615384615385,,,> 0.5,,,,,1.0,entity bootstrap 95%
+exathlon,conv_ae,mixed,rawsig,49,16,AUC by breadth bin,0.9,14,5,0.0,,,> 0.5,,,,,1.0,entity bootstrap 95%
+exathlon,iforest,mixed,adig,93,13,"spearman(spread, injected share)",all,93,9,0.1561365628073464,-0.007185888242408792,0.4400182910273117,> 0,,,,,,entity bootstrap 95%
+exathlon,iforest,mixed,adig,93,13,"spearman(coherence, one direction)",all,93,9,-0.05540638368059418,-0.22712650989240324,0.24583364508229452,> 0 (up/down/same vs mixed),,,,,,entity bootstrap 95%
+exathlon,iforest,mixed,adig,93,13,median spread,one_metric,26,5,0.2857142857142857,0.14285714285714285,0.42857142857142855,rises with breadth,,,,,,entity bootstrap 95%
+exathlon,iforest,mixed,adig,93,13,median spread,one_service,24,5,0.2857142857142857,0.14285714285714285,0.42857142857142855,rises with breadth,,,,,,entity bootstrap 95%
+exathlon,iforest,mixed,adig,93,13,median spread,0.1,18,8,0.2857142857142857,0.2857142857142857,0.42857142857142855,rises with breadth,,,,,,entity bootstrap 95%
+exathlon,iforest,mixed,adig,93,13,median spread,0.4,16,6,0.2857142857142857,0.2857142857142857,0.42857142857142855,rises with breadth,,,,,,entity bootstrap 95%
+exathlon,iforest,mixed,adig,93,13,median spread,0.9,9,5,0.42857142857142855,0.2857142857142857,0.5714285714285714,rises with breadth,,,,,,entity bootstrap 95%
+exathlon,iforest,mixed,adig,93,13,median coherence,up,14,5,0.5103798933038818,0.012993219964444155,0.999999999996736,higher for one direction than mixed,,,,,,entity bootstrap 95%
+exathlon,iforest,mixed,adig,93,13,median coherence,down,26,6,-0.15676962353265228,-0.33333333331717446,-0.01507887729557202,higher for one direction than mixed,,,,,,entity bootstrap 95%
+exathlon,iforest,mixed,adig,93,13,median coherence,same,24,5,0.23226293350232877,-0.01824227318312327,0.9999999999965408,higher for one direction than mixed,,,,,,entity bootstrap 95%
+exathlon,iforest,mixed,adig,93,13,median coherence,mixed,29,6,0.0875938153945036,-0.015214161367253278,0.1886417803511651,higher for one direction than mixed,,,,,,entity bootstrap 95%
+exathlon,iforest,mixed,adig,93,13,median spread: drift - incident,class,158,10,-0.2142857142857143,-0.2857142857142857,0.0,drift > incident,0.2857142857142857,0.5,0.0,0.057692307692307696,,entity bootstrap 95%
+exathlon,iforest,mixed,adig,93,13,median coherence: drift - incident,class,158,10,-0.08400607311287438,-0.6002354191982903,0.36303234210996743,drift > incident,0.11990310392183286,0.20390917703470723,0.19811320754716982,0.057692307692307696,,entity bootstrap 95%
+exathlon,iforest,mixed,adig,93,13,median persistence: drift - incident,class,158,10,-1.5,-2.0,-1.0,drift > incident,4.5,6.0,0.0,0.057692307692307696,,entity bootstrap 95%
+exathlon,iforest,mixed,adig,93,13,median kswin: drift - incident,class,158,10,-1.0,-1.0,0.0,not stated,0.0,1.0,0.5943396226415094,0.6923076923076923,,entity bootstrap 95%
+exathlon,iforest,mixed,adig,93,13,AUC by breadth bin,one_metric,29,5,0.37,,,> 0.5,,,,,4.0,entity bootstrap 95%
+exathlon,iforest,mixed,adig,93,13,AUC by breadth bin,one_service,31,6,0.4533333333333333,,,> 0.5,,,,,6.0,entity bootstrap 95%
+exathlon,iforest,mixed,adig,93,13,AUC by breadth bin,0.1,33,5,0.295,0.06666666666666667,0.7647058823529411,> 0.5,,,,,8.0,entity bootstrap 95%
+exathlon,iforest,mixed,adig,93,13,AUC by breadth bin,0.4,27,5,0.16,,,> 0.5,,,,,2.0,entity bootstrap 95%
+exathlon,iforest,mixed,adig,93,13,AUC by breadth bin,0.9,28,5,0.25333333333333335,,,> 0.5,,,,,3.0,entity bootstrap 95%
+exathlon,iforest,mixed,rawsig,93,13,"spearman(spread, injected share)",all,93,9,0.3611223836397526,0.2032795622810324,0.5136688129316547,> 0,,,,,,entity bootstrap 95%
+exathlon,iforest,mixed,rawsig,93,13,"spearman(coherence, one direction)",all,93,9,0.14989651874690743,-0.1374204147280233,0.592009331205358,> 0 (up/down/same vs mixed),,,,,,entity bootstrap 95%
+exathlon,iforest,mixed,rawsig,93,13,median spread,one_metric,26,5,0.42857142857142855,0.2857142857142857,0.8571428571428571,rises with breadth,,,,,,entity bootstrap 95%
+exathlon,iforest,mixed,rawsig,93,13,median spread,one_service,24,5,0.42857142857142855,0.2857142857142857,0.8571428571428571,rises with breadth,,,,,,entity bootstrap 95%
+exathlon,iforest,mixed,rawsig,93,13,median spread,0.1,18,8,0.7142857142857143,0.5,0.8571428571428571,rises with breadth,,,,,,entity bootstrap 95%
+exathlon,iforest,mixed,rawsig,93,13,median spread,0.4,16,6,0.6428571428571428,0.42857142857142855,0.875,rises with breadth,,,,,,entity bootstrap 95%
+exathlon,iforest,mixed,rawsig,93,13,median spread,0.9,9,5,1.0,0.7857142857142857,1.0,rises with breadth,,,,,,entity bootstrap 95%
+exathlon,iforest,mixed,rawsig,93,13,median coherence,up,14,5,0.5647721907780822,-0.03231686976759135,0.8110269993972417,higher for one direction than mixed,,,,,,entity bootstrap 95%
+exathlon,iforest,mixed,rawsig,93,13,median coherence,down,26,6,0.05860889536396662,-0.03376464360855817,0.7222631764688379,higher for one direction than mixed,,,,,,entity bootstrap 95%
+exathlon,iforest,mixed,rawsig,93,13,median coherence,same,24,5,0.47858602723515187,0.0576331439558276,0.8107801665302478,higher for one direction than mixed,,,,,,entity bootstrap 95%
+exathlon,iforest,mixed,rawsig,93,13,median coherence,mixed,29,6,0.1096896197364836,-0.04047554159509802,0.2461458386279799,higher for one direction than mixed,,,,,,entity bootstrap 95%
+exathlon,iforest,mixed,rawsig,93,13,median spread: drift - incident,class,158,10,-0.1785714285714286,-0.375,0.0,drift > incident,0.5714285714285714,0.75,0.0,0.057692307692307696,,entity bootstrap 95%
+exathlon,iforest,mixed,rawsig,93,13,median coherence: drift - incident,class,158,10,-0.14475942007472853,-0.7022657252988858,0.1984280755877168,drift > incident,0.12403834651618158,0.2687977665909101,0.04716981132075472,0.057692307692307696,,entity bootstrap 95%
+exathlon,iforest,mixed,rawsig,93,13,median persistence: drift - incident,class,158,10,-1.5,-2.0,-1.0,drift > incident,4.5,6.0,0.0,0.057692307692307696,,entity bootstrap 95%
+exathlon,iforest,mixed,rawsig,93,13,median kswin: drift - incident,class,158,10,0.0,-1.0,0.0,not stated,1.0,1.0,0.6886792452830188,0.7884615384615384,,entity bootstrap 95%
+exathlon,iforest,mixed,rawsig,93,13,AUC by breadth bin,one_metric,29,5,0.3,,,> 0.5,,,,,4.0,entity bootstrap 95%
+exathlon,iforest,mixed,rawsig,93,13,AUC by breadth bin,one_service,31,6,0.26666666666666666,,,> 0.5,,,,,6.0,entity bootstrap 95%
+exathlon,iforest,mixed,rawsig,93,13,AUC by breadth bin,0.1,33,5,0.41,0.2922077922077922,0.7222222222222222,> 0.5,,,,,8.0,entity bootstrap 95%
+exathlon,iforest,mixed,rawsig,93,13,AUC by breadth bin,0.4,27,5,0.34,,,> 0.5,,,,,2.0,entity bootstrap 95%
+exathlon,iforest,mixed,rawsig,93,13,AUC by breadth bin,0.9,28,5,0.4266666666666667,,,> 0.5,,,,,3.0,entity bootstrap 95%
+ibmconsole,conv_ae,mixed,adig,89,9,"spearman(spread, injected share)",all,89,7,0.20580524173565332,,,> 0,,,,,,none: one bootstrap unit
+ibmconsole,conv_ae,mixed,adig,89,9,"spearman(coherence, one direction)",all,89,7,0.05136870857724888,,,> 0 (up/down/same vs mixed),,,,,,none: one bootstrap unit
+ibmconsole,conv_ae,mixed,adig,89,9,median spread,one_metric,14,5,0.3118279569892473,,,rises with breadth,,,,,,none: one bootstrap unit
+ibmconsole,conv_ae,mixed,adig,89,9,median spread,one_service,21,4,0.19444444444444445,,,rises with breadth,,,,,,none: one bootstrap unit
+ibmconsole,conv_ae,mixed,adig,89,9,median spread,0.1,18,6,0.23790322580645162,,,rises with breadth,,,,,,none: one bootstrap unit
+ibmconsole,conv_ae,mixed,adig,89,9,median spread,0.4,13,6,0.30303030303030304,,,rises with breadth,,,,,,none: one bootstrap unit
+ibmconsole,conv_ae,mixed,adig,89,9,median spread,0.9,23,7,0.3333333333333333,,,rises with breadth,,,,,,none: one bootstrap unit
+ibmconsole,conv_ae,mixed,adig,89,9,median coherence,up,49,6,0.39610070492439686,,,higher for one direction than mixed,,,,,,none: one bootstrap unit
+ibmconsole,conv_ae,mixed,adig,89,9,median coherence,down,13,5,0.31367269745325377,,,higher for one direction than mixed,,,,,,none: one bootstrap unit
+ibmconsole,conv_ae,mixed,adig,89,9,median coherence,same,15,6,0.06684640252135443,,,higher for one direction than mixed,,,,,,none: one bootstrap unit
+ibmconsole,conv_ae,mixed,adig,89,9,median coherence,mixed,12,5,0.2739305992578688,,,higher for one direction than mixed,,,,,,none: one bootstrap unit
+ibmconsole,conv_ae,mixed,adig,89,9,median spread: drift - incident,class,136,7,0.013888888888888895,,,drift > incident,0.2777777777777778,0.2638888888888889,0.0,0.0,,none: one bootstrap unit
+ibmconsole,conv_ae,mixed,adig,89,9,median coherence: drift - incident,class,136,7,0.004423607029082455,,,drift > incident,0.28209273283687436,0.2776691258077919,0.030612244897959183,0.0,,none: one bootstrap unit
+ibmconsole,conv_ae,mixed,adig,89,9,median persistence: drift - incident,class,136,7,2.0,,,drift > incident,6.0,4.0,0.0,0.0,,none: one bootstrap unit
+ibmconsole,conv_ae,mixed,adig,89,9,median kswin: drift - incident,class,136,7,-0.5,,,not stated,0.0,0.5,0.8163265306122449,0.7368421052631579,,none: one bootstrap unit
+ibmconsole,conv_ae,mixed,adig,89,9,AUC by breadth bin,one_metric,22,5,0.4583333333333333,,,> 0.5,,,,,4.0,none: one bootstrap unit
+ibmconsole,conv_ae,mixed,adig,89,9,AUC by breadth bin,one_service,28,5,0.6222222222222222,,,> 0.5,,,,,10.0,none: one bootstrap unit
+ibmconsole,conv_ae,mixed,adig,89,9,AUC by breadth bin,0.1,27,5,0.4382716049382716,,,> 0.5,,,,,9.0,none: one bootstrap unit
+ibmconsole,conv_ae,mixed,adig,89,9,AUC by breadth bin,0.4,25,5,0.5476190476190477,,,> 0.5,,,,,7.0,none: one bootstrap unit
+ibmconsole,conv_ae,mixed,adig,89,9,AUC by breadth bin,0.9,29,6,0.4898989898989899,,,> 0.5,,,,,11.0,none: one bootstrap unit
+ibmconsole,conv_ae,mixed,rawsig,89,9,"spearman(spread, injected share)",all,89,7,0.19083246717711555,,,> 0,,,,,,none: one bootstrap unit
+ibmconsole,conv_ae,mixed,rawsig,89,9,"spearman(coherence, one direction)",all,89,7,0.05021152785078263,,,> 0 (up/down/same vs mixed),,,,,,none: one bootstrap unit
+ibmconsole,conv_ae,mixed,rawsig,89,9,median spread,one_metric,14,5,0.4027777777777778,,,rises with breadth,,,,,,none: one bootstrap unit
+ibmconsole,conv_ae,mixed,rawsig,89,9,median spread,one_service,21,4,0.25,,,rises with breadth,,,,,,none: one bootstrap unit
+ibmconsole,conv_ae,mixed,rawsig,89,9,median spread,0.1,18,6,0.2217741935483871,,,rises with breadth,,,,,,none: one bootstrap unit
+ibmconsole,conv_ae,mixed,rawsig,89,9,median spread,0.4,13,6,0.5454545454545454,,,rises with breadth,,,,,,none: one bootstrap unit
+ibmconsole,conv_ae,mixed,rawsig,89,9,median spread,0.9,23,7,0.3333333333333333,,,rises with breadth,,,,,,none: one bootstrap unit
+ibmconsole,conv_ae,mixed,rawsig,89,9,median coherence,up,49,6,0.42388446125896073,,,higher for one direction than mixed,,,,,,none: one bootstrap unit
+ibmconsole,conv_ae,mixed,rawsig,89,9,median coherence,down,13,5,-0.029143525540573385,,,higher for one direction than mixed,,,,,,none: one bootstrap unit
+ibmconsole,conv_ae,mixed,rawsig,89,9,median coherence,same,15,6,0.0817236481995073,,,higher for one direction than mixed,,,,,,none: one bootstrap unit
+ibmconsole,conv_ae,mixed,rawsig,89,9,median coherence,mixed,12,5,0.20651978351130304,,,higher for one direction than mixed,,,,,,none: one bootstrap unit
+ibmconsole,conv_ae,mixed,rawsig,89,9,median spread: drift - incident,class,136,7,0.024641577060931896,,,drift > incident,0.3579749103942652,0.3333333333333333,0.0,0.0,,none: one bootstrap unit
+ibmconsole,conv_ae,mixed,rawsig,89,9,median coherence: drift - incident,class,136,7,0.24840377869645378,,,drift > incident,0.2561800603438814,0.007776281647427638,0.05102040816326531,0.07894736842105263,,none: one bootstrap unit
+ibmconsole,conv_ae,mixed,rawsig,89,9,median persistence: drift - incident,class,136,7,2.0,,,drift > incident,6.0,4.0,0.0,0.0,,none: one bootstrap unit
+ibmconsole,conv_ae,mixed,rawsig,89,9,median kswin: drift - incident,class,136,7,0.0,,,not stated,0.0,0.0,0.7244897959183674,0.9210526315789473,,none: one bootstrap unit
+ibmconsole,conv_ae,mixed,rawsig,89,9,AUC by breadth bin,one_metric,22,5,0.2222222222222222,,,> 0.5,,,,,4.0,none: one bootstrap unit
+ibmconsole,conv_ae,mixed,rawsig,89,9,AUC by breadth bin,one_service,28,5,0.3611111111111111,,,> 0.5,,,,,10.0,none: one bootstrap unit
+ibmconsole,conv_ae,mixed,rawsig,89,9,AUC by breadth bin,0.1,27,5,0.4691358024691358,,,> 0.5,,,,,9.0,none: one bootstrap unit
+ibmconsole,conv_ae,mixed,rawsig,89,9,AUC by breadth bin,0.4,25,5,0.3888888888888889,,,> 0.5,,,,,7.0,none: one bootstrap unit
+ibmconsole,conv_ae,mixed,rawsig,89,9,AUC by breadth bin,0.9,29,6,0.25252525252525254,,,> 0.5,,,,,11.0,none: one bootstrap unit
+ibmconsole,iforest,mixed,adig,175,4,"spearman(spread, injected share)",all,175,7,0.14380292745804457,,,> 0,,,,,,none: one bootstrap unit
+ibmconsole,iforest,mixed,adig,175,4,"spearman(coherence, one direction)",all,175,7,0.07604615198300113,,,> 0 (up/down/same vs mixed),,,,,,none: one bootstrap unit
+ibmconsole,iforest,mixed,adig,175,4,median spread,one_metric,34,7,0.1402737047898338,,,rises with breadth,,,,,,none: one bootstrap unit
+ibmconsole,iforest,mixed,adig,175,4,median spread,one_service,33,7,0.14705882352941177,,,rises with breadth,,,,,,none: one bootstrap unit
+ibmconsole,iforest,mixed,adig,175,4,median spread,0.1,38,7,0.16399286987522282,,,rises with breadth,,,,,,none: one bootstrap unit
+ibmconsole,iforest,mixed,adig,175,4,median spread,0.4,29,6,0.12903225806451613,,,rises with breadth,,,,,,none: one bootstrap unit
+ibmconsole,iforest,mixed,adig,175,4,median spread,0.9,41,7,0.16129032258064516,,,rises with breadth,,,,,,none: one bootstrap unit
+ibmconsole,iforest,mixed,adig,175,4,median coherence,up,98,7,0.6561898502118627,,,higher for one direction than mixed,,,,,,none: one bootstrap unit
+ibmconsole,iforest,mixed,adig,175,4,median coherence,down,23,6,0.2917088095392733,,,higher for one direction than mixed,,,,,,none: one bootstrap unit
+ibmconsole,iforest,mixed,adig,175,4,median coherence,same,26,5,0.2544524380279903,,,higher for one direction than mixed,,,,,,none: one bootstrap unit
+ibmconsole,iforest,mixed,adig,175,4,median coherence,mixed,28,7,0.25869939561322397,,,higher for one direction than mixed,,,,,,none: one bootstrap unit
+ibmconsole,iforest,mixed,adig,175,4,median spread: drift - incident,class,261,7,-0.019607843137254888,,,drift > incident,0.14705882352941177,0.16666666666666666,0.0,0.0,,none: one bootstrap unit
+ibmconsole,iforest,mixed,adig,175,4,median coherence: drift - incident,class,261,7,0.011237043049896922,,,drift > incident,0.4130248735502472,0.4017878305003503,0.12290502793296089,0.0975609756097561,,none: one bootstrap unit
+ibmconsole,iforest,mixed,adig,175,4,median persistence: drift - incident,class,261,7,1.0,,,drift > incident,5.0,4.0,0.0,0.0,,none: one bootstrap unit
+ibmconsole,iforest,mixed,adig,175,4,median kswin: drift - incident,class,261,7,0.0,,,not stated,0.0,0.0,0.6256983240223464,0.7317073170731707,,none: one bootstrap unit
+ibmconsole,iforest,mixed,adig,175,4,AUC by breadth bin,one_metric,63,7,0.42327365728900257,,,> 0.5,,,,,17.0,none: one bootstrap unit
+ibmconsole,iforest,mixed,adig,175,4,AUC by breadth bin,one_service,66,7,0.47608695652173916,,,> 0.5,,,,,20.0,none: one bootstrap unit
+ibmconsole,iforest,mixed,adig,175,4,AUC by breadth bin,0.1,69,7,0.6124763705103969,,,> 0.5,,,,,23.0,none: one bootstrap unit
+ibmconsole,iforest,mixed,adig,175,4,AUC by breadth bin,0.4,64,7,0.44323671497584544,,,> 0.5,,,,,18.0,none: one bootstrap unit
+ibmconsole,iforest,mixed,adig,175,4,AUC by breadth bin,0.9,68,7,0.5316205533596838,,,> 0.5,,,,,22.0,none: one bootstrap unit
+ibmconsole,iforest,mixed,rawsig,175,4,"spearman(spread, injected share)",all,175,7,0.1060395143126295,,,> 0,,,,,,none: one bootstrap unit
+ibmconsole,iforest,mixed,rawsig,175,4,"spearman(coherence, one direction)",all,175,7,0.18122415699186833,,,> 0 (up/down/same vs mixed),,,,,,none: one bootstrap unit
+ibmconsole,iforest,mixed,rawsig,175,4,median spread,one_metric,34,7,0.3333333333333333,,,rises with breadth,,,,,,none: one bootstrap unit
+ibmconsole,iforest,mixed,rawsig,175,4,median spread,one_service,33,7,0.3333333333333333,,,rises with breadth,,,,,,none: one bootstrap unit
+ibmconsole,iforest,mixed,rawsig,175,4,median spread,0.1,38,7,0.3333333333333333,,,rises with breadth,,,,,,none: one bootstrap unit
+ibmconsole,iforest,mixed,rawsig,175,4,median spread,0.4,29,6,0.38235294117647056,,,rises with breadth,,,,,,none: one bootstrap unit
+ibmconsole,iforest,mixed,rawsig,175,4,median spread,0.9,41,7,0.3333333333333333,,,rises with breadth,,,,,,none: one bootstrap unit
+ibmconsole,iforest,mixed,rawsig,175,4,median coherence,up,98,7,0.35877394139726215,,,higher for one direction than mixed,,,,,,none: one bootstrap unit
+ibmconsole,iforest,mixed,rawsig,175,4,median coherence,down,23,6,0.09028266280883107,,,higher for one direction than mixed,,,,,,none: one bootstrap unit
+ibmconsole,iforest,mixed,rawsig,175,4,median coherence,same,26,5,0.19619300212474153,,,higher for one direction than mixed,,,,,,none: one bootstrap unit
+ibmconsole,iforest,mixed,rawsig,175,4,median coherence,mixed,28,7,0.07626377163731873,,,higher for one direction than mixed,,,,,,none: one bootstrap unit
+ibmconsole,iforest,mixed,rawsig,175,4,median spread: drift - incident,class,261,7,-0.029040404040404033,,,drift > incident,0.3333333333333333,0.36237373737373735,0.0,0.0,,none: one bootstrap unit
+ibmconsole,iforest,mixed,rawsig,175,4,median coherence: drift - incident,class,261,7,0.023471903000805927,,,drift > incident,0.21952549766525215,0.19605359466444622,0.00558659217877095,0.0,,none: one bootstrap unit
+ibmconsole,iforest,mixed,rawsig,175,4,median persistence: drift - incident,class,261,7,1.0,,,drift > incident,5.0,4.0,0.0,0.0,,none: one bootstrap unit
+ibmconsole,iforest,mixed,rawsig,175,4,median kswin: drift - incident,class,261,7,0.0,,,not stated,0.0,0.0,0.7932960893854749,0.7804878048780488,,none: one bootstrap unit
+ibmconsole,iforest,mixed,rawsig,175,4,AUC by breadth bin,one_metric,63,7,0.4731457800511509,,,> 0.5,,,,,17.0,none: one bootstrap unit
+ibmconsole,iforest,mixed,rawsig,175,4,AUC by breadth bin,one_service,66,7,0.45760869565217394,,,> 0.5,,,,,20.0,none: one bootstrap unit
+ibmconsole,iforest,mixed,rawsig,175,4,AUC by breadth bin,0.1,69,7,0.47542533081285443,,,> 0.5,,,,,23.0,none: one bootstrap unit
+ibmconsole,iforest,mixed,rawsig,175,4,AUC by breadth bin,0.4,64,7,0.42391304347826086,,,> 0.5,,,,,18.0,none: one bootstrap unit
+ibmconsole,iforest,mixed,rawsig,175,4,AUC by breadth bin,0.9,68,7,0.5820158102766798,,,> 0.5,,,,,22.0,none: one bootstrap unit

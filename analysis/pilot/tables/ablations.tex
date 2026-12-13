@@ -1,0 +1,54 @@
+\begin{table}
+\caption{PILOT: 1 seed, Exathlon only, ADIG gate under repair (vote fallback) - not results. Ablation and sensitivity studies minus their reference variant, paired over entities.}
+\label{tab:ablations}
+\begin{tabular}{llllllll}
+\toprule
+study & dataset & detector & drift & method & variant & reference & status \\
+\midrule
+ablation\_mask & exathlon & conv\_ae & mixed & adig & nomask & main & missing runs \\
+ablation\_mask & exathlon & conv\_ae & none & adig & nomask & main & missing runs \\
+ablation\_mask & exathlon & iforest & mixed & adig & nomask & main & missing runs \\
+ablation\_mask & exathlon & iforest & none & adig & nomask & main & missing runs \\
+drop\_spread & exathlon & conv\_ae & mixed & adig & frozen-nospread & frozen & missing runs \\
+drop\_spread & exathlon & conv\_ae & none & adig & frozen-nospread & frozen & missing runs \\
+drop\_spread & exathlon & iforest & mixed & adig & frozen-nospread & frozen & missing runs \\
+drop\_spread & exathlon & iforest & none & adig & frozen-nospread & frozen & missing runs \\
+drop\_coherence & exathlon & conv\_ae & mixed & adig & frozen-nocoherence & frozen & missing runs \\
+drop\_coherence & exathlon & conv\_ae & none & adig & frozen-nocoherence & frozen & missing runs \\
+drop\_coherence & exathlon & iforest & mixed & adig & frozen-nocoherence & frozen & missing runs \\
+drop\_coherence & exathlon & iforest & none & adig & frozen-nocoherence & frozen & missing runs \\
+drop\_persistence & exathlon & conv\_ae & mixed & adig & frozen-nopersistence & frozen & missing runs \\
+drop\_persistence & exathlon & conv\_ae & none & adig & frozen-nopersistence & frozen & missing runs \\
+drop\_persistence & exathlon & iforest & mixed & adig & frozen-nopersistence & frozen & missing runs \\
+drop\_persistence & exathlon & iforest & none & adig & frozen-nopersistence & frozen & missing runs \\
+drop\_kswin & exathlon & conv\_ae & mixed & adig & frozen-nokswin & frozen & missing runs \\
+drop\_kswin & exathlon & conv\_ae & none & adig & frozen-nokswin & frozen & missing runs \\
+drop\_kswin & exathlon & iforest & mixed & adig & frozen-nokswin & frozen & missing runs \\
+drop\_kswin & exathlon & iforest & none & adig & frozen-nokswin & frozen & missing runs \\
+sens\_q95 & exathlon & conv\_ae & mixed & no\_retrain & q95 & main & missing runs \\
+sens\_q95 & exathlon & conv\_ae & none & no\_retrain & q95 & main & missing runs \\
+sens\_q95 & exathlon & iforest & mixed & no\_retrain & q95 & main & missing runs \\
+sens\_q95 & exathlon & iforest & none & no\_retrain & q95 & main & missing runs \\
+sens\_q95 & exathlon & conv\_ae & mixed & adig & q95 & main & missing runs \\
+sens\_q95 & exathlon & conv\_ae & none & adig & q95 & main & missing runs \\
+sens\_q95 & exathlon & iforest & mixed & adig & q95 & main & missing runs \\
+sens\_q95 & exathlon & iforest & none & adig & q95 & main & missing runs \\
+sens\_q995 & exathlon & conv\_ae & mixed & no\_retrain & q995 & main & missing runs \\
+sens\_q995 & exathlon & conv\_ae & none & no\_retrain & q995 & main & missing runs \\
+sens\_q995 & exathlon & iforest & mixed & no\_retrain & q995 & main & missing runs \\
+sens\_q995 & exathlon & iforest & none & no\_retrain & q995 & main & missing runs \\
+sens\_q995 & exathlon & conv\_ae & mixed & adig & q995 & main & missing runs \\
+sens\_q995 & exathlon & conv\_ae & none & adig & q995 & main & missing runs \\
+sens\_q995 & exathlon & iforest & mixed & adig & q995 & main & missing runs \\
+sens\_q995 & exathlon & iforest & none & adig & q995 & main & missing runs \\
+sens\_delay3 & exathlon & conv\_ae & mixed & adig & delay3 & main & missing runs \\
+sens\_delay3 & exathlon & conv\_ae & none & adig & delay3 & main & missing runs \\
+sens\_delay3 & exathlon & iforest & mixed & adig & delay3 & main & missing runs \\
+sens\_delay3 & exathlon & iforest & none & adig & delay3 & main & missing runs \\
+sens\_delay12 & exathlon & conv\_ae & mixed & adig & delay12 & main & missing runs \\
+sens\_delay12 & exathlon & conv\_ae & none & adig & delay12 & main & missing runs \\
+sens\_delay12 & exathlon & iforest & mixed & adig & delay12 & main & missing runs \\
+sens\_delay12 & exathlon & iforest & none & adig & delay12 & main & missing runs \\
+\bottomrule
+\end{tabular}
+\end{table}
