@@ -1,0 +1,17 @@
+dataset,detector,gate,against,episodes,spearman
+exathlon,conv_ae,adig,inj_share,49,0.44340570250249034
+exathlon,conv_ae,adig,inj_group_share,49,0.5231733040376172
+exathlon,conv_ae,rawsig,inj_share,49,0.5844762703375017
+exathlon,conv_ae,rawsig,inj_group_share,49,0.7732466365323676
+exathlon,iforest,adig,inj_share,93,0.1561365628073464
+exathlon,iforest,adig,inj_group_share,93,0.28175421031050696
+exathlon,iforest,rawsig,inj_share,93,0.3611223836397526
+exathlon,iforest,rawsig,inj_group_share,93,0.5330922092950966
+ibmconsole,conv_ae,adig,inj_share,89,0.20580524173565332
+ibmconsole,conv_ae,adig,inj_group_share,89,0.2190422696783007
+ibmconsole,conv_ae,rawsig,inj_share,89,0.19083246717711555
+ibmconsole,conv_ae,rawsig,inj_group_share,89,0.15390820204278274
+ibmconsole,iforest,adig,inj_share,175,0.14380292745804457
+ibmconsole,iforest,adig,inj_group_share,175,0.09269417164120279
+ibmconsole,iforest,rawsig,inj_share,175,0.1060395143126295
+ibmconsole,iforest,rawsig,inj_group_share,175,0.07374470918504865

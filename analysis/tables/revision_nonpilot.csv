@@ -1,0 +1,5 @@
+subset,detector,entities,units,drift_episodes,incident_episodes,auc_adig,auc_rawsig,diff
+all units,conv_ae,6,15,11,13,0.6503496503496503,0.3986013986013986,0.2517482517482517
+all units,iforest,6,24,31,25,0.352258064516129,0.37548387096774194,-0.02322580645161293
+"non-pilot traces, seeds 1-4",conv_ae,2,4,2,3,0.8333333333333334,0.0,0.8333333333333334
+"non-pilot traces, seeds 1-4",iforest,2,8,4,8,0.53125,0.375,0.15625

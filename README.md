@@ -171,6 +171,18 @@ Version 1.1.0 fixes how RQ1 reads a baseline's verdict when the window at the de
 verdict of the episode's last alarmed window is kept (`src/metrics.py:episode_scores`). This changes only the accuracy
 columns of `rq1_drift_vs_incident*.csv`; AUCs and all other tables are unchanged.
 
+Version 1.2.0 adds the analyses requested in the external review (Supplementary Section S4 of the paper):
+
+```bash
+PYTHONPATH=. .venv/bin/python -m analysis.revision_extras --jobs 8       # reanalyses of saved runs -> analysis/tables/revision_*.csv
+PYTHONPATH=. .venv/bin/python -m analysis.rcaeval_normalized --jobs 8    # RCAEval, services ranked by mean (about 20 min)
+.venv/bin/python scripts/run_revision.py --grid --workers 6 --mps-slots 2  # 200 reruns -> results/revision/ (about 1.5 h)
+PYTHONPATH=. .venv/bin/python -m analysis.revision_runs --jobs 8         # -> analysis/tables/revision_runs_rq{1,2}.csv
+```
+`scripts/run_revision.py` patches the released code in its own process only (grouped tuning folds, thresholds over
+every 4th window, RawSig on four window statistics) and records the patch in each run's `manifest.json`; the
+short-window IBM runs need no patch. The main grid and its identities are unchanged.
+
 VUS-PR (`src/metrics.py:vus_pr`) uses a buffer of up to window/stride = 4 windows and trapezoids; its values are
 not comparable with those of the TSB-UAD code.
 
