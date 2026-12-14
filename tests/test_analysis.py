@@ -552,3 +552,15 @@ def test_bar_figure_is_printed_at_page_width(tmp_path):
     head = (tmp_path / "f.pdf").read_bytes()
     assert b"/MediaBox [ 0 0 496.8" in head  # 6.9 in wide (the text width)
     assert not A.bar_figure(df.assign(auc=np.nan), "auc", tmp_path / "g.pdf", "t", None)
+
+
+def test_baseline_verdict_holds_through_quiet_windows():
+    """Reviewer M1: a baseline that pages every alarm is an 'incident' classifier; a quiet window inside the
+    episode at the decision age must not turn its verdict into 'none'."""
+    w = pd.DataFrame({"idx": range(6), "retrained": False, "p_drift": np.nan,
+                      "verdict": ["incident", "incident", "none", "none", "none", "none"]})
+    ep = pd.DataFrame({"onset": [0], "last_alarm": [1], "closed_by": ["gap"]})
+    s = M.episode_scores(w, ep, 4, 3)
+    assert s["verdict"].tolist() == ["incident"]
+    r = M.accuracy(["incident", "incident"], ["drift", "incident"])
+    assert r["balanced_accuracy"] == 0.5

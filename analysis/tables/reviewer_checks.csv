@@ -1,0 +1,112 @@
+topic,key,value
+rcaeval,iforest case-seed pairs,1875
+rcaeval,iforest alarm share,0.9626666666666667
+rcaeval,iforest hit1 all,0.3184
+rcaeval,iforest hit1 alarmed,0.33074792243767315
+rcaeval,iforest hit1 root_error_dropped=False (cases 355),0.3233802816901408
+rcaeval,iforest hit1 root_error_dropped=True (cases 20),0.23
+rcaeval,iforest hit3 all,0.5642666666666667
+rcaeval,iforest hit3 alarmed,0.5861495844875346
+rcaeval,iforest hit3 root_error_dropped=False (cases 355),0.5712676056338029
+rcaeval,iforest hit3 root_error_dropped=True (cases 20),0.44
+rcaeval,iforest z_hit1 all,0.5658666666666666
+rcaeval,iforest z_hit1 alarmed,0.5878116343490305
+rcaeval,iforest z_hit1 root_error_dropped=False (cases 355),0.5673239436619718
+rcaeval,iforest z_hit1 root_error_dropped=True (cases 20),0.54
+rcaeval,iforest z_hit3 all,0.7482666666666666
+rcaeval,iforest z_hit3 alarmed,0.7772853185595567
+rcaeval,iforest z_hit3 root_error_dropped=False (cases 355),0.7459154929577465
+rcaeval,iforest z_hit3 root_error_dropped=True (cases 20),0.79
+rcaeval,conv_ae case-seed pairs,1875
+rcaeval,conv_ae alarm share,1.0
+rcaeval,conv_ae hit1 all,0.3061333333333333
+rcaeval,conv_ae hit1 alarmed,0.3061333333333333
+rcaeval,conv_ae hit1 root_error_dropped=False (cases 355),0.312112676056338
+rcaeval,conv_ae hit1 root_error_dropped=True (cases 20),0.2
+rcaeval,conv_ae hit3 all,0.4912
+rcaeval,conv_ae hit3 alarmed,0.4912
+rcaeval,conv_ae hit3 root_error_dropped=False (cases 355),0.49633802816901407
+rcaeval,conv_ae hit3 root_error_dropped=True (cases 20),0.4
+rcaeval,conv_ae z_hit1 all,0.37173333333333336
+rcaeval,conv_ae z_hit1 alarmed,0.37173333333333336
+rcaeval,conv_ae z_hit1 root_error_dropped=False (cases 355),0.37577464788732395
+rcaeval,conv_ae z_hit1 root_error_dropped=True (cases 20),0.3
+rcaeval,conv_ae z_hit3 all,0.5658666666666666
+rcaeval,conv_ae z_hit3 alarmed,0.5658666666666666
+rcaeval,conv_ae z_hit3 root_error_dropped=False (cases 355),0.5673239436619718
+rcaeval,conv_ae z_hit3 root_error_dropped=True (cases 20),0.54
+deletion,iforest k3 relative excess drop q0.1,0.019534446305778268
+deletion,iforest k3 relative excess drop q0.25,0.024015741725526105
+deletion,iforest k3 relative excess drop q0.5,0.03014490220708134
+deletion,iforest k3 relative excess drop q0.75,0.03925045847187664
+deletion,iforest k3 relative excess drop q0.9,0.05068947855929341
+deletion,iforest k3 alarms,1805
+refit,iforest adwin_raw refits,20
+refit,iforest adwin_raw median s,0.08929564600111917
+refit,iforest adwin_raw max s,0.09555812500184402
+refit,iforest every_alarm refits,110
+refit,iforest every_alarm median s,0.1679262915004074
+refit,iforest every_alarm max s,0.2927250829998229
+refit,iforest k_alarms refits,24
+refit,iforest k_alarms median s,0.09122524949998478
+refit,iforest k_alarms max s,0.09645345800163341
+refit,iforest kswin_masked refits,45
+refit,iforest kswin_masked median s,0.09171320799941896
+refit,iforest kswin_masked max s,0.09795075000147335
+refit,iforest kswin_raw refits,52
+refit,iforest kswin_raw median s,0.08919587499985937
+refit,iforest kswin_raw max s,0.0935392920000595
+refit,iforest periodic refits,60
+refit,iforest periodic median s,0.16623385400453117
+refit,iforest periodic max s,0.19448183300119126
+refit,iforest periodic_masked refits,60
+refit,iforest periodic_masked median s,0.1684915000005276
+refit,iforest periodic_masked max s,0.20493429199996172
+refit,iforest shap_drift refits,23
+refit,iforest shap_drift median s,0.09124049999809358
+refit,iforest shap_drift max s,0.09865395800079568
+refit,conv_ae adig refits,1
+refit,conv_ae adig median s,0.2336598750007397
+refit,conv_ae adig max s,0.2336598750007397
+refit,conv_ae adwin_raw refits,20
+refit,conv_ae adwin_raw median s,0.21356312449825055
+refit,conv_ae adwin_raw max s,0.25996591600051033
+refit,conv_ae every_alarm refits,167
+refit,conv_ae every_alarm median s,1.0189163750001171
+refit,conv_ae every_alarm max s,1.1254635000004782
+refit,conv_ae k_alarms refits,32
+refit,conv_ae k_alarms median s,0.22061791700070899
+refit,conv_ae k_alarms max s,0.2512824590012315
+refit,conv_ae kswin_masked refits,48
+refit,conv_ae kswin_masked median s,0.21797597899967514
+refit,conv_ae kswin_masked max s,0.27760208399922703
+refit,conv_ae kswin_raw refits,52
+refit,conv_ae kswin_raw median s,0.21092933350155363
+refit,conv_ae kswin_raw max s,0.25430491699808044
+refit,conv_ae periodic refits,60
+refit,conv_ae periodic median s,1.0909926669992274
+refit,conv_ae periodic max s,1.1988769169984153
+refit,conv_ae periodic_masked refits,60
+refit,conv_ae periodic_masked median s,1.003226437498597
+refit,conv_ae periodic_masked max s,1.1777071249998698
+refit,conv_ae shap_drift refits,22
+refit,conv_ae shap_drift median s,0.22758377050013223
+refit,conv_ae shap_drift max s,0.24849554199681734
+requests,exathlon iforest requested / refitted / pending at end,31 / 17 / 3
+requests,exathlon conv_ae requested / refitted / pending at end,12 / 7 / 2
+requests,ibmconsole iforest requested / refitted / pending at end,113 / 52 / 8
+requests,ibmconsole conv_ae requested / refitted / pending at end,73 / 43 / 4
+requests,mscloud iforest requested / refitted / pending at end,30 / 25 / 1
+requests,mscloud conv_ae requested / refitted / pending at end,14 / 9 / 0
+requests,nab iforest requested / refitted / pending at end,4 / 2 / 2
+requests,nab conv_ae requested / refitted / pending at end,4 / 3 / 1
+calib,exathlon calibration windows min / median / max,105 / 105 / 114
+calib,ibmconsole calibration windows min / median / max,489 / 489 / 489
+calib,mscloud calibration windows min / median / max,74 / 195 / 249
+calib,nab calibration windows min / median / max,47 / 106 / 280
+truth,exathlon iforest episodes per seed by truth at decision,"drift 21.2, neither 21.0, incident 10.4"
+truth,exathlon conv_ae episodes per seed by truth at decision,"neither 18.2, drift 13.0, incident 7.4"
+truth,ibmconsole iforest episodes per seed by truth at decision,"neither 281.4, drift 35.8, downtime 21.6, incident 16.4"
+truth,ibmconsole conv_ae episodes per seed by truth at decision,"neither 152.0, drift 19.6, downtime 9.2, incident 7.6"
+labels,exathlon trace-level labels,47
+labels,"exathlon distinct (start, end) events",44

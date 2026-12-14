@@ -162,9 +162,14 @@ at once.
 ```bash
 nice .venv/bin/python -m analysis.make_all          # refuses while required runs are missing or stale
 .venv/bin/python -I paper/tables/build.py           # analysis/tables/*.csv -> paper/tables/*.tex
+.venv/bin/python -I -m analysis.reviewer_checks     # extra figures for the revision -> analysis/tables/reviewer_checks.csv
 ```
 `make_all` writes `analysis/tables/*.csv`, `analysis/figures/*.pdf` and `coverage.csv` (state of every run). With
 `--partial` or `--draft DIR` it writes marked provisional outputs instead.
+
+Version 1.1.0 fixes how RQ1 reads a baseline's verdict when the window at the decision age is quiet: the
+verdict of the episode's last alarmed window is kept (`src/metrics.py:episode_scores`). This changes only the accuracy
+columns of `rq1_drift_vs_incident*.csv`; AUCs and all other tables are unchanged.
 
 VUS-PR (`src/metrics.py:vus_pr`) uses a buffer of up to window/stride = 4 windows and trapezoids; its values are
 not comparable with those of the TSB-UAD code.

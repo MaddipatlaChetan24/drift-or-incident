@@ -300,6 +300,10 @@ def episode_scores(windows: pd.DataFrame, episodes: pd.DataFrame, age: int, gap:
             status = "end_of_stream"
         else:
             p, verdict = float(w.at[at, "p_drift"]), w.at[at, "verdict"]
+            if verdict == "none":  # a quiet window inside the episode: keep the verdict of its last alarmed window
+                seen = w.loc[e.onset:at, "verdict"]
+                seen = seen[seen != "none"]
+                verdict = seen.iloc[-1] if len(seen) else "none"
             status = "undecided" if verdict == "undecided" else "scored" if np.isfinite(p) else "no_score"
         out.append(dict(onset=e.onset, decision_idx=at, p_drift=p, verdict=verdict, status=status))
     return pd.DataFrame(out, columns=["onset", "decision_idx", "p_drift", "verdict", "status"])

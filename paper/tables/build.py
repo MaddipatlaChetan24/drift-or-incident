@@ -138,7 +138,29 @@ def c_multiplicity(df):
 
 lead = lambda d: d[d["dataset"].isin(A.LEAD_ONLY)]  # noqa: E731
 second = lambda d: d[d["dataset"].isin(A.SECONDARY)]  # noqa: E731
-abl = lambda d, kind: A.c_ablations(d, kind)  # noqa: E731
+# Reviewer M19: name each contrast (variant minus reference) instead of the bare method.
+abl = lambda d, kind: A.c_ablations(d.assign(method=d["method"] + " " + d["variant"] + " minus " + d["method"] + " "  # noqa: E731
+                                             + d["reference"]), kind)
+
+
+def c_headline(df):
+    """A.c_headline with the reviewer's denominators (M3, M4): the mean of per-entity AUC differences with the
+    entities it rests on, and seeds with an AUC / seeds with a fitted gate / seeds run."""
+    if "truth_basis" not in df:
+        df = df.assign(truth_basis=A.TRUTH_PRIMARY)
+    n = lambda r, c, f="{:.1f}": f.format(r[c]) if c in r and pd.notna(r[c]) else "--"  # noqa: E731
+    runs = len(A.load_grid(A.GRID)["seeds"])
+    return A._rows(df.sort_values(["drift", "detector", "dataset", "truth_basis"]), {
+        "Detector": "detector", "Dataset": "dataset", "Drift": "drift", "Truth": "truth_basis",
+        "AUC(ADIG) - AUC(RawSig)": lambda r: fmt(r, "auc_diff"),
+        "AUC ADIG": lambda r: fmt(r, "auc_adig"), "AUC RawSig": lambda r: fmt(r, "auc_rawsig"),
+        "Entity mean diff (n)": lambda r: f"{fmt(r, 'entity_auc_diff_mean')} ({n(r, 'entities_auc_defined', '{:.0f}')})",
+        "Entities": "n_entities", "Scored units": "scored_entity_seeds",
+        "Drift / incident eps. per seed": lambda r: f"{n(r, 'drift_episodes_scored_per_seed')} / "
+                                                    f"{n(r, 'incident_episodes_scored_per_seed')}",
+        "Seeds: AUC / fitted / run": lambda r: f"{n(r, 'seeds_auc_defined', '{:.0f}')} / {n(r, 'seeds', '{:.0f}')} / {runs}",
+        "Sign-flip p": lambda r: n(r, "signflip_p", "{:.2f}"),
+        "Undecided ADIG / RawSig": lambda r: f"{r['undecided_share_adig']:.2f} / {r['undecided_share_rawsig']:.2f}"})
 
 # (output name, source csv, function, caption)
 TABLES = [
@@ -172,7 +194,7 @@ TABLES = [
     ("rq2_absorbed_normal", "rq2_absorbed_normal", lambda d: A.c_absorbed(d, A.LEAD_ONLY),
      "Absorbed incidents on units where no retraining neither floods nor stays silent (secondary analysis). Cell as "
      "in the lead-dataset table."),
-    ("rq1_headline", "rq1_headline", A.c_headline,
+    ("rq1_headline", "rq1_headline", c_headline,
      "Headline test: AUC of ADIG without change alignment minus AUC of RawSig, on the same episodes of a frozen "
      "detector. Only entity-seed units whose gate pool held five episodes of each class are scored; the others are "
      "counted. Truth: episode class at the verdict (pre-specified primary) or over the whole episode (sensitivity). "
@@ -180,7 +202,7 @@ TABLES = [
      "seed mean averages only these. Sign-flip p: exact permutation check over per-entity AUC differences, not a "
      "primary test; with n entities it cannot go below 2/2^n; not shown for IBM Console and the pooled rows, whose "
      "units are not independent. Undecided: share of episodes without a verdict."),
-    ("rq1_headline_normal", "rq1_headline_normal", A.c_headline,
+    ("rq1_headline_normal", "rq1_headline_normal", c_headline,
      "Headline test on units where no retraining neither floods nor stays silent (secondary analysis)."),
     ("rq1_drift_vs_incident", "rq1_drift_vs_incident", lambda d: A.c_rq1(lead(d)),
      "Drift (positive class) against incident episodes, frozen detector, mixed drift scenario, lead datasets. ADIG "
@@ -251,6 +273,22 @@ TABLES = [
      "seed (or in at least one seed). Flooding: more than half of the stream windows alarm (mean over seeds). "
      "Median alarm share: median over entities of the share of stream windows in alarm."),
 ]
+
+
+# Reviewer round (2026-12-14): caption corrections, applied to the assembled captions.
+CAPTION_FIX = {
+    "rq1_headline": ("AUC ADIG, AUC RawSig: each gate alone on the same units. Seeds with AUC: of the seeds with a scored unit; the seed mean averages only these.",
+                     "AUC ADIG, AUC RawSig: each gate alone on the same units, pooled over entities whose gates have different scales. Entity mean diff (n): mean of per-entity AUC differences, each entity weighted equally with its episodes pooled over the seeds both gates scored, and the number of entities with both classes. Scored units: entity-seed units with a fitted gate. Seeds: seeds with a defined AUC / seeds with a fitted gate in at least one entity / seeds run; the seed mean averages only the first. Bootstrap replicates with an undefined AUC are dropped."),
+    "rq3_rcaeval": ("The zscore rows rank the first window wholly after the labeled fault start without any detector (oracle-timed).",
+                    "Cases: case-seed pairs are averaged within a case; a case with no alarm counts as a miss for both the attribution and the same-window z ranking (the Isolation Forest alarmed in 0.96 of the case-seed pairs, the autoencoder in all). The zscore rows rank the first window wholly after the labeled fault start without any detector (oracle-timed): a timing reference, not an upper bound."),
+    "ablations": ("Ablations minus their reference, lead datasets, mixed drift scenario. nomask: ADIG without masking against ADIG; frozen-no*: ADIG on a frozen detector without one gate input against ADIG with all inputs.",
+                  "Ablations, lead datasets, mixed drift scenario. Each row is a contrast, variant minus reference: adig nomask minus adig main is ADIG without masking against ADIG, both adapting; adig frozen-no* minus adig frozen is ADIG on a frozen detector (no refits; F1 from its frozen paging decisions) without one gate input against the same with all inputs. Change alignment has no row: it is never defined on Exathlon, and on IBM Console its effect is the comparison of ADIG with and without it on the frozen detector, given in the Results (an AUC change of about 0.01)."),
+    "rq1_drift_vs_incident": ("Drift (positive class) against incident episodes, frozen detector, mixed drift scenario, lead datasets.",
+                              "Drift (positive class) against incident episodes, frozen detector, mixed drift scenario, lead datasets. Each method's verdict is read at the decision age; a baseline that pages every alarm keeps the verdict of its last alarmed window, so no retraining is an always-incident classifier, with balanced accuracy 0.5 wherever both classes occur. An episode cut off by the end of the stream before its verdict was due has no verdict and counts as wrong for every method (3 incident episodes on Exathlon with the Isolation Forest over five seeds, hence 0.47 there). Accuracy pools episodes over entities within a seed and averages over seeds."),
+}
+TABLES = [(n, src, f, cap.replace(*CAPTION_FIX[n]) if n in CAPTION_FIX else cap) for n, src, f, cap in TABLES]
+for _n, (_old, _new) in CAPTION_FIX.items():
+    assert any(n == _n and _new in cap for n, _, _, cap in TABLES), _n
 
 
 def kswin_missing(df):
@@ -406,8 +444,11 @@ def render(t: pd.DataFrame, name: str, caption: str, part: int = 0) -> str:
             out.append("{\\normalsize\\noindent\\textbf{Table~\\thetable.} (continued)\\par\\medskip}")
         else:
             out += [f"\\caption{{{cap}}}", f"\\label{{tab:{name}}}"]
-        out += ["\\begin{tabular*}{\\textwidth}{@{\\extracolsep{\\fill}}" + "l" * ncol + "@{}}", "\\toprule", *hdr,
-                "\\midrule", *ch, "\\bottomrule", "\\end{tabular*}", "\\end{table}"]
+        if ncol >= 10:  # too wide for the page at natural width: scale it down to the text width
+            top, bot = "\\resizebox{\\textwidth}{!}{\\begin{tabular}{" + "l" * ncol + "}", "\\end{tabular}}"
+        else:
+            top, bot = "\\begin{tabular*}{\\textwidth}{@{\\extracolsep{\\fill}}" + "l" * ncol + "@{}}", "\\end{tabular*}"
+        out += [top, "\\toprule", *hdr, "\\midrule", *ch, "\\bottomrule", bot, "\\end{table}"]
     return "\n".join(out) + "\n"
 
 
