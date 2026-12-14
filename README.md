@@ -3,7 +3,7 @@
 Code, configurations and analysis for the paper of the same name (Frontiers in High Performance Computing).
 Every number in the paper comes from files written by the commands below.
 
-Code licence: MIT (see `LICENSE`). Dataset licences are listed at the end; they bind the derived files too. Archived on Zenodo: https://doi.org/10.5281/zenodo.25142092 (v1.0.0).
+Code licence: MIT (see `LICENSE`). Dataset licences are listed at the end; they bind the derived files too. Archived on Zenodo: https://doi.org/10.5281/zenodo.25142091 (all versions; latest v1.2.0).
 
 All commands run from the repository root. The folder name may contain a space, so keep paths quoted.
 
