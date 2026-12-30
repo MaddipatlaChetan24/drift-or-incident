@@ -1,0 +1,14 @@
+# Coordinated benign drift (scripts/coupled_drift.py), used by scripts/run_revision2.py. Rows, not minutes.
+coupled:
+  kind: coupled
+  guard_before: 32
+  guard_after: 400
+  common:
+    types: [coupled_shift, rollout]
+    shift_sd: [0.75, 4.0]        # of the strongest mover, in training standard deviations
+    sign: [up, down]
+    ramp_rows: [0, 40]
+    stage_rows: [16, 40]         # rows between rollout stages: canary, a third, all
+    hold_rows: [48, 120]
+  calibration: {events: 4, persistence: [temporary], ramp_rows: [0, 16], stage_rows: [8, 16], hold_rows: [24, 64]}
+  streaming: {events: 6, persistence: [permanent, temporary]}

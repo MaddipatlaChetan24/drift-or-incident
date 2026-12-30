@@ -1296,7 +1296,7 @@ MARKERS = ["o", "s", "^", "v", "D", "P", "X", "<", ">", "p", "h", "*"]
 
 def bar_figure(df: pd.DataFrame, metric: str, path: Path, title: str, label: str | None) -> bool:
     """Point-and-interval plot printed at FIG_WIDTH: one panel per dataset (and drift scenario, when several),
-    two per row, lettered (a), (b), ...; detectors on the x axis; each method a colour + marker, offset side by side,
+    two per row, lettered (A), (B), ...; detectors on the x axis; each method a colour + marker, offset side by side,
     with its 95% interval; one shared legend centred below the panels."""
     import matplotlib
     matplotlib.use("pdf")
@@ -1329,7 +1329,7 @@ def bar_figure(df: pd.DataFrame, metric: str, path: Path, title: str, label: str
                             markeredgecolor="black", markeredgewidth=0.4, elinewidth=0.9, capsize=2, label=m)
             ax.set_xticks(range(len(dets)), [FIG_NAMES.get(d, d) for d in dets])
             ax.set_xlim(-0.6, len(dets) - 0.4)
-            ax.set_title(f"({chr(97 + k)}) " + ", ".join(FIG_NAMES.get(x, x) for x in key))
+            ax.set_title(f"({chr(65 + k)}) " + ", ".join(FIG_NAMES.get(x, x) for x in key))
             ax.set_ylabel(FIG_METRIC.get(metric, metric.replace("_", " ")))
             ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:g}"))  # always 0.5, never .5
             ax.grid(linewidth=0.4, alpha=0.5)

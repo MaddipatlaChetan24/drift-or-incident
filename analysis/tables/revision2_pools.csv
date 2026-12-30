@@ -1,0 +1,25 @@
+condition,dataset,detector,units,drift_min,drift_median,drift_max,incident_min,incident_median,incident_max
+margin 0 (paper),exathlon,conv_ae,50,0,15.0,29,0,3.0,8
+margin 0 (paper),exathlon,iforest,50,0,24.0,48,0,6.0,11
+margin 0 (paper),ibmconsole,conv_ae,35,1,6.0,6,5,6.0,7
+margin 0 (paper),ibmconsole,iforest,35,4,5.0,7,6,7.0,9
+margin 0.5,exathlon,conv_ae,50,0,11.0,29,0,3.0,8
+margin 0.5,exathlon,iforest,50,0,13.0,31,0,5.0,10
+margin 0.5,ibmconsole,conv_ae,35,0,2.0,6,2,2.0,2
+margin 0.5,ibmconsole,iforest,35,1,2.0,3,2,3.0,4
+margin 1,exathlon,conv_ae,50,0,12.0,22,0,3.0,7
+margin 1,exathlon,iforest,50,0,5.0,22,0,4.0,10
+margin 1,ibmconsole,conv_ae,35,0,1.0,5,1,1.0,1
+margin 1,ibmconsole,iforest,35,0,1.0,1,1,1.0,1
+margin 2,exathlon,conv_ae,50,0,9.0,19,0,1.0,6
+margin 2,exathlon,iforest,50,0,2.0,16,0,0.0,18
+margin 2,ibmconsole,conv_ae,35,0,1.0,3,1,1.0,2
+margin 2,ibmconsole,iforest,35,0,0.0,0,1,1.0,1
+"coordinated, margin 0",exathlon,conv_ae,50,0,20.0,39,0,4.0,7
+"coordinated, margin 0",exathlon,iforest,50,2,33.0,55,0,3.0,8
+"coordinated, margin 0",ibmconsole,conv_ae,35,6,8.0,9,5,5.0,7
+"coordinated, margin 0",ibmconsole,iforest,35,15,18.0,21,5,7.0,9
+"coordinated, margin 1",exathlon,conv_ae,50,0,16.0,33,0,2.0,8
+"coordinated, margin 1",exathlon,iforest,50,0,20.0,45,0,3.0,11
+"coordinated, margin 1",ibmconsole,conv_ae,35,3,4.0,5,1,1.0,1
+"coordinated, margin 1",ibmconsole,iforest,35,6,8.0,9,1,1.0,1

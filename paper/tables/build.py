@@ -31,6 +31,8 @@ HEAD = {"False pages/day after change": "False pages/day", "Median page delay (m
 KEY = "IF: Isolation Forest (TreeSHAP); AE: convolutional autoencoder (reconstruction error)."
 CI = ("Brackets: 95\\% entity-bootstrap interval; none for IBM Console (one bootstrap unit), for fewer than five "
       "units, or where undefined.")
+CI_SUPP = ("Brackets: 95\\% interval on entity bootstrap; none for IBM Console (single bootstrap unit), fewer than five "
+           "units, or where not defined.")
 
 
 def num(x: float, d: int) -> str:
@@ -162,6 +164,80 @@ def c_headline(df):
         "Sign-flip p": lambda r: n(r, "signflip_p", "{:.2f}"),
         "Undecided ADIG / RawSig": lambda r: f"{r['undecided_share_adig']:.2f} / {r['undecided_share_rawsig']:.2f}"})
 
+one = lambda r, c: "--" if pd.isna(r[c]) else f"{r[c]:.1f}"  # noqa: E731
+FRESH = lambda r: "--" if pd.isna(r["lost"]) else (f"{r['absorbed']:.1f} / {r['suppressed']:.1f} / {r['lost']:.1f} "  # noqa: E731
+                                                  f"of {r['fresh_caught']:.1f}")
+GATE_NAMES = {"5 (paper)": "5 (main setting)", "2, threshold 0.5": "2, gate threshold 0.5", "5, threshold 0.5": "5, gate threshold 0.5",
+              "5, coordinated": "5, coordinated drift", "2, coordinated": "2, coordinated drift"}
+COND_NAMES = {"margin 0 (paper)": "margin 0 (main setting)", "paper": "main setting", "minimum 3": "minimum 3 episodes",
+              "minimum 2": "minimum 2 episodes", "coordinated": "coordinated drift"}
+
+
+def cond_name(v: str) -> str:
+    return COND_NAMES.get(v, v.replace("coordinated, ", "coordinated drift, "))
+
+
+def c_gate(df, keep=None):
+    df = df[df["minimum"].isin(keep)] if keep else df
+    order = list(dict.fromkeys(df["minimum"]))
+    df = df.sort_values(["dataset", "detector", "minimum"], key=lambda c: c.map(order.index) if c.name == "minimum" else c)
+    return A._rows(df, {
+        "Dataset": "dataset", "Detector": "detector", "Minimum episodes per class": lambda r: GATE_NAMES.get(r["minimum"], r["minimum"]),
+        "Units without a fitted gate": lambda r: f"{r['units_unfitted']} of {r['units']}",
+        "Undecided episodes": lambda r: one(r, "undecided"), "Refits per unit": lambda r: one(r, "refits_per_unit"),
+        "Drift judged drift": lambda r: f"{r['drift_judged_drift']:.1f} of {r['drift_fitted']:.1f}",
+        "Incidents judged drift": lambda r: f"{r['incident_judged_drift']:.1f} of {r['incident_fitted']:.1f}",
+        "Fresh incidents absorbed / suppressed / lost": FRESH})
+
+
+def c_conditions(df, methods=("adig",)):
+    fit = pd.read_csv(ROOT / "analysis/tables/revision2_auc.csv").set_index(["condition", "dataset", "detector"])["units_fitted"]
+    auc = {"margin 0 (paper)": "paper", "coordinated, margin 0": "coordinated"}
+    ref = df[df["method"] == "no_retrain"].set_index(["condition", "dataset", "detector"])["false_pages_per_day_change"]
+    key = lambda r: (r["condition"], r["dataset"], r["detector"])  # noqa: E731
+    order = list(dict.fromkeys(df["condition"]))
+    d = df[df["method"].isin(methods)].sort_values(["dataset", "detector", "condition", "method"],
+                                                   key=lambda c: c.map(order.index) if c.name == "condition" else c)
+    cols = {"Dataset": "dataset", "Detector": "detector", "Condition": lambda r: cond_name(r["condition"])}
+    if len(methods) > 1:
+        cols["Method"] = "method"
+    else:
+        cols |= {"Units flooding / silent": lambda r: f"{r['units_flooding']} / {r['units_silent']} of {r['units']}",
+                 "Units with a fitted gate": lambda r: f"{fit[(auc.get(r['condition'], r['condition']), r['dataset'], r['detector'])]}"}
+    return A._rows(d, cols | {
+        "False pages/day, no retraining": lambda r: f"{ref[key(r)]:.2f}",
+        "Diff. false pages/day": lambda r: fmt(r, "false_pages_per_day_change_diff"),
+        "Diff. paged share": lambda r: fmt(r, "paged_normal_share_change_diff"),
+        "Fresh incidents absorbed / suppressed / lost": FRESH})
+
+
+def c_auc(df):
+    n = lambda r, c, d=2: "--" if pd.isna(r[c]) else f"{r[c]:.{d}f}"  # noqa: E731
+    order = list(dict.fromkeys(df["condition"]))
+    df = df.sort_values(["dataset", "detector", "condition"], key=lambda c: c.map(order.index) if c.name == "condition" else c)
+    return A._rows(df, {
+        "Dataset": "dataset", "Detector": "detector", "Condition": lambda r: cond_name(r["condition"]),
+        "Fitted units": lambda r: f"{r['units_fitted']} of {r['units']}",
+        "Drift / incident eps., all seeds": lambda r: f"{n(r, 'drift_total', 0)} / {n(r, 'incident_total', 0)}",
+        "Chance SD": lambda r: n(r, "chance_sd"), "AUC(ADIG)": lambda r: n(r, "auc_adig"), "AUC(RawSig)": lambda r: n(r, "auc_rawsig"),
+        "Difference": lambda r: fmt(r, "auc_diff"),
+        "Sign-flip p (lowest possible)": lambda r: "--" if pd.isna(r["signflip_p"]) else f"{n(r, 'signflip_p')} ({n(r, 'signflip_min_p')})",
+        "Holm p": lambda r: n(r, "signflip_p_holm")})
+
+
+def c_fitted(df):
+    return A._rows(df.sort_values(["dataset", "detector"], kind="stable"), {
+        "Dataset": "dataset", "Detector": "detector", "Minimum episodes per class": lambda r: GATE_NAMES.get(r["minimum"], r["minimum"]),
+        "Gate": "gate", "Units": "units", "False pages/day, no retraining": lambda r: f"{r['no_retrain_false_pages_per_day_change']:.2f}",
+        "Diff. false pages/day": lambda r: fmt(r, "false_pages_per_day_change_diff"),
+        "Diff. paged share": lambda r: fmt(r, "paged_normal_share_change_diff"),
+        "Fresh incidents absorbed / suppressed / lost": FRESH})
+
+
+COUNTS = ("Fresh incidents: those that no retraining under the same detector threshold paged while no page was running; "
+          "absorbed, suppressed and lost for any reason, of all fresh ones. Counts are means per seed, summed over units.")
+MARGIN = ("Margin k: every alarm threshold is raised to t + k(t - median), with t the 0.99 order statistic of the calibration "
+          "scores and the median of the same scores.")
 # (output name, source csv, function, caption)
 TABLES = [
     ("detection", "detection", lambda d: A.c_detection(d, A.LEAD_ONLY),
@@ -197,11 +273,11 @@ TABLES = [
     ("rq1_headline", "rq1_headline", c_headline,
      "Headline test: AUC of ADIG without change alignment minus AUC of RawSig, on the same episodes of a frozen "
      "detector. Only entity-seed units whose gate pool held five episodes of each class are scored; the others are "
-     "counted. Truth: episode class at the verdict (pre-specified primary) or over the whole episode (sensitivity). "
+     "counted. Truth: episode class at the verdict (primary) or over the whole episode (sensitivity). "
      "AUC ADIG, AUC RawSig: each gate alone on the same units. Seeds with AUC: of the seeds with a scored unit; the "
-     "seed mean averages only these. Sign-flip p: exact permutation check over per-entity AUC differences, not a "
-     "primary test; with n entities it cannot go below 2/2^n; not shown for IBM Console and the pooled rows, whose "
-     "units are not independent. Undecided: share of episodes without a verdict."),
+     "seed mean averages only these. Sign-flip p-value: exact permutation test of the difference in AUCs for each entity, not the main test; "
+     "with n entities, it cannot be less than 2/2^n; not computed for IBM Console and for the combined rows "
+     "since their samples are not independent. Undecided: share of episodes without a verdict."),
     ("rq1_headline_normal", "rq1_headline_normal", c_headline,
      "Headline test on units where no retraining neither floods nor stays silent (secondary analysis)."),
     ("rq1_drift_vs_incident", "rq1_drift_vs_incident", lambda d: A.c_rq1(lead(d)),
@@ -229,8 +305,8 @@ TABLES = [
      "Ablations minus their reference, lead datasets, mixed drift scenario. nomask: ADIG without masking against "
      "ADIG; frozen-no*: ADIG on a frozen detector without one gate input against ADIG with all inputs."),
     ("ablations_secondary", "ablations", lambda d: abl(second(d), "ablation"),
-     "Ablations minus their reference, univariate secondary datasets. Spread and coherence are undefined on one "
-     "metric, so dropping them changes nothing."),
+     "Ablations minus their reference, univariate secondary datasets. Since spread and coherence lack definition "
+     "with respect to one metric, their omission changes nothing."),
     ("sensitivity", "ablations", lambda d: abl(d, "sensitivity"),
      "Threshold quantile (0.95, 0.995) and decision age (3, 12 windows) minus the main setting (0.99, 6 windows), "
      "mixed drift scenario."),
@@ -239,7 +315,7 @@ TABLES = [
      "the window at which every verdict is read. After change: the period counted as after an injected change (50 "
      "windows). Injected ramp and hold: mixed scenario, test stream. Load ramps are not injected into Exathlon."),
     ("construct_validity", "construct_validity", c_construct,
-     "Do the signature features track what was injected? Headline variant (frozen detector, no change alignment), "
+     "Signature characteristics: Do they trace the injection? Headline variant (frozen detector, no change alignment), "
      "lead datasets, mixed scenario. Spearman correlation of spread with the injected share of metrics, and of "
      "coherence with a one-direction change (up, down or same, against mixed), over drift episodes caused by one "
      "injection; and the difference of class medians, drift minus incident. The hypothesis expects all of them to "
@@ -247,7 +323,7 @@ TABLES = [
      "IBM Console."),
     ("posthoc_thr50", "posthoc_thr50", c_posthoc,
      "Post hoc, exploratory: ADIG with the gate threshold set to 0.5, decided after all main results were seen, with "
-     "its reference (main: the pre-specified rule; for the no-masking study, the 0.5 variant with masking). "
+     "its reference (main: the default rule; for the no-masking study, the 0.5 variant with masking). "
      "Absorbed counts are per seed; the all-incident basis includes incidents under a running page."),
     ("effects_nonzero", "effects_nonzero", A.c_effects,
      "Every ablation, sensitivity and post-hoc difference whose 95% entity-bootstrap interval excludes zero (none "
@@ -265,20 +341,48 @@ TABLES = [
      "median over entities."),
     ("multiplicity", "multiplicity", c_multiplicity,
      "Number of 95% intervals computed per family and how many exclude zero. None is adjusted for multiplicity; "
-     "all but the pre-specified headline are exploratory."),
+     "all but the headline are exploratory."),
     ("kswin_missing", "kswin_missing", None,
      "Share of drift and incident episodes (frozen detector) whose KSWIN flag was missing, lead datasets."),
     ("alarm_behaviour", "alarm_behaviour", A.c_behaviour,
-     "Alarm behaviour of the base detectors without retraining at the 0.99 quantile. Never alarm: no alarm in any "
+     "Alarm behavior of the base detectors without retraining at the 0.99 quantile. Never alarm: no alarm in any "
      "seed (or in at least one seed). Flooding: more than half of the stream windows alarm (mean over seeds). "
      "Median alarm share: median over entities of the share of stream windows in alarm."),
+    ("revision_gate", "revision2_gate", lambda d: c_gate(d, ["5 (paper)", "3", "2", "2, threshold 0.5", "5, coordinated"]),
+     "What the gate did, by the minimum number of pooled episodes per class that it needs before it is fitted (ADIG, five "
+     "seeds; a unit is one entity in one seed). Units without a fitted gate never adapt. Undecided: episodes with fewer "
+     "than two defined signature features. Drift and incidents judged drift: episodes on units with a fitted gate. "
+     "Gate threshold 0.5: drift is called above 0.5 instead of above every pooled incident. Coordinated drift: "
+     "coordinated scenario instead of the mixed one. " + COUNTS),
+    ("revision_conditions", "revision2_conditions", c_conditions,
+     "Operating conditions: ADIG minus no retraining at stricter detector thresholds and under coordinated drift. " + MARGIN +
+     " Flooding: more than half of the stream windows in alarm without retraining; silent: no alarm. False pages and paged "
+     "share: in the period after an injected change. " + COUNTS),
+    ("revision_auc", "revision2_auc", lambda d: c_auc(d[d["dataset"] == "exathlon"]),
+     "Robustness of the headline AUC comparison on Exathlon to tuning, sample size and operating condition (frozen "
+     "detector, no change alignment). Each row changes one part of the main setting unless two are named. Chance SD: "
+     "standard deviation of the AUC of a score that carries no information, at the pooled episode counts and with "
+     "independent episodes. Sign-flip p: exact test over entities, with the lowest value it can take at that number of "
+     "entities. Holm p: adjusted over all rows with a p-value. " + MARGIN),
+    ("revision_auc_all", "revision2_auc", lambda d: c_auc(d[d["dataset"] == "ibmconsole"]),
+     "Robustness of the headline AUC comparison on IBM Console (frozen detector, no change alignment), as in the Exathlon "
+     "table of the main text. No interval or p-value is given, because the data centers share their incidents."),
+    ("revision_gate_all", "revision2_gate", lambda d: c_gate(d, ["5, threshold 0.5", "2, coordinated"]),
+     "What the gate did under the two settings that the main-text table leaves out. Columns as there. " + COUNTS),
+    ("revision_fitted", "revision2_fitted", c_fitted,
+     "ADIG minus no retraining on the same units, split by whether ADIG's gate was fitted. False pages and paged share: in "
+     "the period after an injected change. " + COUNTS),
+    ("revision_policies", "revision2_conditions",
+     lambda d: c_conditions(d[d["condition"].isin(["margin 1", "coordinated, margin 0"])],
+                            ("adig", "every_alarm", "k_window_page", "kswin_raw", "periodic")),
+     "All policies run under the additional conditions, minus no retraining. " + MARGIN + " " + COUNTS),
 ]
 
 
-# Reviewer round (2026-12-14): caption corrections, applied to the assembled captions.
+# Reviewer round: caption corrections, applied to the assembled captions.
 CAPTION_FIX = {
     "rq1_headline": ("AUC ADIG, AUC RawSig: each gate alone on the same units. Seeds with AUC: of the seeds with a scored unit; the seed mean averages only these.",
-                     "AUC ADIG, AUC RawSig: each gate alone on the same units, pooled over entities whose gates have different scales. Entity mean diff (n): mean of per-entity AUC differences, each entity weighted equally with its episodes pooled over the seeds both gates scored, and the number of entities with both classes. Scored units: entity-seed units with a fitted gate. Seeds: seeds with a defined AUC / seeds with a fitted gate in at least one entity / seeds run; the seed mean averages only the first. Bootstrap replicates with an undefined AUC are dropped."),
+                     "AUC ADIG, AUC RawSig: each gate alone on the same units, pooled over entities whose gates have different scales. Entity mean diff (n): mean of per-entity AUC differences, each entity weighted equally with its episodes pooled over the seeds both gates scored, and the number of entities with both classes. Scored units: entity-seed units with a fitted gate. Seeds: seeds with a defined AUC / seeds with a fitted gate in at least one entity / seeds run; the seed mean averages only the first. Bootstrap replications with undefined AUCs are excluded."),
     "rq3_rcaeval": ("The zscore rows rank the first window wholly after the labeled fault start without any detector (oracle-timed).",
                     "Cases: case-seed pairs are averaged within a case; a case with no alarm counts as a miss for both the attribution and the same-window z ranking (the Isolation Forest alarmed in 0.96 of the case-seed pairs, the autoencoder in all). The zscore rows rank the first window wholly after the labeled fault start without any detector (oracle-timed): a timing reference, not an upper bound."),
     "ablations": ("Ablations minus their reference, lead datasets, mixed drift scenario. nomask: ADIG without masking against ADIG; frozen-no*: ADIG on a frozen detector without one gate input against ADIG with all inputs.",
@@ -305,10 +409,13 @@ def rcaeval_fault(df):
 # Layout as in the author's earlier Frontiers article: caption above, booktabs rules, footnotesize (scriptsize only where
 # a table is otherwise wider than the text, found with paper/tables/measure.py), no shrinking. Interval bounds go on a
 # second line, detectors sit side by side, and dataset (or study) names become section rows instead of a column.
-SCRIPTSIZE = set()
-MAX_LINES = 40
+ONELINE = {"detection", "rq2_vs_no_retrain", "rq4_runtime", "revision_conditions", "revision_auc", "revision_fitted",
+           "revision_policies"}  # interval beside the value: the journal allows no table over several pages
+SCRIPTSIZE = {"detection", "rq2_vs_no_retrain", "revision_conditions", "revision_auc"}
+MAX_LINES = 64
 CONT = "(continued)"  # body lines per float; longer tables continue in a second float with the same number
-KEYS = ("Kind", "Study", "System", "Dataset", "Detector", "Method", "Variant", "Truth", "Drift", "Metric", "Fault", "k")
+KEYS = ("Kind", "Study", "System", "Dataset", "Detector", "Minimum episodes per class", "Condition", "Gate", "Method", "Variant",
+        "Truth", "Drift", "Metric", "Fault", "k")
 OPTS = {  # pivot: column whose values go side by side; sections: columns shown as section rows
     "detection": dict(sections=["Dataset"], drop=["Fresh page delay p50 / p90 (min)"],
                       add={"Fresh page delay p50 (min)": lambda r: r["Fresh page delay p50 / p90 (min)"].split(" / ")[0]},
@@ -331,12 +438,16 @@ OPTS = {  # pivot: column whose values go side by side; sections: columns shown 
     "alarm_behaviour": dict(sections=["Dataset"]),
     "kswin_missing": dict(sections=["Dataset"]),
     "cadence": dict(transpose=True),
+    **{k: dict(sections=["Dataset", "Detector"]) for k in ("revision_gate", "revision_conditions", "revision_auc", "revision_auc_all",
+                                                          "revision_gate_all", "revision_fitted", "revision_policies")},
 }
 for _n in ("detection_secondary", "detection_normal"):
     OPTS[_n] = OPTS["detection"]
 OPTS["rq2_vs_no_retrain_secondary"] = OPTS["rq2_vs_no_retrain"]
 OPTS["ablations_secondary"] = OPTS["ablations"]
 OPTS["rq1_headline_normal"] = OPTS["rq1_headline"]
+MAIN = {"cadence", "detection", "rq2_absorbed", "rq1_headline", "construct_validity", "rq1_drift_vs_incident",
+        "rq3_rcaeval", "revision_gate", "revision_conditions", "revision_auc"}  # floats; supplement tables run on over the pages instead
 STACK = {"rq2_absorbed", "rq2_absorbed_secondary", "rq2_absorbed_normal"}  # cells "a / b (c); d; +e" on two lines
 
 
@@ -351,13 +462,13 @@ def lines_of(parts: list[str], align: str = "l") -> str:
     return "\\begin{tabular}[t]{@{}" + align + "@{}}" + " \\\\ ".join("{" + p + "}" for p in parts) + "\\end{tabular}"
 
 
-def cell(v: str, stack_semi: bool) -> str:
+def cell(v: str, stack_semi: bool, oneline: bool = False) -> str:
     v = re.sub(r"(?<![\w.])-(?=\d)", "$-$", esc(v))  # a typeset minus, as in the text
     if stack_semi and "; " in v:
         a, b = v.split("; ", 1)
         return lines_of([a + ";", b])
     m = re.match(r"^(.*?) (\[[^\]]+\])$", v)
-    return lines_of([m.group(1), m.group(2)]) if m else v
+    return lines_of([m.group(1), m.group(2)]) if m and not oneline else v
 
 
 def head(c: str, width: int = 12) -> str:
@@ -368,6 +479,27 @@ def head(c: str, width: int = 12) -> str:
         else:
             out[-1] = f"{out[-1]} {w}".strip()
     return lines_of([esc(x) for x in out]).replace("[t]", "[b]")
+
+
+def running(name: str, caption: str, ncol: int, hdr: list[str], body: list[str]) -> str:
+    """Supplement table in the text flow: breaks between rows, with the header repeated on each page."""
+    cont = "{\\normalsize\\hfil\\textbf{Table~\\thetable.} (continued)\\hfil\\par}"
+    title = cont if caption == CONT else f"\\textbf{{Table~\\thetable.}}\\enskip {caption}\\strut\\par"
+    label = "" if caption == CONT else f"\\label{{tab:{name}}}"
+    step = "\\addtocounter{table}{-1}" if caption == CONT else ""  # a continuation keeps its number
+    if ncol >= 10 or len(body) <= 6:  # short: kept on one page; wide ones are scaled to the text width
+        top, bot = (("\\resizebox{\\textwidth}{!}{\\begin{tabular}{" + "l" * ncol + "}", "\\end{tabular}}") if ncol >= 10 else
+                    ("\\begin{tabular*}{\\textwidth}{@{\\extracolsep{\\fill}}" + "l" * ncol + "@{}}", "\\end{tabular*}"))
+        return "\n".join(["\\par\\bigskip\\noindent\\begin{minipage}{\\textwidth}\\footnotesize\\setlength{\\tabcolsep}{4pt}",
+                          f"{step}\\refstepcounter{{table}}{label}{title}\\medskip",
+                          top, "\\toprule", *hdr, "\\midrule", *body, "\\bottomrule", bot, "\\end{minipage}\\par\\bigskip"]) + "\n"
+    # zero-width box: the caption must not widen the last column
+    row = lambda x: f"\\multicolumn{{{ncol}}}{{@{{}}l@{{}}}}{{\\makebox[0pt][l]{{\\parbox[b]{{\\textwidth}}{{{x}}}}}}} \\\\[6pt]"  # noqa: E731
+    top = ["\\toprule", *hdr, "\\midrule"]
+    return "\n".join(["{\\footnotesize\\setlength{\\tabcolsep}{4pt}" + step,
+                      "\\begin{longtable}{@{\\extracolsep{\\fill}}" + "l" * ncol + "@{}}",
+                      row(title + label), *top, "\\endfirsthead", row(cont), *top, "\\endhead",
+                      "\\bottomrule", "\\endfoot", *body, "\\end{longtable}}"]) + "\n"
 
 
 def render(t: pd.DataFrame, name: str, caption: str, part: int = 0) -> str:
@@ -404,7 +536,7 @@ def render(t: pd.DataFrame, name: str, caption: str, part: int = 0) -> str:
         if sections and sec != last_sec:
             if body:
                 body.append("\\addlinespace")
-            body.append(f"\\multicolumn{{{ncol}}}{{@{{}}l}}{{\\textit{{{esc(' -- '.join(sec))}}}}} \\\\")
+            body.append(f"\\multicolumn{{{ncol}}}{{@{{}}l}}{{\\textit{{{esc(' -- '.join(sec))}}}}} \\\\*")
             last_sec, prev = sec, None
         sub = t[[tuple(r) == tuple(key) for r in t[sections + rowkeys].to_numpy().tolist()]]
         shown = [("" if prev is not None and rk[:i + 1] == prev[:i + 1] and i < len(rk) - 1 else esc(x))
@@ -413,7 +545,7 @@ def render(t: pd.DataFrame, name: str, caption: str, part: int = 0) -> str:
         cells = []
         for g in groups:
             r = sub[sub[pivot] == g] if pivot else sub
-            cells += [cell(r.iloc[0][c], stack_semi) if len(r) else "--" for c in vals]
+            cells += [cell(r.iloc[0][c], stack_semi, name in ONELINE) if len(r) else "--" for c in vals]
         body.append(" & ".join(shown + cells) + " \\\\")
     hdr = []
     if pivot:
@@ -424,6 +556,8 @@ def render(t: pd.DataFrame, name: str, caption: str, part: int = 0) -> str:
             col += len(vals)
         hdr += [" & ".join(top) + " \\\\", " ".join(rules)]
     hdr.append(" & ".join([head(c) for c in rowkeys] + [head(c) for _ in groups for c in vals]) + " \\\\")
+    if name not in MAIN:
+        return running(name, caption, ncol, hdr, body)
     # split by estimated height
     chunks, cur, n = [], [], 0
     for line in body:
@@ -439,12 +573,12 @@ def render(t: pd.DataFrame, name: str, caption: str, part: int = 0) -> str:
     out = []
     for i, ch in enumerate(chunks):
         cap = caption if i == 0 else CONT
-        out += ["\\begin{table}[!ht]", "\\centering", size, "\\setlength{\\tabcolsep}{4pt}"]
+        out += ["\\begin{table}[!htp]", "\\centering", size, "\\setlength{\\tabcolsep}{4pt}"]
         if i or cap == CONT:  # a continuation keeps the number of the table before it
             out.append("{\\normalsize\\noindent\\textbf{Table~\\thetable.} (continued)\\par\\medskip}")
         else:
             out += [f"\\caption{{{cap}}}", f"\\label{{tab:{name}}}"]
-        if ncol >= 10:  # too wide for the page at natural width: scale it down to the text width
+        if ncol >= 10 or name in SCRIPTSIZE:  # too wide for the page at natural width: scale it to the text width
             top, bot = "\\resizebox{\\textwidth}{!}{\\begin{tabular}{" + "l" * ncol + "}", "\\end{tabular}}"
         else:
             top, bot = "\\begin{tabular*}{\\textwidth}{@{\\extracolsep{\\fill}}" + "l" * ncol + "@{}}", "\\end{tabular*}"
@@ -456,6 +590,8 @@ def main():
     for name, src, fn, caption in TABLES:
         csv = src if isinstance(src, Path) else ROOT / "analysis/tables" / f"{src}.csv"
         df = pd.read_csv(csv)
+        if name == "multiplicity":
+            df = pd.concat([df, pd.read_csv(ROOT / "analysis/tables/revision2_multiplicity.csv")])
         src = csv.relative_to(ROOT).with_suffix("").as_posix().removeprefix("analysis/tables/")
         t = (fn or (kswin_missing if name == "kswin_missing" else rcaeval_fault))(df)
         for c in ("Dataset", "Detector", "System"):
@@ -464,7 +600,7 @@ def main():
         t = t.drop(columns=[c for c in ("Drift",) if c in t and name.startswith("rq1_headline")])
         t = t.rename(columns=HEAD).rename(columns=lambda c: " ".join(NAMES.get(w, w) for w in str(c).split()))
         has_ci = t.astype(str).apply(lambda c: c.str.contains(r"\[", regex=True)).to_numpy().any()
-        cap = (f"{esc(caption)} {KEY} {CI + ' ' if has_ci and 'Brackets' not in caption else ''}Source: "
+        cap = (f"{esc(caption)} {KEY} {(CI if name in MAIN else CI_SUPP) + ' ' if has_ci and 'Brackets' not in caption else ''}Source: "
                f"{'' if '/' in src else 'analysis/tables/'}{A._esc(src)}.csv.")
         (OUT / f"{name}.tex").write_text(render(t, name, cap))
     return 0

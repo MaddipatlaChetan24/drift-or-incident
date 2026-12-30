@@ -1,9 +1,9 @@
 # Attribution-Guided Adaptive Anomaly Detection for Distinguishing Concept Drift from Operational Incidents in Cloud Systems: An Operational Evaluation
 
-Code, configurations and analysis for the paper of the same name (Frontiers in High Performance Computing).
+Code, configurations and analysis for the paper of the same name (Frontiers in Big Data).
 Every number in the paper comes from files written by the commands below.
 
-Code licence: MIT (see `LICENSE`). Dataset licences are listed at the end; they bind the derived files too. Archived on Zenodo: https://doi.org/10.5281/zenodo.25142091 (all versions; latest v1.2.0).
+Code licence: MIT (see `LICENSE`). Dataset licences are listed at the end; they bind the derived files too. Archived on Zenodo: https://doi.org/10.5281/zenodo.25142091 (all versions; latest v1.3.0).
 
 All commands run from the repository root. The folder name may contain a space, so keep paths quoted.
 
@@ -182,6 +182,18 @@ PYTHONPATH=. .venv/bin/python -m analysis.revision_runs --jobs 8         # -> an
 `scripts/run_revision.py` patches the released code in its own process only (grouped tuning folds, thresholds over
 every 4th window, RawSig on four window statistics) and records the patch in each run's `manifest.json`; the
 short-window IBM runs need no patch. The main grid and its identities are unchanged.
+
+Version 1.3.0 adds further operating conditions (Supplementary Section S4.3 of the paper): stricter alarm thresholds,
+smaller gate minimums, and coordinated or staged benign drift (`configs/drift_coupled.yaml`, `scripts/coupled_drift.py`):
+
+```bash
+.venv/bin/python scripts/run_revision2.py --grid --workers 14 --mps-slots 5   # 760 runs -> results/revision2/ (about 2.5 h)
+PYTHONPATH=. .venv/bin/python -m analysis.revision2 --jobs 14                 # -> analysis/tables/revision2_*.csv (about 1 min)
+.venv/bin/python -I paper/tables/build.py                                      # the tables (also reads results/rcaeval/, section 4)
+```
+`analysis.revision2` also needs the main grid and the version 1.2.0 reruns, and refuses to run if one of the 760 runs is
+missing. The settings and what was known when they were chosen are listed in `scripts/run_revision2.py` and in
+Supplementary Section S1. The main grid is again unchanged.
 
 VUS-PR (`src/metrics.py:vus_pr`) uses a buffer of up to window/stride = 4 windows and trapezoids; its values are
 not comparable with those of the TSB-UAD code.

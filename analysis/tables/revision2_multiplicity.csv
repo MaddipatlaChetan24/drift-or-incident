@@ -1,0 +1,4 @@
+family,source,excluding_zero,intervals
+additional conditions: conditions,revision2_conditions.csv,58,78
+additional conditions: fitted,revision2_fitted.csv,17,33
+additional conditions: auc,revision2_auc.csv,1,15
